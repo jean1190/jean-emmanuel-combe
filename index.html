@@ -330,10 +330,11 @@
 
     // --- Le tableau vivant ---
     // Both pages read the same wall clock: the breath (16 s) and the light's
-    // journey (48 s) are shared with aurore-combe.fr, phase for phase.
+    // departure phase (10 s mod 16 s) are shared with aurore-combe.fr.
     const BREATH_MS = 16000;
-    const CYCLE_MS = 48000;
-    const JOURNEY = { start: 10000, end: 24000 };
+    const DEPARTURE_OFFSET_MS = 10000;
+    const CROSS_MS = 8500;
+    const NEURON_END_T = 1.44;
 
     const IMG_W = 3168, IMG_H = 1344;
     const THREAD = [
@@ -362,6 +363,10 @@
     let path = [], lengths = [], total = 0, exitU = 1, exitPoint = [0, 0];
     let visStartU = 0, visEndU = 1;
     const arrivedAt = Date.now();
+    let crossing = { start: arrivedAt + 600, duration: CROSS_MS };
+    let queued = false;
+    let lastSlot = Math.floor((arrivedAt - DEPARTURE_OFFSET_MS) / BREATH_MS);
+    let downOnInteractive = false;
 
     function toScreen([x, y]) {
       return [view.ox + x * view.s, view.oy + y * view.s];
@@ -413,10 +418,11 @@
       for (let u = 1; u >= visStartU; u -= 0.005) {
         const [x, y] = pointAt(u);
         if (x >= -10 && x <= w + 10 && y >= -10 && y <= h + 10) {
-          visEndU = u;
+          visEndU = Math.min(u, exitU);
           break;
         }
       }
+      if (visEndU <= visStartU) visEndU = exitU;
 
       // The sentence rests on the path instead of being crossed by it.
       h1.style.top = '0px';
@@ -465,7 +471,7 @@
 
     function drawPulse(u, strength) {
       const head = pointAt(u);
-      const tailLen = 0.09;
+      const tailLen = Math.min(0.09, Math.max(0.035, (visEndU - visStartU) * 0.36));
       const steps = 22;
       ctx.lineCap = 'round';
       for (let k = 0; k < steps; k++) {
@@ -533,45 +539,45 @@
         if (nextHeure !== lastHeure) { heure.style.opacity = nextHeure; lastHeure = nextHeure; }
       }
 
-      const phase = now % CYCLE_MS;
-      const u = (phase - JOURNEY.start) / (JOURNEY.end - JOURNEY.start);
-      const narrow = (visEndU - visStartU) < 0.52;
-      // On narrow/mobile screens, the full 48s thread is mostly off-screen; run a visible crossing on arrival and each 16s breath.
-      const arrivalT = (now - arrivedAt - 900) / 3600;
-      const breathPhase = (now % BREATH_MS) / BREATH_MS;
-      const breathT = (breathPhase - 0.12) / 0.28;
-      const hasNarrowPulse = narrow && ((arrivalT > 0 && arrivalT < 1) || (breathT > 0 && breathT < 1));
+      const slot = Math.floor((now - DEPARTURE_OFFSET_MS) / BREATH_MS);
+      if (crossing && (now - crossing.start) / crossing.duration >= NEURON_END_T) {
+        crossing = null;
+      }
+      if (!crossing && (queued || slot > lastSlot)) {
+        queued = false;
+        lastSlot = Math.max(lastSlot, slot);
+        crossing = { start: now, duration: CROSS_MS };
+      }
+
+      const t = crossing ? (now - crossing.start) / crossing.duration : -1;
       let warmth = 0;
       let drew = false;
-      if ((u > 0 && u < 1.44) || hasNarrowPulse || canvasDirty) {
+      if ((t > 0 && t < NEURON_END_T) || canvasDirty) {
         ctx.clearRect(0, 0, view.w, view.h);
       }
-      if (u > 0 && u < 1.12) {
-        const eased = smooth(Math.min(u, 1) * 0.94 + 0.03);
-        const strength = u < 1 ? smooth(u / 0.08) : 1 - smooth((u - 1) / 0.12);
-        if (u < 1) { drawPulse(eased, strength); drew = true; }
-        // When the light reaches the edge, the passage glows once: a touch
-        // screen has no hover, but it can watch.
-        const past = eased - exitU;
-        if (past > -0.01 && past < 0.14) {
-          drawPassage(smooth((past + 0.01) / 0.03) * (1 - smooth((past - 0.02) / 0.12)));
+      if (t > 0 && t < 1.12) {
+        const spanU = Math.max(0.05, visEndU - visStartU);
+        const eased = visStartU + spanU * smooth(Math.min(t, 1));
+        const strength = t < 1
+          ? smooth(t / 0.1) * (1 - smooth((t - 0.88) / 0.12))
+          : 0;
+        if (t < 1 && strength > 0.004) {
+          drawPulse(eased, strength);
           drew = true;
         }
-        warmth = Math.exp(-(((eased - 0.5) / 0.09) ** 2));
-      } else if (hasNarrowPulse) {
-        const t = (arrivalT > 0 && arrivalT < 1) ? arrivalT : breathT;
-        const eased = visStartU + (visEndU - visStartU) * smooth(t);
-        const strength = smooth(t / 0.14) * (1 - smooth((t - 0.82) / 0.18));
-        drawPulse(eased, strength);
-        drew = true;
-        if (t > 0.72) {
-          drawPassage(smooth((t - 0.72) / 0.14) * (1 - smooth((t - 0.86) / 0.14)) * 0.85);
+        if (t > 0.84) {
+          const past = (t - 0.84) / 0.28;
+          const glow = smooth(past / 0.3) * (1 - smooth((past - 0.3) / 0.7));
+          if (glow > 0.004) {
+            drawPassage(glow * 0.9);
+            drew = true;
+          }
         }
-        warmth = Math.max(warmth, Math.exp(-(((t - 0.5) / 0.22) ** 2)));
+        warmth = t < 1 ? Math.exp(-(((t - 0.5) / 0.16) ** 2)) : 0;
       }
-      if (u > 0 && u < 1.44) {
+      if (t > 0 && t < NEURON_END_T) {
         for (const n of NEURONS) {
-          const dt = u - n.at;
+          const dt = t - n.at;
           if (dt > -0.02 && dt < 0.5) {
             drawNeuron(n, smooth(dt / 0.06) * (1 - smooth((dt - 0.06) / 0.4)));
             drew = true;
@@ -584,27 +590,48 @@
       requestAnimationFrame(frame);
     }
 
+    function triggerCrossing() {
+      const now = Date.now();
+      if (!crossing || (now - crossing.start) / crossing.duration >= 1) {
+        lastSlot = Math.max(lastSlot, Math.floor((now - DEPARTURE_OFFSET_MS) / BREATH_MS));
+        crossing = { start: now, duration: CROSS_MS };
+        queued = false;
+      } else {
+        queued = true;
+      }
+    }
+
     layout();
     document.fonts.ready.then(layout);
     addEventListener('resize', layout);
     if (!still) {
       requestAnimationFrame(frame);
       const lueur = document.querySelector('.lueur');
-      if (lueur) {
-        let touchFade = 0;
-        const showGlow = e => {
-          lueur.style.setProperty('--px', e.clientX + 'px');
-          lueur.style.setProperty('--py', e.clientY + 'px');
-          lueur.classList.add('active');
-          if (e.pointerType === 'touch') {
-            clearTimeout(touchFade);
-            touchFade = setTimeout(() => lueur.classList.remove('active'), 1800);
-          }
-        };
-        addEventListener('pointermove', showGlow, { passive: true });
-        addEventListener('pointerdown', showGlow, { passive: true });
-        document.addEventListener('pointerleave', () => lueur.classList.remove('active'));
-      }
+      let touchFade = 0;
+      const showGlow = e => {
+        if (!lueur) return;
+        lueur.style.setProperty('--px', e.clientX + 'px');
+        lueur.style.setProperty('--py', e.clientY + 'px');
+        lueur.classList.add('active');
+        if (e.pointerType === 'touch') {
+          clearTimeout(touchFade);
+          touchFade = setTimeout(() => lueur.classList.remove('active'), 1800);
+        }
+      };
+      addEventListener('pointermove', showGlow, { passive: true });
+      addEventListener('pointerdown', e => {
+        downOnInteractive = Boolean(e.target && e.target.closest('a, button'));
+        showGlow(e);
+      }, { passive: true });
+      addEventListener('click', e => {
+        const wasInteractive = downOnInteractive;
+        downOnInteractive = false;
+        if (wasInteractive || (e.target && e.target.closest('a, button'))) return;
+        triggerCrossing();
+      });
+      document.addEventListener('pointerleave', () => {
+        if (lueur) lueur.classList.remove('active');
+      });
     } else {
       souffle.style.opacity = '0.090';
       heure.style.opacity = (0.22 * nightWeight(new Date())).toFixed(3);
