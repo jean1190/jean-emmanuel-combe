@@ -2794,9 +2794,9 @@
         } else if (pl.id === "eragny") {
           sub = "1741 – 1862";
         } else if (pl.id === "cergy") {
-          sub = "1784 · 1799";
+          sub = "1784 – 1799";
         } else if (pl.id === "pontoise") {
-          sub = "1783 · 1809";
+          sub = "1783 – 1809";
         } else if (pl.id === "jouy-le-moutier") {
           sub = "vers 1732 – 1894";
         }
@@ -3189,28 +3189,45 @@
     const act = ACTS[currentActIdx];
     const bCol = (BRANCH_COLORS[act.branch] || BRANCH_COLORS.confluence).color;
     $("#carte-folio-accent").style.background = bCol;
-    $("#carte-folio-act").textContent = `ACTE ${act.roman} SUR VII`;
-    $("#carte-folio-era").textContent = act.eraLabel;
-    $("#carte-folio-title").textContent = act.title;
-    $("#carte-folio-kinship").textContent = act.kinship;
+    $("#carte-folio-act").textContent = `ACTE ${act.roman} / VII`;
+    $("#carte-folio-era").textContent = act.eraLabel.replace(/'/g, "’");
+    const fmtTypo = (s) =>
+      String(s || "")
+        .replace(/'/g, "’")
+        .replace(/\b7e\b/g, "7ᵉ")
+        .replace(/\b6e\b/g, "6ᵉ")
+        .replace(/Val-d’Oise/g, "Val\u2011d’Oise")
+        .replace(/Villers-Cotterêts/g, "Villers\u2011Cotterêts")
+        .replace(/Éragny-sur-Oise/g, "Éragny\u2011sur\u2011Oise");
+    $("#carte-folio-title").textContent = fmtTypo(act.title);
+    $("#carte-folio-kinship").textContent = fmtTypo(act.kinship);
     const textHost = $("#carte-folio-text");
     textHost.innerHTML = "";
-    const paras = String(act.text || "").split("\n\n").filter(Boolean);
-    if (paras.length > 1) {
-      paras.forEach((paraText, idx) => {
-        const sp = document.createElement("span");
-        sp.className = `carte-folio-para${idx === 0 ? " is-active-para" : ""}`;
-        sp.textContent = paraText;
-        textHost.appendChild(sp);
-      });
-    } else {
-      textHost.textContent = act.text;
-    }
+    const rawParas = String(act.text || "").split("\n\n").filter(Boolean);
+    const paras =
+      rawParas.length > 1
+        ? rawParas
+        : String(act.text || "")
+            .split(/(?<=\.)\s+(?=[A-ZÉÀÂÊÎÔÛÇ])/)
+            .reduce((acc, sent, i) => {
+              const bucket = Math.floor(i / 2);
+              acc[bucket] = acc[bucket] ? `${acc[bucket]} ${sent}` : sent;
+              return acc;
+            }, []);
+    paras.forEach((paraText, idx) => {
+      const sp = document.createElement("span");
+      sp.className = `carte-folio-para${idx === 0 ? " is-active-para" : ""}`;
+      sp.textContent = fmtTypo(paraText);
+      textHost.appendChild(sp);
+    });
 
     const mobTitle = $("#carte-mobile-digest-title");
     const mobKin = $("#carte-mobile-digest-kinship");
-    if (mobTitle) mobTitle.textContent = `Acte ${act.roman} · ${act.title}`;
-    if (mobKin) mobKin.textContent = act.kinship;
+    if (mobTitle) mobTitle.textContent = fmtTypo(`Acte ${act.roman} · ${act.title}`);
+    if (mobKin) {
+      const shortKin = fmtTypo(act.kinship);
+      mobKin.textContent = shortKin.length > 96 ? shortKin.split(":")[0].trim() : shortKin;
+    }
 
     const noteEl = $("#carte-folio-note");
     if (act.note) {
@@ -3265,7 +3282,11 @@
       dot.style.background = br.color;
       btn.appendChild(dot);
       btn.appendChild(document.createTextNode(pl.name));
-      btn.addEventListener("click", () => openCityCard(pl.id));
+      btn.addEventListener("click", () => {
+        const detailsDlg = document.getElementById("carte-details-dialog");
+        if (detailsDlg && detailsDlg.open) detailsDlg.close();
+        openCityCard(pl.id);
+      });
       placesHost.appendChild(btn);
     }
 
@@ -3293,10 +3314,11 @@
 
       const n = document.createElement("span");
       n.className = "carte-act-pill-num";
-      n.textContent = `Acte ${act.roman}`;
+      n.innerHTML = `<span class="carte-label-desktop">Acte ${act.roman}</span><span class="carte-label-mobile">${act.roman}</span>`;
       const y = document.createElement("span");
       y.className = "carte-act-pill-year";
-      y.textContent = act.shortYear;
+      const startYear = (act.shortYear || "").match(/\d{4}/)?.[0] || act.shortYear;
+      y.innerHTML = `<span class="carte-label-desktop">${act.shortYear}</span><span class="carte-label-mobile">${startYear}</span>`;
       const p = document.createElement("span");
       p.className = "carte-act-pill-place";
       p.textContent = act.shortPlace;
@@ -3327,7 +3349,7 @@
       btnExplore.classList.toggle("is-active", isFreeExplore);
       const desk = btnExplore.querySelector(".carte-label-desktop");
       const mob = btnExplore.querySelector(".carte-label-mobile");
-      if (desk) desk.textContent = isFreeExplore ? "Exploration libre" : "Explorer librement";
+      if (desk) desk.textContent = isFreeExplore ? "Libre" : "Explorer";
       if (mob) mob.textContent = isFreeExplore ? "Libre" : "Explorer";
     }
     if (btnRefocus) {
@@ -3938,6 +3960,12 @@
     initialized = true;
   }
 
+  function preloadTiles() {
+    if (!initialized || mapInitStarted) return;
+    measureViewport();
+    initMapLibreIfPossible();
+  }
+
   function prepareStaticPreview() {
     if (!initialized || mapInitStarted) return;
     measureViewport();
@@ -4012,6 +4040,7 @@
 
   window.NOUS_CARTE = {
     init,
+    preloadTiles,
     prepareStaticPreview,
     onEnterViewport,
     onLeaveViewport,

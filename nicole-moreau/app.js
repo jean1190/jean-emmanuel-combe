@@ -1,20 +1,43 @@
-/* Fine-Press Heritage Genealogy Edition — Nicole Moreau (80 ans)
+/* Fine-Press Heritage Editorial Landing Page — Nicole Moreau (80 ans)
  * 1946 -> vers 1695 · 250 ans d'histoire · 7 générations · 59 ancêtres directs établis sur actes originaux.
- * Single source of truth: data/arbre-nicole.json (mirrored into window.ARBRE_NICOLE_DATA for file://).
+ * Progressive disclosure architecture: lean high-impact showcase on the One-Page,
+ * full depth in native <dialog> drawers & readers.
  */
 
 (function () {
   "use strict";
 
-  // Spacious zero-clipping, zero-overlap, zero-crossing desktop canvas coordinates
-  // Nicole + Jean + Louise span y=496..1114 (618px) so all three fit 100% unclipped at 100% initial zoom!
   const WORLD_W = 2540;
   const WORLD_H = 4720;
   const ROMAN_GEN = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII" };
   const ROMAN_STORY = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX" };
 
+  // Crisp editorial hooks (15-22 words each, never repeating titles) for the visual gallery
+  const STORY_HOOKS = {
+    1: "En juin 1920, Élie Serfati et Djohar Bentata traversent la Méditerranée vers la Nièvre\u202f: cinq ans plus tard y naît ta mère Louise.",
+    2: "Tombé à vingt ans dans l’Aisne le 25 mai 1917, le jeune sergent Louis Moreau demeure une figure lumineuse de la famille.",
+    3: "Neuf actes des Archives de Belgique dévoilent tes aïeux fileurs de lin et le doyen Jean\u2011Baptiste Cornil, nonagénaire né vers 1725.",
+    4: "À la veille d’un mariage à Éragny en 1810, le mystère judiciaire entourant la disparition de Charles François Mellon Pincebourde.",
+    5: "Le 8 pluviôse an XIII, en plein hiver 1805, le village d’Éragny célèbre deux noces Moreau\u2013Valleran coup sur coup.",
+    6: "Sous le Directoire, un mariage civil collectif célébré au Temple décadaire de Cergy selon le calendrier républicain.",
+    7: "Neuf ans avant 1805, les registres d’Éragny révèlent déjà une surprenante noce croisée en miroir le 11 octobre 1796.",
+    8: "Orpheline de père et de mère à Pontoise, la jeune Marie Thérèse Delaisse trouve refuge et famille avant son mariage en 1810.",
+    9: "À quarante\u2011huit heures d’intervalle en février 1789, deux de tes aïeux prennent la plume pour signer les Cahiers de doléances.",
+  };
+
+  // Concise editorial titles (zero awkward mid-word truncation!)
+  const STORY_TITLES = {
+    1: "D’Oran à la Cité ouvrière de la Nièvre",
+    3: "Ellezelles & Lahamaide\u202f: fileurs de lin et doyen né vers 1725",
+  };
+
+  // Visual override for Story #1 (sunlit Oran archway adds visual variety vs winter Villers-Cotterêts hero!)
+  const STORY_VISUAL_OVERRIDE = {
+    1: "media/scenes/03-oran-1884.jpg",
+  };
+
   const NODE_POS = {
-    "nicole-moreau": { x: 28, y: 656, w: 300, h: 298 },
+    "nicole-moreau": { x: 28, y: 650, w: 300, h: 310 },
     "jean-andre-louis-moreau": { x: 382, y: 496, w: 304, h: 198 },
     "louise-serfati": { x: 382, y: 916, w: 304, h: 198 },
 
@@ -92,17 +115,17 @@
   ];
 
   const POSTER_SHEETS = [
-    { id: "page-01", page: 1, code: "Page de garde", title: "Page de titre et plan d'assemblage", src: "previews/pdf-pages/page-01.png", desc: "Dédicace des 80 ans, plan miniature A1–C4, légende des quatre terres et guide en 3 étapes." },
+    { id: "page-01", page: 1, code: "Page de garde", title: "Page de titre et plan d’assemblage", src: "previews/pdf-pages/page-01.png", desc: "Dédicace des 80 ans, plan miniature A1–C4, légende des quatre terres et guide en 3 étapes." },
     { id: "page-02", page: 2, code: "Planche A1", title: "Planche A1 — Titre et Jean Moreau", src: "previews/pdf-pages/page-02.png", desc: "Cartouche patrimonial NM et ton père Jean André Louis Moreau." },
     { id: "page-03", page: 3, code: "Planche A2", title: "Planche A2 — Moreau et Trou", src: "previews/pdf-pages/page-03.png", desc: "Ton grand-père Louis Désiré Moreau et tes arrière-grands-parents Louis Moreau et Marie Zoé Trou." },
     { id: "page-04", page: 4, code: "Planche A3", title: "Planche A3 — Éragny, Cergy et Pontoise (Gén. V et VI)", src: "previews/pdf-pages/page-04.png", desc: "Antoine Hubert Moreau, Marie Thérèse Pincebourde, Louis Moreau, Honorine Valleran, Michel Mellon Pincebourde et Marie Thérèse Delaisse." },
-    { id: "page-05", page: 5, code: "Planche A4", title: "Planche A4 — Ancêtres d'Éragny, Cergy et Pontoise (1789)", src: "previews/pdf-pages/page-05.png", desc: "Les 8 ancêtres Moreau, Valleran (Cahier 1789), Pincebourde et Delaisse (maître tailleur, Cahier 1789)." },
+    { id: "page-05", page: 5, code: "Planche A4", title: "Planche A4 — Ancêtres d’Éragny, Cergy et Pontoise (1789)", src: "previews/pdf-pages/page-05.png", desc: "Les 8 ancêtres Moreau, Valleran (Cahier 1789), Pincebourde et Delaisse (maître tailleur, Cahier 1789)." },
     { id: "page-06", page: 6, code: "Planche B1", title: "Planche B1 — Nicole Moreau (1946)", src: "previews/pdf-pages/page-06.png", desc: "Feuillet central de Nicole Moreau (Villers-Cotterêts) et départs des deux lignées." },
-    { id: "page-07", page: 7, code: "Planche B2", title: "Planche B2 — Lignée belge d'Ellezelles", src: "previews/pdf-pages/page-07.png", desc: "Ta grand-mère Hortense Delabre et tes arrière-grands-parents belges Vénérand Delabre et Adèle Hardy." },
+    { id: "page-07", page: 7, code: "Planche B2", title: "Planche B2 — Lignée belge d’Ellezelles", src: "previews/pdf-pages/page-07.png", desc: "Ta grand-mère Hortense Delabre et tes arrière-grands-parents belges Vénérand Delabre et Adèle Hardy." },
     { id: "page-08", page: 8, code: "Planche B3", title: "Planche B3 — Trou, Petit, Davion et Naftel (Gén. V et VI)", src: "previews/pdf-pages/page-08.png", desc: "Jean François Trou et Marie Jeanne Petit (1830) et la 6ᵉ génération Trou–Davion / Petit–Naftel." },
-    { id: "page-09", page: 9, code: "Planche B4", title: "Planche B4 — Neuville, Vincourt et Glatigny (Gén. VII)", src: "previews/pdf-pages/page-09.png", desc: "Tes huit ancêtres de 7ᵉ génération du Val-d'Oise (Trou, Davion, Petit et Philippe Naftel vers 1732)." },
+    { id: "page-09", page: 9, code: "Planche B4", title: "Planche B4 — Neuville, Vincourt et Glatigny (Gén. VII)", src: "previews/pdf-pages/page-09.png", desc: "Tes huit ancêtres de 7ᵉ génération du Val-d’Oise (Trou, Davion, Petit et Philippe Naftel vers 1732)." },
     { id: "page-10", page: 10, code: "Planche C1", title: "Planche C1 — Louise Serfati et Légende", src: "previews/pdf-pages/page-10.png", desc: "Ta mère Louise Serfati (et son frère Léon) et légende des quatre terres." },
-    { id: "page-11", page: 11, code: "Planche C2", title: "Planche C2 — Oran et Tlemcen", src: "previews/pdf-pages/page-11.png", desc: "Tes grands-parents Élie Serfati (rectifieur) et Djohar Bentata, et tes arrière-grands-parents d'Oran et Tlemcen." },
+    { id: "page-11", page: 11, code: "Planche C2", title: "Planche C2 — Oran et Tlemcen", src: "previews/pdf-pages/page-11.png", desc: "Tes grands-parents Élie Serfati (rectifieur) et Djohar Bentata, et tes arrière-grands-parents d’Oran et Tlemcen." },
     { id: "page-12", page: 12, code: "Planche C3", title: "Planche C3 — Hainaut belge (Doyen vers 1725)", src: "previews/pdf-pages/page-12.png", desc: "Charles François Delabre, Jeanne Catherine Cornil, Marie Augustine Hardy, le doyen Jean-Baptiste Cornil (vers 1725–1815, 90 ans), Nicolas François Delabre et Élisabeth Lagneau." },
     { id: "page-13", page: 13, code: "Planche C4", title: "Planche C4 — Hainaut belge (vers 1695) et Chroniques", src: "previews/pdf-pages/page-13.png", desc: "Les 8 ancêtres belges jusque vers 1695 (Delabre–Donfour, Lagneau–Hanselin, Cornil–Mansart, Carlier–Homnoi) et le mémento des neuf chroniques." },
   ];
@@ -110,10 +133,10 @@
   const LIGHTBOX_ITEMS = [
     {
       id: "master",
-      kicker: "Vue d'ensemble · 104 × 52 cm",
+      kicker: "Vue d’ensemble · 104 × 52 cm",
       title: "Poster complet assemblé (A1 à C4)",
       src: "previews/poster-assemble-complet.png",
-      caption: "Rendu physique des 12 planches A4 découpées et assemblées bord à bord sans aucune boîte coupée.",
+      caption: "Rendu des 12 planches A4 découpées et assemblées bord à bord sans aucune fiche coupée.",
     },
     ...POSTER_SHEETS.map((s) => ({
       id: s.id,
@@ -124,6 +147,22 @@
     })),
   ];
 
+  const NICOLE_PORTRAIT = {
+    webp: "media/portrait-nicole-moreau.webp",
+    jpg: "media/portrait-nicole-moreau.jpg",
+    alt: "Portrait souriant de Nicole Moreau",
+  };
+
+  const VUE_TO_SECTION = {
+    film: "film",
+    carte: "carte",
+    histoires: "histoires",
+    arbre: "arbre",
+    registre: "arbre",
+    poster: "imprimer",
+    imprimer: "imprimer",
+  };
+
   let DATA = null;
   let allRegisterPeople = [];
   let personsById = new Map();
@@ -131,14 +170,19 @@
   let storiesById = new Map();
   let childrenByParent = new Map();
 
-  let activeSection = "film";
   let carteInitialized = false;
   let carteInitPromise = null;
   let activeBranch = "all";
   let treeQuery = "";
+  let explorerGen = 1; // 1..7 or 0 for all
+  let explorerBranch = "all";
+  let explorerQuery = "";
   let registreQuery = "";
   let registreCertFilter = "all";
-  let activeMode = window.innerWidth <= 900 ? "list" : "canvas";
+  let activeStoryIndex = 0;
+  let currentCarouselIndex = 0;
+  let isTreeFullscreen = false;
+
   let scale = 1.0;
   let tx = 20;
   let ty = 20;
@@ -146,18 +190,20 @@
   let lightboxMode = "poster";
   let singleLightboxItem = null;
 
-  const VUE_TO_SECTION = {
-    film: "film",
-    carte: "carte",
-    histoires: "histoires",
-    arbre: "arbre",
-    registre: "registre",
-    poster: "imprimer",
-    imprimer: "imprimer",
-  };
-
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  function el(tag, attrs = {}, text = null) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === null || v === undefined) continue;
+      if (k === "class") node.className = v;
+      else if (k === "style") node.setAttribute("style", v);
+      else node.setAttribute(k, String(v));
+    }
+    if (text !== null) node.textContent = text;
+    return node;
+  }
 
   function normalize(str) {
     return (str || "")
@@ -177,9 +223,39 @@
       .replace(/\b6e\b/g, "6ᵉ")
       .replace(/\b5e\b/g, "5ᵉ")
       .replace(/\b(XVII|XVIII|XIX|XX)e\b/g, "$1ᵉ")
-      .replace(/quartier du Village Nègre/g, "quartier dit « Village nègre »")
+      .replace(/Cité Ouvrière/g, "Cité ouvrière")
+      .replace(/quartier du Village Nègre/g, "quartier dit «\u00a0Village nègre\u00a0»")
       .replace(/trois histoires familiales/gi, "quatre terres familiales")
-      .replace(/'/g, "’");
+      .replace(/'/g, "’")
+      .replace(/«\s+/g, "«\u00a0")
+      .replace(/\s+»/g, "\u00a0»")
+      .replace(/\s+([:;?!])/g, "\u202f$1")
+      .replace(/Villers-Cotterêts/g, "Villers\u2011Cotterêts")
+      .replace(/Val-d’Oise/g, "Val\u2011d’Oise")
+      .replace(/Varennes-lès-Nevers/g, "Varennes\u2011lès\u2011Nevers")
+      .replace(/Éragny-sur-Oise/g, "Éragny\u2011sur\u2011Oise")
+      .replace(/Jouy-le-Moutier/g, "Jouy\u2011le\u2011Moutier")
+      .replace(/Silly-la-Poterie/g, "Silly\u2011la\u2011Poterie")
+      .replace(/fac-similé/gi, (m) => m.replace("-", "\u2011"));
+  }
+
+  function buildNicolePortraitPicture({ lazy = false, className = "" } = {}) {
+    const pic = document.createElement("picture");
+    const srcWebp = document.createElement("source");
+    srcWebp.srcset = NICOLE_PORTRAIT.webp;
+    srcWebp.type = "image/webp";
+    pic.appendChild(srcWebp);
+    const imgAttrs = {
+      src: NICOLE_PORTRAIT.jpg,
+      alt: NICOLE_PORTRAIT.alt,
+      width: "640",
+      height: "640",
+      decoding: "async",
+    };
+    if (lazy) imgAttrs.loading = "lazy";
+    if (className) imgAttrs.class = className;
+    pic.appendChild(el("img", imgAttrs));
+    return pic;
   }
 
   function personSearchHaystack(p) {
@@ -208,15 +284,13 @@
     );
   }
 
-  function matchesTreeQuery(p, qNorm) {
+  function matchesQuery(p, qNorm) {
     if (!qNorm) return true;
     return personSearchHaystack(p).includes(qNorm);
   }
 
   async function loadData() {
-    if (window.ARBRE_NICOLE_DATA) {
-      return window.ARBRE_NICOLE_DATA;
-    }
+    if (window.ARBRE_NICOLE_DATA) return window.ARBRE_NICOLE_DATA;
     const resp = await fetch("data/arbre-nicole.json", { cache: "no-cache" });
     if (!resp.ok) throw new Error("Impossible de charger data/arbre-nicole.json");
     return resp.json();
@@ -243,23 +317,408 @@
     }
   }
 
-  function el(tag, attrs = {}, text = null) {
-    const node = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs)) {
-      if (v === null || v === undefined) continue;
-      if (k === "class") node.className = v;
-      else if (k === "style") node.setAttribute("style", v);
-      else node.setAttribute(k, String(v));
+  // ==================== FILM + HORIZONTAL CHAPTER RAIL + CHAPTERS MODAL ====================
+
+  function renderFilmView() {
+    const film = DATA.film;
+    if (!film) return;
+    const rail = $("#film-chapters-rail");
+    const modalGrid = $("#film-chapters-modal-grid");
+    const video = $("#film-player");
+    const bigPlay = $("#btn-film-big-play");
+    const activeLabel = $("#film-active-chapter");
+    const filmFrame = $("#film-frame");
+    const badge = $("#film-duration-badge");
+    const heroPlayBtn = $("#btn-hero-play");
+
+    const renderSpecs = (durSec) => {
+      let durLabel = film.duration_label || "1\u00a0min\u00a013";
+      if (typeof durSec === "number" && Number.isFinite(durSec) && durSec > 0) {
+        const mins = Math.floor(durSec / 60);
+        const secs = Math.floor(durSec % 60);
+        durLabel = `${mins}\u00a0min\u00a0${String(secs).padStart(2, "0")}`;
+      }
+      if (badge) badge.textContent = `Film documentaire · ${durLabel}`;
+    };
+    renderSpecs(null);
+
+    if (video) {
+      video.addEventListener("loadedmetadata", () => renderSpecs(video.duration));
+      if (video.readyState >= 1) renderSpecs(video.duration);
     }
-    if (text !== null) node.textContent = text;
-    return node;
+
+    const startFilmPlayback = () => {
+      if (!video) return;
+      video.controls = true;
+      filmFrame?.classList.add("is-playing");
+      if (bigPlay) bigPlay.hidden = true;
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+
+    const syncPlayOverlay = () => {
+      if (!bigPlay || !video) return;
+      const playing = !video.paused && !video.ended;
+      bigPlay.hidden = playing;
+      filmFrame?.classList.toggle("is-playing", playing || video.currentTime > 0);
+    };
+
+    if (bigPlay && video) {
+      bigPlay.addEventListener("click", (e) => {
+        e.stopPropagation();
+        startFilmPlayback();
+      });
+      filmFrame?.addEventListener("click", () => {
+        if (!video.controls) startFilmPlayback();
+      });
+      heroPlayBtn?.addEventListener("click", startFilmPlayback);
+      video.addEventListener("play", syncPlayOverlay);
+      video.addEventListener("pause", syncPlayOverlay);
+      video.addEventListener("ended", syncPlayOverlay);
+    }
+
+    const updateActiveChapter = (currentTime) => {
+      let current = film.chapters[0];
+      for (const ch of film.chapters) {
+        if (currentTime + 0.15 >= ch.time_sec) current = ch;
+      }
+      if (!current) return;
+      const shortLabel = cleanDisplayText(current.title).split("·")[0].trim();
+      if (activeLabel) {
+        activeLabel.textContent = `${current.time_label} · ${shortLabel}`;
+      }
+      for (const btn of $$(".chapter-pill, .chapter-modal-card")) {
+        const isCur = btn.dataset.chapterId === current.id;
+        btn.classList.toggle("is-playing", isCur);
+        btn.setAttribute("aria-current", isCur ? "true" : "false");
+      }
+    };
+
+    const seekToChapter = (ch) => {
+      if (!video) return;
+      const chaptersDlg = $("#chapters-dialog");
+      if (chaptersDlg && chaptersDlg.open) chaptersDlg.close();
+      video.controls = true;
+      filmFrame?.classList.add("is-playing");
+      if (bigPlay) bigPlay.hidden = true;
+      const doSeek = () => {
+        video.currentTime = ch.time_sec;
+        updateActiveChapter(ch.time_sec);
+        const p = video.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      };
+      if (video.readyState >= 1) {
+        doSeek();
+      } else {
+        video.addEventListener("loadedmetadata", doSeek, { once: true });
+        video.load();
+      }
+    };
+
+    if (rail) rail.innerHTML = "";
+    if (modalGrid) modalGrid.innerHTML = "";
+
+    const SHORT_RAIL_LABELS = {
+      "00": "Ouverture",
+      I: "Villers\u2011Cotterêts",
+      II: "Varennes",
+      III: "Filain 1917",
+      IV: "Oran",
+      V: "Val\u2011d’Oise",
+      VI: "Ellezelles",
+      VII: "L’Arbre",
+      VIII: "80ᵉ ans",
+    };
+
+    for (const ch of film.chapters) {
+      const shortTitle = SHORT_RAIL_LABELS[ch.num] || cleanDisplayText(ch.title).split("·")[0].trim();
+
+      if (rail) {
+        const pill = el("button", {
+          type: "button",
+          class: "chapter-pill",
+          "data-chapter-id": ch.id,
+        });
+        pill.appendChild(el("span", { class: "chapter-pill-time" }, ch.time_label));
+        pill.appendChild(el("span", { class: "chapter-pill-name" }, shortTitle));
+        pill.addEventListener("click", () => seekToChapter(ch));
+        rail.appendChild(pill);
+      }
+
+      if (modalGrid) {
+        const card = el("button", {
+          type: "button",
+          class: "chapter-modal-card",
+          "data-chapter-id": ch.id,
+        });
+        if (ch.scene_thumb) {
+          const thumb = el("span", { class: "chapter-modal-thumb" });
+          thumb.appendChild(el("img", { src: ch.scene_thumb, alt: cleanDisplayText(ch.title), loading: "lazy" }));
+          thumb.appendChild(el("span", { class: "chapter-modal-time" }, ch.time_label));
+          card.appendChild(thumb);
+        }
+        const copy = el("span", { class: "chapter-modal-copy" });
+        copy.appendChild(el("span", { class: "chapter-modal-era" }, cleanDisplayText(ch.era)));
+        copy.appendChild(el("span", { class: "chapter-modal-title" }, cleanDisplayText(ch.title)));
+        card.appendChild(copy);
+        card.addEventListener("click", () => seekToChapter(ch));
+        modalGrid.appendChild(card);
+      }
+    }
+
+    if (video) {
+      video.addEventListener("timeupdate", () => updateActiveChapter(video.currentTime));
+      video.addEventListener("seeked", () => updateActiveChapter(video.currentTime));
+    }
+    updateActiveChapter(0);
   }
+
+  // ==================== STORIES VISUAL GALLERY + MOBILE CAROUSEL + READER MODAL ====================
+
+  function renderStories() {
+    const gallery = $("#stories-grid");
+    const dotsHost = $("#stories-dots");
+    if (!gallery) return;
+    gallery.innerHTML = "";
+    if (dotsHost) dotsHost.innerHTML = "";
+
+    DATA.stories.forEach((s, idx) => {
+      const b = branchesById.get(s.branch);
+      const vis = s.visual || {};
+      const imgSrc = STORY_VISUAL_OVERRIDE[s.number] || vis.src;
+      const titleText = STORY_TITLES[s.number] || cleanDisplayText(s.title);
+      const isFeatured = idx === 0;
+      const hookText = STORY_HOOKS[s.number] || cleanDisplayText(s.body).slice(0, 120) + "…";
+
+      const card = el("button", {
+        type: "button",
+        class: `story-teaser-card${isFeatured ? " is-featured" : ""}${vis.kind === "archive" ? " is-archive-plate" : ""}`,
+        style: `--story-accent:${b ? b.color : "var(--brass)"};`,
+        id: `story-${s.id}`,
+        role: "group",
+        "aria-roledescription": "slide",
+        "aria-label": `${idx + 1} sur ${DATA.stories.length} — ${titleText}`,
+      });
+
+      if (imgSrc) {
+        const media = el("div", { class: "story-teaser-media" });
+        media.appendChild(
+          el("img", {
+            src: imgSrc,
+            alt: vis.alt || titleText,
+            loading: idx < 3 ? "eager" : "lazy",
+            decoding: "async",
+          })
+        );
+        media.appendChild(el("span", { class: "story-teaser-badge" }, cleanDisplayText(s.era)));
+        card.appendChild(media);
+      }
+
+      const body = el("div", { class: "story-teaser-body" });
+      body.appendChild(
+        el("span", { class: "story-teaser-kicker" }, cleanDisplayText(`Chronique ${ROMAN_STORY[s.number] || s.number} · ${b ? b.short_label.replace(" / ", " & ") : ""}`))
+      );
+      body.appendChild(el("h3", { class: "story-teaser-title" }, titleText));
+      body.appendChild(el("p", { class: "story-teaser-hook" }, hookText));
+      if (isFeatured) {
+        body.appendChild(
+          el("blockquote", { class: "story-featured-quote" }, "«\u00a01, avenue des Pruniers, Cité ouvrière — acte du 10\u00a0avril 1925.\u00a0»")
+        );
+      }
+      body.appendChild(el("span", { class: "story-teaser-cta" }, "Lire la chronique →"));
+      card.appendChild(body);
+
+      card.addEventListener("click", () => openStoryReader(idx));
+      gallery.appendChild(card);
+
+      if (dotsHost) {
+        const dot = el("button", {
+          type: "button",
+          class: "story-dot-btn",
+          "aria-label": `Aller à l’histoire ${idx + 1} : ${titleText}`,
+          "aria-current": idx === 0 ? "true" : "false",
+        });
+        dot.addEventListener("click", () => scrollCarouselTo(idx));
+        dotsHost.appendChild(dot);
+      }
+    });
+
+    setupStoriesCarousel();
+  }
+
+  function updateCarouselUi(idx, announce = false) {
+    const total = DATA.stories.length;
+    currentCarouselIndex = Math.max(0, Math.min(total - 1, idx));
+    const counter = $("#stories-counter");
+    if (counter) counter.textContent = `${currentCarouselIndex + 1} / ${total}`;
+    const dots = $$("#stories-dots .story-dot-btn");
+    dots.forEach((d, i) => d.setAttribute("aria-current", i === currentCarouselIndex ? "true" : "false"));
+    if (announce) {
+      const status = $("#stories-live-status");
+      if (status) {
+        status.textContent = `Histoire ${currentCarouselIndex + 1} sur ${total} : ${cleanDisplayText(DATA.stories[currentCarouselIndex].title)}`;
+      }
+    }
+  }
+
+  function scrollCarouselTo(idx) {
+    const gallery = $("#stories-grid");
+    if (!gallery) return;
+    const total = DATA.stories.length;
+    const targetIdx = ((idx % total) + total) % total;
+    const card = gallery.children[targetIdx];
+    if (!card) return;
+    const offset = card.offsetLeft - gallery.offsetLeft;
+    gallery.scrollTo({ left: offset, behavior: "smooth" });
+    updateCarouselUi(targetIdx, true);
+  }
+
+  function setupStoriesCarousel() {
+    const gallery = $("#stories-grid");
+    if (!gallery) return;
+
+    const findNearestIndex = () => {
+      const scrollLeft = gallery.scrollLeft;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      Array.from(gallery.children).forEach((child, i) => {
+        const dist = Math.abs(child.offsetLeft - gallery.offsetLeft - scrollLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      });
+      return bestIdx;
+    };
+
+    let rafId = null;
+    let settleTimer = null;
+    let lastSettled = 0;
+
+    const onSettled = () => {
+      const idx = findNearestIndex();
+      if (idx !== lastSettled) {
+        lastSettled = idx;
+        updateCarouselUi(idx, true);
+      } else {
+        updateCarouselUi(idx, false);
+      }
+    };
+
+    gallery.addEventListener(
+      "scroll",
+      () => {
+        if (rafId === null) {
+          rafId = requestAnimationFrame(() => {
+            rafId = null;
+            updateCarouselUi(findNearestIndex(), false);
+          });
+        }
+        if (!("onscrollend" in window)) {
+          clearTimeout(settleTimer);
+          settleTimer = setTimeout(onSettled, 130);
+        }
+      },
+      { passive: true }
+    );
+
+    if ("onscrollend" in window) {
+      gallery.addEventListener("scrollend", onSettled, { passive: true });
+    }
+
+    $("#btn-story-prev")?.addEventListener("click", () => scrollCarouselTo(currentCarouselIndex - 1));
+    $("#btn-story-next")?.addEventListener("click", () => scrollCarouselTo(currentCarouselIndex + 1));
+  }
+
+  function openStoryReader(index) {
+    const total = DATA.stories.length;
+    activeStoryIndex = Math.max(0, Math.min(total - 1, index));
+    const s = DATA.stories[activeStoryIndex];
+    const b = branchesById.get(s.branch);
+    const vis = s.visual || null;
+
+    $("#story-dialog-accent").style.background = b ? b.color : "var(--brass)";
+    $("#story-dialog-meta").textContent = `Chronique ${ROMAN_STORY[s.number] || s.number} / IX · ${cleanDisplayText(s.era)}`;
+    $("#story-dialog-title").textContent = cleanDisplayText(s.title);
+    $("#btn-reader-prev").disabled = activeStoryIndex <= 0;
+    $("#btn-reader-next").disabled = activeStoryIndex >= total - 1;
+
+    const host = $("#story-dialog-content");
+    host.innerHTML = "";
+
+    if (vis && vis.src) {
+      const fig = el("figure", { class: "story-reader-figure" });
+      const imgBtn = el("button", {
+        type: "button",
+        class: `story-reader-img-btn${vis.kind === "archive" ? " is-archive" : ""}`,
+        "aria-label": `Agrandir l’image : ${cleanDisplayText(s.title)}`,
+      });
+      imgBtn.appendChild(el("img", { src: vis.src, alt: vis.alt || cleanDisplayText(s.title) }));
+      imgBtn.appendChild(
+        el("span", { class: "story-reader-zoom" }, vis.kind === "archive" ? "Agrandir le fac-similé" : "Agrandir l’illustration")
+      );
+      imgBtn.addEventListener("click", () =>
+        openSingleLightbox({
+          kicker: `Chronique ${ROMAN_STORY[s.number] || s.number} · ${cleanDisplayText(s.era)}`,
+          title: cleanDisplayText(s.title),
+          src: vis.src,
+          caption: vis.caption || s.archive_ref,
+        })
+      );
+      fig.appendChild(imgBtn);
+      if (vis.caption) {
+        fig.appendChild(el("figcaption", { class: "story-reader-figcaption" }, cleanDisplayText(vis.caption)));
+      }
+      host.appendChild(fig);
+    }
+
+    const bodyText = cleanDisplayText(s.body);
+    for (const para of bodyText.split(/\n+/).filter(Boolean)) {
+      host.appendChild(el("p", { class: "story-reader-prose" }, para));
+    }
+
+    if (s.archive_ref) {
+      host.appendChild(el("div", { class: "story-reader-archive" }, `Source d’archive : ${s.archive_ref}`));
+    }
+
+    const actions = el("div", { class: "story-reader-actions" });
+    if (vis && vis.scan_src && vis.scan_src !== vis.src) {
+      const scanBtn = el("button", { type: "button", class: "btn-outline btn-sm" }, vis.scan_label || "Voir le fac-similé original");
+      scanBtn.addEventListener("click", () =>
+        openSingleLightbox({
+          kicker: `Fac-similé original · ${cleanDisplayText(s.era)}`,
+          title: vis.scan_label || cleanDisplayText(s.title),
+          src: vis.scan_src,
+          caption: s.archive_ref,
+        })
+      );
+      actions.appendChild(scanBtn);
+    }
+    for (const pid of s.person_ids || []) {
+      const p = personsById.get(pid);
+      if (!p) continue;
+      const chip = el(
+        "button",
+        { type: "button", class: "person-chip" },
+        p.relation_short ? `${p.short_name} (${cleanDisplayText(p.relation_short)})` : p.short_name
+      );
+      chip.addEventListener("click", () => openPersonDialog(pid));
+      actions.appendChild(chip);
+    }
+    host.appendChild(actions);
+
+    const dlg = $("#story-dialog");
+    if (!dlg.open) dlg.showModal();
+    $("#story-dialog-body").scrollTop = 0;
+  }
+
+  // ==================== DESKTOP INTERACTIVE TREE CANVAS ====================
 
   function syncCanvasCardVisibility() {
     const stage = $("#tree-stage");
-    if (!stage || activeMode !== "canvas") return;
-    const sw = stage.clientWidth || 1200;
-    const sh = stage.clientHeight || 640;
+    if (!stage || stage.clientWidth === 0) return;
+    const sw = stage.clientWidth;
+    const sh = stage.clientHeight || 550;
     for (const card of $$(".tree-card")) {
       const box = NODE_POS[card.dataset.personId];
       if (!box) continue;
@@ -275,19 +734,20 @@
 
   function applyTransform() {
     const world = $("#tree-world");
+    if (!world) return;
     world.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-    $("#zoom-readout").textContent = `${Math.round(scale * 100)} %`;
+    const readout = $("#zoom-readout");
+    if (readout) readout.textContent = `${Math.round(scale * 100)} %`;
     syncCanvasCardVisibility();
   }
 
   function fitToStage() {
     const stage = $("#tree-stage");
-    const sw = stage.clientWidth || 1200;
-    const sh = stage.clientHeight || 640;
-    const pad = 24;
-    const sx = (sw - pad * 2) / WORLD_W;
-    const sy = (sh - pad * 2) / WORLD_H;
-    scale = Math.max(0.26, Math.min(1.0, Math.min(sx, sy)));
+    if (!stage || stage.clientWidth === 0) return;
+    const sw = stage.clientWidth;
+    const sh = stage.clientHeight || 550;
+    const pad = 20;
+    scale = Math.max(0.24, Math.min(1.0, Math.min((sw - pad * 2) / WORLD_W, (sh - pad * 2) / WORLD_H)));
     tx = Math.round((sw - WORLD_W * scale) / 2);
     ty = Math.round((sh - WORLD_H * scale) / 2);
     applyTransform();
@@ -295,42 +755,30 @@
 
   function focusOnNode(personId, targetScale) {
     const box = NODE_POS[personId];
-    if (!box) return;
     const stage = $("#tree-stage");
-    const sw = stage.clientWidth || 1200;
-    const sh = stage.clientHeight || 640;
-    scale = targetScale || 1.0;
-    tx = Math.round(sw / 2 - (box.x + box.w / 2) * scale);
-    ty = Math.round(sh / 2 - (box.y + box.h / 2) * scale);
+    if (!box || !stage || stage.clientWidth === 0) return;
+    scale = targetScale || 0.96;
+    tx = Math.round(stage.clientWidth / 2 - (box.x + box.w / 2) * scale);
+    ty = Math.round((stage.clientHeight || 550) / 2 - (box.y + box.h / 2) * scale);
     applyTransform();
   }
 
   function focusOnNicole() {
     const stage = $("#tree-stage");
-    const sw = stage.clientWidth || 1200;
-    const sh = stage.clientHeight || 640;
-    // Frame Nicole + BOTH parents cleanly without cutting a right-edge column in half
+    if (!stage || stage.clientWidth === 0) return;
+    const sw = stage.clientWidth;
+    const sh = stage.clientHeight || 590;
     const jean = NODE_POS["jean-andre-louis-moreau"];
     const louise = NODE_POS["louise-serfati"];
     const nic = NODE_POS["nicole-moreau"];
-    const familyTop = jean.y;
-    const familyBottom = louise.y + louise.h;
-    const familySpan = familyBottom - familyTop; // 618px
-    const fitScaleY = (sh - 34) / familySpan;
-    // Fit exact whole columns horizontally: Col 1-3 on ~1280/1440px, Col 1-2 on ~800px tablet portrait
-    let maxColRight = 1044; // Col 3 right edge (Grands-parents)
-    if (sw < 920) {
-      maxColRight = 686; // Col 2 right edge (Parents)
-    } else if (sw >= 1340) {
-      maxColRight = 1402; // Col 4 right edge (Arrière-grands-parents)
-    }
-    const fitScaleX = (sw - 48) / (maxColRight - nic.x);
-    scale = Math.max(0.84, Math.min(1.0, Math.min(fitScaleY, fitScaleX)));
-    if (Math.round(scale * 100) === 95) {
-      scale = 0.94;
-    }
-    const midY = (familyTop + familyBottom) / 2;
-    tx = Math.round(24 - nic.x * scale);
+    // Frame exactly 3 complete columns (Nicole + Parents + Grands-parents) at crisp ~96-100% scale!
+    const familySpan = louise.y + louise.h - jean.y;
+    const fitScaleY = (sh - 56) / familySpan;
+    const maxColRight = 1060; // Exact right edge of Col 3 (Grands-parents) — zero mid-name slicing!
+    const fitScaleX = (sw - 80) / (maxColRight - nic.x);
+    scale = Math.max(0.86, Math.min(1.0, Math.min(fitScaleY, fitScaleX)));
+    const midY = (jean.y + louise.y + louise.h) / 2;
+    tx = Math.round(28 - nic.x * scale);
     ty = Math.round(sh / 2 - midY * scale);
     applyTransform();
     for (const btn of $$(".depth-stop")) {
@@ -342,25 +790,20 @@
     for (const btn of $$(".depth-stop")) {
       btn.classList.toggle("is-active", Number(btn.dataset.gen) === genLevel);
     }
-    if (activeMode === "list") {
-      const target = document.getElementById(`gen-section-${genLevel}`);
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
-    const col = GEN_COLUMNS.find((c) => c.gen === genLevel);
-    if (!col) return;
-    const stage = $("#tree-stage");
-    const sw = stage.clientWidth || 1200;
-    const sh = stage.clientHeight || 640;
     if (genLevel === 1) {
       focusOnNicole();
       return;
     }
-    scale = sw < 960 ? 0.85 : 0.96;
+    const col = GEN_COLUMNS.find((c) => c.gen === genLevel);
+    const stage = $("#tree-stage");
+    if (!col || !stage || stage.clientWidth === 0) return;
+    const sw = stage.clientWidth;
+    const sh = stage.clientHeight || 550;
+    scale = sw < 960 ? 0.82 : 0.92;
     const members = DATA.persons.filter((p) => p.generation === genLevel && NODE_POS[p.id]);
     const minY = members.length ? Math.min(...members.map((p) => NODE_POS[p.id].y)) : 80;
     const maxY = members.length ? Math.max(...members.map((p) => NODE_POS[p.id].y + NODE_POS[p.id].h)) : WORLD_H / 2;
-    const targetY = members.length > 6 ? minY + 240 : (minY + maxY) / 2;
+    const targetY = members.length > 6 ? minY + 230 : (minY + maxY) / 2;
     tx = Math.round(sw / 2 - (col.x + col.w / 2) * scale);
     ty = Math.round(sh / 2 - targetY * scale);
     applyTransform();
@@ -368,9 +811,10 @@
 
   function zoomAroundCenter(factor) {
     const stage = $("#tree-stage");
-    const cx = (stage.clientWidth || 1000) / 2;
-    const cy = (stage.clientHeight || 600) / 2;
-    const next = Math.max(0.28, Math.min(1.5, scale * factor));
+    if (!stage || stage.clientWidth === 0) return;
+    const cx = stage.clientWidth / 2;
+    const cy = (stage.clientHeight || 550) / 2;
+    const next = Math.max(0.26, Math.min(1.45, scale * factor));
     const ratio = next / scale;
     tx = cx - (cx - tx) * ratio;
     ty = cy - (cy - ty) * ratio;
@@ -380,10 +824,10 @@
 
   function renderTreeCanvas() {
     const world = $("#tree-world");
+    if (!world) return;
     world.style.width = `${WORLD_W}px`;
     world.style.height = `${WORLD_H}px`;
 
-    // Uniform warm paper with delicate vertical rules (eliminates beige band cut-off artifacts)
     const bandsHost = $("#tree-depth-bands");
     bandsHost.innerHTML = "";
     for (const col of GEN_COLUMNS) {
@@ -449,41 +893,32 @@
       const x0 = right(childId);
       const y0 = cy(childId) + yOff;
       const ys = parentIds.map(cy);
-      const yMin = Math.min(y0, ...ys);
-      const yMax = Math.max(y0, ...ys);
       addPath(`M ${x0} ${y0} H ${spineX}`, branchId);
-      addPath(`M ${spineX} ${yMin} V ${yMax}`, branchId);
+      addPath(`M ${spineX} ${Math.min(y0, ...ys)} V ${Math.max(y0, ...ys)}`, branchId);
       addDot(spineX, y0, branchId);
-      for (const pid of parentIds) {
-        addPath(`M ${spineX} ${cy(pid)} H ${left(pid)}`, branchId);
-      }
+      for (const pid of parentIds) addPath(`M ${spineX} ${cy(pid)} H ${left(pid)}`, branchId);
     };
 
-    // Nicole -> parents
     const nic = NODE_POS["nicole-moreau"];
     const nx = nic.x + nic.w;
     addPath(`M ${nx} ${cy("nicole-moreau") - 28} H 354 V ${cy("jean-andre-louis-moreau")} H ${left("jean-andre-louis-moreau")}`, "val-doise-aisne", 2.6);
     addPath(`M ${nx} ${cy("nicole-moreau") + 28} H 354 V ${cy("louise-serfati")} H ${left("louise-serfati")}`, "oran-tlemcen", 2.6);
 
-    // G2 -> G3
     addPath(`M ${right("jean-andre-louis-moreau")} ${cy("jean-andre-louis-moreau")} H 712 V ${cy("louis-desire-moreau")} H ${left("louis-desire-moreau")}`, "val-doise-aisne", 2.4);
     addPath(`M 712 ${cy("jean-andre-louis-moreau")} V ${cy("hortense-delabre")} H ${left("hortense-delabre")}`, "belgique-hainaut", 2.4);
     addDot(712, cy("jean-andre-louis-moreau"), "val-doise-aisne");
     elbow("louise-serfati", ["elie-serfati", "djohar-bentata"], 712, "oran-tlemcen");
 
-    // G3 -> G4
     elbow("louis-desire-moreau", ["louis-moreau-1835", "marie-zoe-trou"], 1070, "val-doise-aisne");
     elbow("hortense-delabre", ["venerand-delabre", "adele-hardy"], 1070, "belgique-hainaut");
     elbow("elie-serfati", ["abraham-serfati", "messaouda-consani"], 1070, "oran-tlemcen");
     elbow("djohar-bentata", ["judas-bentata", "ricca-cohen"], 1070, "oran-tlemcen");
 
-    // G4 -> G5 (nested staircase spines -> strictly zero crossings)
     elbow("louis-moreau-1835", ["antoine-hubert-moreau", "marie-therese-pincebourde"], 1438, "val-doise-aisne");
     elbow("marie-zoe-trou", ["jean-francois-trou-1797", "marie-jeanne-petit"], 1430, "val-doise-aisne", 26);
     elbow("venerand-delabre", ["charles-francois-delabre", "jeanne-catherine-cornil"], 1422, "belgique-hainaut");
     elbow("adele-hardy", ["marie-augustine-hardy"], 1414, "belgique-hainaut");
 
-    // G5 -> G6 (7 nested staircase spines -> strictly zero crossings)
     elbow("antoine-hubert-moreau", ["louis-moreau-1781", "honorine-valleran"], 1798, "val-doise-aisne");
     elbow("marie-therese-pincebourde", ["michel-mellon-pincebourde", "marie-therese-delaisse"], 1792, "val-doise-aisne", 26);
     elbow("jean-francois-trou-1797", ["jean-francois-trou-1769", "marie-marguerite-davion"], 1786, "val-doise-aisne");
@@ -492,7 +927,6 @@
     elbow("jeanne-catherine-cornil", ["jean-baptiste-cornil", "jeanne-catherine-carlier"], 1768, "belgique-hainaut");
     elbow("marie-augustine-hardy", ["nicolas-hardy", "eleonore-taverne"], 1762, "belgique-hainaut");
 
-    // G6 -> G7 (12 strictly disjoint vertical ranges on spine 2146 -> zero crossings)
     elbow("louis-moreau-1781", ["christophe-moreau", "marie-anne-crosnier"], 2146, "val-doise-aisne");
     elbow("honorine-valleran", ["germain-valleran", "marie-jeanne-leroux"], 2146, "val-doise-aisne");
     elbow("michel-mellon-pincebourde", ["charles-francois-mellon-pincebourde", "genevieve-simon"], 2146, "val-doise-aisne");
@@ -506,7 +940,6 @@
     elbow("jean-baptiste-cornil", ["jean-baptiste-cornil-pere", "marie-joseph-mansart"], 2146, "belgique-hainaut");
     elbow("jeanne-catherine-carlier", ["alexis-carlier", "marie-francoise-homnoi"], 2146, "belgique-hainaut");
 
-    // Ancestor folio cards — Large, high-contrast typography for an 80-year-old reader
     const nodesHost = $("#tree-nodes");
     nodesHost.innerHTML = "";
     for (const p of DATA.persons) {
@@ -514,40 +947,39 @@
       if (!box) continue;
       const b = branchesById.get(p.branch);
       const isHero = p.id === "nicole-moreau";
-      const isShort = box.h <= 174;
 
       const btn = el("button", {
         type: "button",
-        class: `tree-card${isHero ? " is-hero" : ""}${isShort ? " is-short" : ""}`,
+        class: `tree-card${isHero ? " is-hero" : ""}`,
         "data-person-id": p.id,
         "data-branch": p.branch,
-        style: `left:${box.x}px;top:${box.y}px;width:${box.w}px;height:${box.h}px;--card-accent:${b.color};--card-border:${b.border};--card-tint:${b.tint};`,
+        style: `left:${box.x}px;top:${box.y}px;width:${box.w}px;height:${box.h}px;--card-accent:${b.color};--card-border:${b.border};`,
       });
 
       btn.appendChild(el("span", { class: "tree-card-top", "aria-hidden": "true" }));
       const body = el("span", { class: "tree-card-body" });
 
       if (isHero) {
+        const ring = el("span", { class: "hero-portrait-ring" });
+        ring.appendChild(buildNicolePortraitPicture({ lazy: true, className: "hero-portrait-img" }));
+        body.appendChild(ring);
         body.appendChild(el("span", { class: "hero-monogram-chip" }, "NM · 80\u00a0ANS"));
         body.appendChild(el("span", { class: "hero-sosa-line" }, "Toi · Point de départ · Sosa 1"));
         body.appendChild(el("span", { class: "tree-card-name" }, p.full_name));
         body.appendChild(el("span", { class: "hero-divider", "aria-hidden": "true" }, "◆"));
         body.appendChild(el("span", { class: "tree-card-dates" }, "Née le 31 décembre 1946"));
         body.appendChild(el("span", { class: "tree-card-place" }, "Villers-Cotterêts (Aisne, 02)"));
-        body.appendChild(el("span", { class: "tree-card-occ" }, "Ouvrir l'acte de naissance →"));
+        body.appendChild(el("span", { class: "tree-card-occ" }, "Ouvrir l’acte de naissance →"));
       } else {
         const folio = el("span", { class: "tree-card-folio" });
         folio.appendChild(el("span", { class: "kinship-label" }, p.relation_short || p.relation_to_nicole));
         folio.appendChild(el("span", { class: "sosa-badge" }, `Sosa ${p.sosa}`));
         body.appendChild(folio);
-
         body.appendChild(el("span", { class: "tree-card-name" }, p.full_name));
         body.appendChild(el("span", { class: "tree-card-dates" }, cleanDisplayText(p.dates_compact)));
         body.appendChild(el("span", { class: "tree-card-place" }, p.place_compact));
         const occ = p.occupation_short || p.occupation;
-        if (occ) {
-          body.appendChild(el("span", { class: "tree-card-occ" }, occ.length > 34 ? occ.slice(0, 33) + "…" : occ));
-        }
+        if (occ) body.appendChild(el("span", { class: "tree-card-occ" }, occ.length > 34 ? occ.slice(0, 33) + "…" : occ));
       }
 
       btn.appendChild(body);
@@ -556,86 +988,12 @@
     }
   }
 
-  function renderGenerationList() {
-    const host = $("#gen-list-view");
-    host.innerHTML = "";
-    const qNorm = normalize(treeQuery.trim());
-    let totalRendered = 0;
-
-    for (const g of DATA.meta.generations) {
-      const members = DATA.persons.filter((p) => {
-        if (p.generation !== g.level) return false;
-        const branchOk = activeBranch === "all" || p.branch === activeBranch || p.branch === "confluence";
-        return branchOk && matchesTreeQuery(p, qNorm);
-      });
-      if (members.length === 0) continue;
-      totalRendered += members.length;
-
-      const sec = el("section", {
-        class: "gen-section",
-        id: `gen-section-${g.level}`,
-        "data-depth": String(g.level),
-      });
-      const head = el("div", { class: "gen-section-head" });
-      const titleCol = el("div", { class: "gen-section-title-col" });
-      titleCol.appendChild(el("h2", {}, `${g.label} — ${cleanDisplayText(g.role)}`));
-      if (g.century) {
-        titleCol.appendChild(el("span", { class: "gen-section-century" }, cleanDisplayText(`${g.century} · ${g.historical_era || ""}`)));
-      }
-      head.appendChild(titleCol);
-
-      const metaRight = el("div", { class: "gen-section-meta" });
-      metaRight.appendChild(el("span", { class: "gen-section-period" }, cleanDisplayText(g.period)));
-      head.appendChild(metaRight);
-      sec.appendChild(head);
-
-      const grid = el("div", { class: "gen-cards-grid" });
-      for (const p of members) {
-        const b = branchesById.get(p.branch);
-        const card = el("button", {
-          type: "button",
-          class: `list-card${p.id === "nicole-moreau" ? " is-nicole" : ""}`,
-          "data-person-id": p.id,
-          style: `--card-accent:${b.color};--card-border:${b.border};`,
-        });
-
-        const top = el("span", { class: "list-card-head" });
-        top.appendChild(el("span", { class: "list-card-kinship" }, cleanDisplayText(p.relation_to_nicole || p.relation_short)));
-        top.appendChild(el("span", { class: "sosa-badge" }, `Sosa ${p.sosa}`));
-        card.appendChild(top);
-
-        card.appendChild(el("span", { class: "list-card-name" }, p.full_name));
-
-        const datesRow = el("span", { class: "list-card-dates-row" });
-        datesRow.appendChild(el("span", { class: "list-card-dates" }, cleanDisplayText(p.dates_compact)));
-        card.appendChild(datesRow);
-
-        card.appendChild(el("span", { class: "list-card-place" }, p.place_compact));
-        if (p.occupation_short || p.occupation) {
-          card.appendChild(el("span", { class: "list-card-occ" }, p.occupation_short || p.occupation));
-        }
-        card.appendChild(el("span", { class: "list-card-cta" }, "Lire la fiche et voir l'acte →"));
-        card.addEventListener("click", () => openPersonDialog(p.id));
-        grid.appendChild(card);
-      }
-
-      sec.appendChild(grid);
-      host.appendChild(sec);
-    }
-
-    if (totalRendered === 0) {
-      host.appendChild(
-        el("div", { class: "empty-state" }, "Aucun ancêtre ne correspond à ce filtre ou à cette recherche.")
-      );
-    }
-  }
-
   function applyTreeFilters(focusFirstMatch = false) {
     const qNorm = normalize(treeQuery.trim());
     let matchCount = 0;
     let firstMatchId = null;
 
-    for (const pill of $$("#panel-arbre .filter-pill")) {
+    for (const pill of $$("#tree-desktop-shell .filter-pill")) {
       pill.classList.toggle("is-active", pill.dataset.branch === activeBranch);
     }
 
@@ -643,7 +1001,7 @@
       const pid = card.dataset.personId;
       const p = personsById.get(pid);
       const branchOk = activeBranch === "all" || card.dataset.branch === activeBranch || card.dataset.branch === "confluence";
-      const searchOk = !qNorm || (p && matchesTreeQuery(p, qNorm));
+      const searchOk = !qNorm || (p && matchesQuery(p, qNorm));
       const keep = branchOk && searchOk;
       card.classList.toggle("is-dimmed", !keep);
       card.classList.toggle("is-match", Boolean(qNorm && keep));
@@ -660,267 +1018,150 @@
     }
 
     const status = $("#tree-search-status");
-    if (qNorm) {
-      status.textContent = matchCount === 0 ? "0 résultat" : `${matchCount} trouvé${matchCount > 1 ? "s" : ""}`;
-      status.hidden = false;
-    } else {
-      status.hidden = true;
+    if (status) {
+      if (qNorm) {
+        status.textContent = matchCount === 0 ? "0 résultat" : `${matchCount} trouvé${matchCount > 1 ? "s" : ""}`;
+        status.hidden = false;
+      } else {
+        status.hidden = true;
+      }
     }
 
-    if (focusFirstMatch && firstMatchId && activeMode === "canvas") {
-      focusOnNode(firstMatchId, 1.0);
+    if (focusFirstMatch && firstMatchId) {
+      focusOnNode(firstMatchId, 0.98);
     }
-
-    renderGenerationList();
   }
 
-  function renderStories() {
-    const grid = $("#stories-grid");
-    grid.innerHTML = "";
-    DATA.stories.forEach((s, idx) => {
-      const b = branchesById.get(s.branch);
-      const isFeatured = idx === 0;
-      const vis = s.visual || null;
-      const card = el("article", {
-        class: `story-card${isFeatured ? " is-featured" : ""}${vis && vis.kind === "archive" ? " is-archive-plate" : ""}`,
-        style: `--story-accent:${b.color};`,
-        id: `story-${s.id}`,
-      });
+  function setTreeFullscreen(enable) {
+    isTreeFullscreen = Boolean(enable);
+    const shell = $("#tree-desktop-shell");
+    const exitBtn = $("#btn-tree-exit-fs");
+    const fsLabel = $("#tree-fs-label");
+    if (shell) shell.classList.toggle("is-fullscreen", isTreeFullscreen);
+    if (exitBtn) exitBtn.hidden = !isTreeFullscreen;
+    if (fsLabel) fsLabel.textContent = isTreeFullscreen ? "Quitter" : "Plein écran";
+    requestAnimationFrame(() => focusOnNicole());
+  }
 
-      if (vis && vis.src) {
-        const figure = el("figure", { class: "story-figure" });
-        const imgBtn = el("button", {
+  // ==================== FULL-SCREEN ANCESTOR EXPLORER MODAL (G1 -> G7 TABS) ====================
+
+  function renderExplorerTabs() {
+    const host = $("#explorer-gen-tabs");
+    if (!host) return;
+    host.innerHTML = "";
+    const tabs = [
+      { gen: 0, label: "Tous (59 + toi)" },
+      ...DATA.meta.generations.map((g) => {
+        const cnt = DATA.persons.filter((p) => p.generation === g.level).length;
+        return { gen: g.level, label: `G${g.level} (${cnt})` };
+      }),
+    ];
+    for (const t of tabs) {
+      const btn = el(
+        "button",
+        {
           type: "button",
-          class: "story-img-btn",
-          "aria-label": `Agrandir : ${s.title}`,
+          role: "tab",
+          class: "gen-tab-btn",
+          "aria-selected": String(explorerGen === t.gen),
+          "data-exp-gen": String(t.gen),
+        },
+        t.label
+      );
+      btn.addEventListener("click", () => {
+        explorerGen = t.gen;
+        renderExplorerTabs();
+        renderExplorerList();
+      });
+      host.appendChild(btn);
+    }
+  }
+
+  function renderExplorerList() {
+    const host = $("#explorer-list-host");
+    if (!host) return;
+    host.innerHTML = "";
+
+    for (const pill of $$("#explorer-branch-bar .filter-pill")) {
+      pill.classList.toggle("is-active", pill.dataset.expBranch === explorerBranch);
+    }
+
+    const qNorm = normalize(explorerQuery.trim());
+    // When searching, search across all generations so nothing is hidden!
+    const targetGens = qNorm || explorerGen === 0 ? DATA.meta.generations : DATA.meta.generations.filter((g) => g.level === explorerGen);
+
+    let rendered = 0;
+    for (const g of targetGens) {
+      const members = DATA.persons.filter((p) => {
+        if (p.generation !== g.level) return false;
+        const brOk = explorerBranch === "all" || p.branch === explorerBranch || p.branch === "confluence";
+        return brOk && matchesQuery(p, qNorm);
+      });
+      if (!members.length) continue;
+      rendered += members.length;
+
+      const banner = el("div", { class: "explorer-gen-banner" });
+      banner.appendChild(el("h2", {}, `${g.label} — ${cleanDisplayText(g.role)}`));
+      banner.appendChild(el("span", {}, cleanDisplayText(g.period)));
+      host.appendChild(banner);
+
+      const grid = el("div", { class: "explorer-cards-grid" });
+      for (const p of members) {
+        const b = branchesById.get(p.branch);
+        const card = el("button", {
+          type: "button",
+          class: "explorer-card",
+          "data-person-id": p.id,
+          style: `--card-accent:${b.color};`,
         });
-        imgBtn.appendChild(
-          el("img", {
-            src: vis.src,
-            alt: vis.alt || s.title,
-            loading: "eager",
-          })
-        );
-        imgBtn.appendChild(
-          el(
-            "span",
-            { class: "story-img-zoom-hint" },
-            vis.kind === "archive" ? "Fac-similé d'archive · Agrandir" : "Illustration · Reconstitution"
-          )
-        );
-        imgBtn.addEventListener("click", () =>
-          openSingleLightbox({
-            kicker: `Chronique ${ROMAN_STORY[s.number] || s.number} · ${cleanDisplayText(s.era)}`,
-            title: s.title,
-            src: vis.src,
-            caption: vis.caption || s.archive_ref,
-          })
-        );
-        figure.appendChild(imgBtn);
-        if (vis.caption) {
-          figure.appendChild(el("figcaption", { class: "story-figcaption" }, cleanDisplayText(vis.caption)));
-        }
-        card.appendChild(figure);
-      }
 
-      const content = el("div", { class: "story-content" });
+        const head = el("span", { class: "explorer-card-head" });
+        head.appendChild(el("span", { class: "explorer-card-kin" }, cleanDisplayText(p.relation_short || p.relation_to_nicole)));
+        head.appendChild(el("span", { class: "sosa-badge" }, `Sosa ${p.sosa}`));
 
-      const head = el("div", { class: "story-head" });
-      head.appendChild(
-        el("span", { class: "story-roman" }, `Chronique ${ROMAN_STORY[s.number] || s.number} · ${s.lineage_side || b.short_label}`)
-      );
-      head.appendChild(el("span", { class: "story-era" }, cleanDisplayText(s.era)));
-      content.appendChild(head);
-
-      content.appendChild(el("h3", { class: "story-title" }, cleanDisplayText(s.title)));
-      content.appendChild(el("p", { class: "story-body" }, cleanDisplayText(s.body)));
-
-      const footer = el("div", { class: "story-footer" });
-      footer.appendChild(el("div", { class: "story-archive" }, `Archive : ${s.archive_ref}`));
-
-      const actionsRow = el("div", { class: "story-people" });
-      if (vis && vis.scan_src && vis.scan_src !== vis.src) {
-        const scanBtn = el("button", { type: "button", class: "story-scan-link" }, vis.scan_label || "Voir le fac-similé original");
-        scanBtn.addEventListener("click", () =>
-          openSingleLightbox({
-            kicker: `Fac-similé d'archive original · ${cleanDisplayText(s.era)}`,
-            title: vis.scan_label || s.title,
-            src: vis.scan_src,
-            caption: s.archive_ref,
-          })
-        );
-        actionsRow.appendChild(scanBtn);
-      }
-      for (const pid of s.person_ids.slice(0, 5)) {
-        const p = personsById.get(pid);
-        if (!p) continue;
-        const label = p.relation_short ? `${p.short_name} (${cleanDisplayText(p.relation_short)})` : p.short_name;
-        const chip = el("button", { type: "button", class: "person-chip" }, label);
-        chip.addEventListener("click", () => openPersonDialog(pid));
-        actionsRow.appendChild(chip);
-      }
-      footer.appendChild(actionsRow);
-      content.appendChild(footer);
-      card.appendChild(content);
-
-      grid.appendChild(card);
-    });
-  }
-
-  function renderFilmView() {
-    const film = DATA.film;
-    if (!film) return;
-    const grid = $("#film-chapters-grid");
-    if (!grid) return;
-    grid.innerHTML = "";
-
-    const specs = $("#film-specs");
-    const renderSpecs = (durSec) => {
-      if (!specs) return;
-      let durLabel = film.duration_label;
-      if (typeof durSec === "number" && Number.isFinite(durSec) && durSec > 0) {
-        const mins = Math.floor(durSec / 60);
-        const secs = Math.floor(durSec % 60);
-        durLabel = `${mins}\u00a0min\u00a0${String(secs).padStart(2, "0")}`;
-      }
-      specs.innerHTML = "";
-      specs.appendChild(el("span", {}, `Durée : ${durLabel}`));
-      specs.appendChild(el("span", { class: "fleuron", "aria-hidden": "true" }, "·"));
-      specs.appendChild(el("span", {}, "Full HD 1080p"));
-      specs.appendChild(el("span", { class: "fleuron", "aria-hidden": "true" }, "·"));
-      specs.appendChild(el("span", {}, "Musique originale"));
-    };
-    renderSpecs(null);
-
-    const video = $("#film-player");
-    if (video) {
-      video.addEventListener("loadedmetadata", () => renderSpecs(video.duration));
-      if (video.readyState >= 1) renderSpecs(video.duration);
-    }
-    const bigPlay = $("#btn-film-big-play");
-    const activeLabel = $("#film-active-chapter");
-
-    const syncPlayOverlay = () => {
-      if (!bigPlay || !video) return;
-      bigPlay.hidden = !video.paused && !video.ended;
-    };
-
-    if (bigPlay && video) {
-      bigPlay.addEventListener("click", () => {
-        const p = video.play();
-        if (p && typeof p.catch === "function") p.catch(() => {});
-      });
-      video.addEventListener("play", syncPlayOverlay);
-      video.addEventListener("pause", syncPlayOverlay);
-      video.addEventListener("ended", syncPlayOverlay);
-    }
-
-    const updateActiveChapter = (currentTime) => {
-      let current = film.chapters[0];
-      for (const ch of film.chapters) {
-        if (currentTime + 0.15 >= ch.time_sec) current = ch;
-      }
-      if (!current) return;
-      if (activeLabel) {
-        activeLabel.textContent = `${current.time_label} · ${cleanDisplayText(current.title)} (${cleanDisplayText(current.era)})`;
-      }
-      for (const btn of $$(".chapter-card")) {
-        const isCur = btn.dataset.chapterId === current.id;
-        btn.classList.toggle("is-playing", isCur);
-        btn.setAttribute("aria-current", isCur ? "true" : "false");
-      }
-    };
-
-    for (const ch of film.chapters) {
-      const b = branchesById.get(ch.branch);
-      const card = el("button", {
-        type: "button",
-        class: "chapter-card",
-        "data-chapter-id": ch.id,
-        "data-time": String(ch.time_sec),
-        style: `--chapter-accent:${b ? b.color : "var(--brass)"};`,
-      });
-
-      if (ch.scene_thumb) {
-        const thumb = el("span", { class: "chapter-thumb" });
-        thumb.appendChild(
-          el("img", {
-            src: ch.scene_thumb,
-            alt: `Aperçu — ${ch.title} (${cleanDisplayText(ch.era)})`,
-            loading: "lazy",
-          })
-        );
-        thumb.appendChild(el("span", { class: "chapter-time-pill" }, ch.time_label));
-        card.appendChild(thumb);
-      }
-
-      const body = el("span", { class: "chapter-card-body" });
-      const head = el("span", { class: "chapter-card-meta" });
-      head.appendChild(el("span", { class: "chapter-roman" }, ch.num === "00" ? "Ouverture" : `Étape ${ch.num}`));
-      head.appendChild(el("span", { class: "chapter-era" }, cleanDisplayText(ch.era)));
-      body.appendChild(head);
-      body.appendChild(el("span", { class: "chapter-title" }, cleanDisplayText(ch.title)));
-      card.appendChild(body);
-
-      card.addEventListener("click", () => {
-        if (!video) return;
-        const seekAndPlay = () => {
-          video.currentTime = ch.time_sec;
-          updateActiveChapter(ch.time_sec);
-          const p = video.play();
-          if (p && typeof p.catch === "function") p.catch(() => {});
-        };
-        if (video.readyState >= 1) {
-          seekAndPlay();
+        if (p.id === "nicole-moreau") {
+          const row = el("span", { class: "explorer-card-nicole-row" });
+          const picWrap = el("span", { class: "explorer-nicole-pic" });
+          picWrap.appendChild(buildNicolePortraitPicture({ lazy: true }));
+          const col = el("span", { style: "display:flex;flex-direction:column;gap:0.15rem;flex:1;min-width:0;" });
+          col.appendChild(head);
+          col.appendChild(el("span", { class: "explorer-card-name" }, p.full_name));
+          col.appendChild(el("span", { class: "explorer-card-dates" }, cleanDisplayText(p.dates_compact)));
+          row.appendChild(picWrap);
+          row.appendChild(col);
+          card.appendChild(row);
         } else {
-          video.addEventListener("loadedmetadata", seekAndPlay, { once: true });
-          video.load();
+          card.appendChild(head);
+          card.appendChild(el("span", { class: "explorer-card-name" }, p.full_name));
+          card.appendChild(el("span", { class: "explorer-card-dates" }, cleanDisplayText(p.dates_compact)));
         }
-        video.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
 
-      grid.appendChild(card);
+        card.appendChild(el("span", { class: "explorer-card-place" }, p.place_compact));
+        card.addEventListener("click", () => openPersonDialog(p.id));
+        grid.appendChild(card);
+      }
+      host.appendChild(grid);
     }
 
-    if (video) {
-      video.addEventListener("timeupdate", () => updateActiveChapter(video.currentTime));
-      video.addEventListener("seeked", () => updateActiveChapter(video.currentTime));
+    if (rendered === 0) {
+      host.appendChild(el("div", { class: "empty-state" }, "Aucun ancêtre ne correspond à ce filtre."));
     }
-    updateActiveChapter(0);
+    host.scrollTop = 0;
   }
 
-  function renderPosterGallery() {
-    const grid = $("#sheets-grid");
-    grid.innerHTML = "";
-
-    POSTER_SHEETS.forEach((sheet, idx) => {
-      const card = el("button", {
-        type: "button",
-        class: "sheet-card",
-        "data-sheet-id": sheet.id,
-        "aria-label": `Inspecter ${sheet.code} — ${sheet.title}`,
-      });
-
-      const thumb = el("span", { class: "sheet-thumb" });
-      thumb.appendChild(
-        el("img", {
-          src: sheet.src,
-          alt: `${sheet.code} : ${sheet.title}`,
-          loading: idx < 4 ? "eager" : "lazy",
-        })
-      );
-      card.appendChild(thumb);
-
-      const meta = el("span", { class: "sheet-meta" });
-      meta.appendChild(el("span", { class: "sheet-code" }, sheet.code));
-      meta.appendChild(el("span", { class: "sheet-page" }, `Page ${sheet.page} / 13`));
-      card.appendChild(meta);
-
-      card.appendChild(el("span", { class: "sheet-desc" }, sheet.desc));
-      card.addEventListener("click", () => openLightbox(idx + 1));
-      grid.appendChild(card);
-    });
+  function openExplorerModal({ branch = "all", gen = 1 } = {}) {
+    explorerBranch = branch;
+    explorerGen = branch !== "all" ? 0 : gen;
+    explorerQuery = "";
+    const inp = $("#explorer-search");
+    if (inp) inp.value = "";
+    renderExplorerTabs();
+    renderExplorerList();
+    const dlg = $("#explorer-dialog");
+    if (dlg && !dlg.open) dlg.showModal();
   }
+
+  // ==================== REGISTRE & SOURCES MODAL ====================
 
   function renderRegistreKpis() {
     const direct = DATA.persons;
@@ -928,17 +1169,14 @@
     const collateralCount = (DATA.collateral_persons || []).length;
 
     const kpis = [
-      { value: "250\u00a0ans", label: "De 1946 jusque vers 1695", sub: "Doyen daté vers 1725 (Jean-Baptiste Cornil) · 7 générations" },
-      { value: String(verifiedAncestors), label: "Ancêtres directs", sub: "Tous établis sur actes d'état civil et paroissiaux" },
-      { value: "4 terres", label: "Quatre berceaux familiaux", sub: "Val-d'Oise et Aisne, Hainaut belge, Oran et Nièvre" },
-      {
-        value: String(collateralCount),
-        label: collateralCount > 1 ? "Oncles attestés" : "Oncle attesté",
-        sub: (DATA.collateral_persons || []).map((c) => `${c.short_name} (${c.dates_compact})`).join(" · "),
-      },
+      { value: "250\u00a0ans", label: "1946 → vers 1695", sub: "Doyen né vers 1725 · 7 générations" },
+      { value: String(verifiedAncestors), label: "Ancêtres directs", sub: "Établis sur actes originaux" },
+      { value: "4 terres", label: "Berceaux familiaux", sub: "Val-d’Oise, Aisne, Hainaut, Oran" },
+      { value: String(collateralCount), label: "Oncles attestés", sub: (DATA.collateral_persons || []).map((c) => c.short_name).join(" · ") },
     ];
 
     const host = $("#registre-kpis");
+    if (!host) return;
     host.innerHTML = "";
     for (const k of kpis) {
       const item = el("div", { class: "ledger-stat" });
@@ -951,21 +1189,22 @@
 
   function renderRegistreTable() {
     const tbody = $("#registre-tbody");
+    if (!tbody) return;
     tbody.innerHTML = "";
     const qNorm = normalize(registreQuery.trim());
 
     const rows = allRegisterPeople.filter((p) => {
       if (registreCertFilter === "verified" && p.certainty < 99) return false;
       if (registreCertFilter === "agatha" && p.branch !== "belgique-hainaut") return false;
-      return matchesTreeQuery(p, qNorm);
+      return matchesQuery(p, qNorm);
     });
 
     for (const p of rows) {
       const b = branchesById.get(p.branch);
       const tr = el("tr");
 
-      const kinTd = el("td", { class: "col-lien" });
-      kinTd.appendChild(el("div", { class: "registre-kinship" }, p.relation_short || p.relation_to_nicole));
+      const kinTd = el("td");
+      kinTd.appendChild(el("div", {}, p.relation_short || p.relation_to_nicole));
       kinTd.appendChild(el("div", { class: "registre-sosa-sub" }, p.sosa ? `Sosa ${p.sosa}` : "Collatéral"));
       tr.appendChild(kinTd);
 
@@ -975,25 +1214,19 @@
       nameTd.appendChild(nameBtn);
       tr.appendChild(nameTd);
 
-      const eraTd = el("td");
-      eraTd.appendChild(el("div", {}, `Gén. ${ROMAN_GEN[p.generation] || p.generation}`));
-      tr.appendChild(eraTd);
+      tr.appendChild(el("td", {}, `G${p.generation}`));
 
       const datesTd = el("td");
-      datesTd.appendChild(el("div", {}, cleanDisplayText(p.dates_compact).replace(/80 ans/g, "80\u00a0ans")));
+      datesTd.appendChild(el("div", {}, cleanDisplayText(p.dates_compact)));
       datesTd.appendChild(el("div", { class: "registre-place" }, p.place_compact));
       tr.appendChild(datesTd);
 
       const branchTd = el("td");
       const brSpan = el("span", { class: "registre-branch" });
       brSpan.appendChild(el("span", { class: "swatch", style: `background:${b.color};`, "aria-hidden": "true" }));
-      brSpan.appendChild(el("span", {}, b.short_label.replace(" / ", " et ")));
+      brSpan.appendChild(el("span", {}, b.short_label.replace(" / ", " & ")));
       branchTd.appendChild(brSpan);
       tr.appendChild(branchTd);
-
-      const certTd = el("td");
-      certTd.appendChild(el("span", { class: "registre-source-label" }, "Acte original"));
-      tr.appendChild(certTd);
 
       const cotesText = (p.archives || []).map((a) => a.reference).join(" · ");
       tr.appendChild(el("td", { class: "registre-cotes" }, cotesText));
@@ -1003,17 +1236,16 @@
 
     if (rows.length === 0) {
       const tr = el("tr");
-      const td = el("td", { colspan: "7" }, "Aucune entrée ne correspond à ce filtre.");
-      tr.appendChild(td);
+      tr.appendChild(el("td", { colspan: "6" }, "Aucune entrée ne correspond à ce filtre."));
       tbody.appendChild(tr);
     }
   }
 
   function renderResearchLeads() {
     const grid = $("#leads-grid");
+    if (!grid) return;
     grid.innerHTML = "";
-    const leads = DATA.meta.research_leads || [];
-    for (const lead of leads) {
+    for (const lead of DATA.meta.research_leads || []) {
       const b = branchesById.get(lead.branch);
       const card = el("article", {
         class: "lead-card",
@@ -1028,155 +1260,38 @@
     }
   }
 
-  function applyViewMode() {
-    const isCanvas = activeMode === "canvas";
-    $("#btn-mode-canvas").classList.toggle("is-active", isCanvas);
-    $("#btn-mode-list").classList.toggle("is-active", !isCanvas);
-    $("#tree-frame").hidden = !isCanvas;
-    $("#zoom-controls").hidden = !isCanvas;
-    $("#gen-list-view").hidden = isCanvas;
-    $("#tree-hint").textContent = isCanvas
-      ? "Clique sur une carte pour lire la biographie et voir l'acte original. Fais glisser la planche vers la droite pour remonter le temps jusque vers 1695."
-      : "Parcours les sept générations de 1946 jusque vers 1695 et clique sur une carte pour ouvrir l'acte original.";
-    if (isCanvas) {
-      requestAnimationFrame(() => focusOnNicole());
-    }
+  function openRegistreModal() {
+    const dlg = $("#registre-dialog");
+    if (dlg && !dlg.open) dlg.showModal();
   }
 
-  function ensureCarteInitialized() {
-    if (carteInitialized || !window.NOUS_CARTE) return Promise.resolve();
-    if (!carteInitPromise) {
-      carteInitPromise = Promise.resolve(
-        window.NOUS_CARTE.init({
-          data: DATA,
-          personsById,
-          openPersonDialog,
-        })
-      ).then(() => {
-        carteInitialized = true;
+  // ==================== POSTER 12 PLATES GALLERY MODAL ====================
+
+  function renderPosterGallery() {
+    const grid = $("#sheets-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    POSTER_SHEETS.forEach((sheet, idx) => {
+      const card = el("button", {
+        type: "button",
+        class: "sheet-card",
+        "data-sheet-id": sheet.id,
+        "aria-label": `Inspecter ${sheet.code} — ${sheet.title}`,
       });
-    }
-    return carteInitPromise;
+      const thumb = el("span", { class: "sheet-thumb" });
+      thumb.appendChild(el("img", { src: sheet.src, alt: `${sheet.code} : ${sheet.title}`, loading: "lazy" }));
+      card.appendChild(thumb);
+      const meta = el("span", { class: "sheet-meta" });
+      meta.appendChild(el("span", { class: "sheet-code" }, sheet.code));
+      meta.appendChild(el("span", { class: "sheet-page" }, `Page ${sheet.page} / 13`));
+      card.appendChild(meta);
+      card.appendChild(el("span", { class: "sheet-desc" }, sheet.desc));
+      card.addEventListener("click", () => openLightbox(idx + 1));
+      grid.appendChild(card);
+    });
   }
 
-  const supportsScrollTargetGroup =
-    typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("scroll-target-group: auto");
-
-  function setActiveNavLink(sectionId) {
-    activeSection = sectionId;
-    const links = $$(".nav-link");
-    for (const link of links) {
-      const isCurrent = link.dataset.section === sectionId;
-      // Only manage .target-current fallback class when native CSS :target-current is unavailable
-      // (prevents double-underlines in Chrome 140+ where :target-current is native!).
-      if (!supportsScrollTargetGroup) {
-        link.classList.toggle("target-current", isCurrent);
-      } else {
-        link.classList.remove("target-current");
-      }
-      link.setAttribute("aria-current", isCurrent ? "true" : "false");
-    }
-  }
-
-  function scrollToSection(key, opts = {}) {
-    const sectionId = VUE_TO_SECTION[key] || key;
-    const target = document.getElementById(sectionId);
-    if (!target) return;
-
-    if (sectionId === "registre" && opts.expandRegistre !== false) {
-      const disc = $("#registre-disclosure");
-      if (disc) disc.open = true;
-    }
-
-    if (sectionId !== "film") {
-      const video = $("#film-player");
-      if (video && !video.paused) video.pause();
-    }
-
-    setActiveNavLink(sectionId);
-
-    const behavior = opts.scrollInstant ? "instant" : "smooth";
-    target.scrollIntoView({ behavior, block: "start" });
-
-    if (sectionId === "arbre" && activeMode === "canvas") {
-      requestAnimationFrame(() => focusOnNicole());
-    }
-
-    if (sectionId === "carte" && window.NOUS_CARTE) {
-      ensureCarteInitialized().then(() => {
-        window.NOUS_CARTE.onShow(opts.act, Boolean(opts.finale), opts);
-      });
-    }
-  }
-
-  function setupScrollspyAndCarteLifecycle() {
-    const sections = ["film", "carte", "histoires", "arbre", "registre", "imprimer"]
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    // Modern Web Guidance Scrollspy:
-    // - When native scroll-target-group is supported, let :target-current own the single visual active underline and mirror aria-current on scrollend.
-    // - Otherwise, run the IntersectionObserver fallback with .target-current.
-    if (supportsScrollTargetGroup) {
-      const syncNativeAria = () => {
-        const currentLink = document.querySelector("#site-nav a:target-current");
-        const secId = currentLink?.dataset.section || "film";
-        setActiveNavLink(secId);
-      };
-      syncNativeAria();
-      document.addEventListener("scrollend", syncNativeAria, { passive: true });
-    } else if (typeof IntersectionObserver !== "undefined" && sections.length) {
-      const spy = new IntersectionObserver(
-        () => {
-          let bestId = null;
-          let bestScore = -1;
-          const anchorY = Math.min(220, window.innerHeight * 0.28);
-          for (const sec of sections) {
-            const r = sec.getBoundingClientRect();
-            const visibleH = Math.max(0, Math.min(window.innerHeight, r.bottom) - Math.max(0, r.top));
-            if (visibleH <= 0) continue;
-            const containsAnchor = r.top <= anchorY && r.bottom >= anchorY;
-            const score = (containsAnchor ? 10000 : 0) + visibleH - Math.abs(r.top - anchorY) * 0.35;
-            if (score > bestScore) {
-              bestScore = score;
-              bestId = sec.id;
-            }
-          }
-          if (bestId) setActiveNavLink(bestId);
-        },
-        { threshold: [0, 0.08, 0.25, 0.5, 0.75] }
-      );
-      for (const sec of sections) spy.observe(sec);
-    }
-
-    // La Carte One-Page lifecycle: zero-network offline SVG preview before arrival,
-    // MapLibre 2.5D tile loading + clean autoplay start ONLY upon actually entering #carte,
-    // and clean pause when leaving #carte (never loops or fetches tiles in background while at Le Film!).
-    const carteSection = document.getElementById("carte");
-    if (carteSection && typeof IntersectionObserver !== "undefined") {
-      ensureCarteInitialized().then(() => {
-        if (window.NOUS_CARTE) window.NOUS_CARTE.prepareStaticPreview();
-      });
-
-      const playObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.30) {
-              ensureCarteInitialized().then(() => {
-                if (window.NOUS_CARTE) window.NOUS_CARTE.onEnterViewport();
-              });
-            } else if (!entry.isIntersecting || entry.intersectionRatio < 0.06) {
-              if (carteInitialized && window.NOUS_CARTE) {
-                window.NOUS_CARTE.onLeaveViewport();
-              }
-            }
-          }
-        },
-        { threshold: [0, 0.06, 0.30, 0.6] }
-      );
-      playObserver.observe(carteSection);
-    }
-  }
+  // ==================== PERSON ARCHIVE DOSSIER DRAWER ====================
 
   function openPersonDialog(personId) {
     const p = personsById.get(personId);
@@ -1185,16 +1300,39 @@
     const dialog = $("#person-dialog");
 
     $("#dialog-accent-bar").style.background = b.color;
+    const portraitSlot = $("#dialog-portrait-slot");
+    if (portraitSlot) {
+      portraitSlot.innerHTML = "";
+      if (p.id === "nicole-moreau") {
+        const pBtn = el("button", {
+          type: "button",
+          class: "dialog-portrait-btn",
+          "aria-label": "Agrandir le portrait de Nicole Moreau",
+        });
+        pBtn.appendChild(buildNicolePortraitPicture({ className: "dialog-portrait-img" }));
+        pBtn.addEventListener("click", () =>
+          openSingleLightbox({
+            kicker: "Portrait · 80ᵉ anniversaire",
+            title: "Nicole Moreau",
+            src: NICOLE_PORTRAIT.jpg,
+            caption: "Nicole Moreau — Née le 31 décembre 1946 à Villers-Cotterêts (Aisne).",
+          })
+        );
+        portraitSlot.appendChild(pBtn);
+        portraitSlot.hidden = false;
+      } else {
+        portraitSlot.hidden = true;
+      }
+    }
+
     const metaHost = $("#dialog-folio-meta");
     metaHost.innerHTML = "";
-    const kinshipStr = p.relation_to_nicole || p.relation_short || "";
-    metaHost.appendChild(el("span", { class: "dialog-kinship-label", style: `color:${b.color};` }, kinshipStr));
-    // Avoid duplicating "Point de départ" on Nicole's card
+    metaHost.appendChild(el("span", { style: `color:${b.color};` }, p.relation_to_nicole || p.relation_short || ""));
     if (p.years_before_nicole && p.generation > 1) {
-      metaHost.appendChild(el("span", { class: "dialog-meta-sep", "aria-hidden": "true" }, "·"));
-      metaHost.appendChild(el("span", { class: "dialog-meta-item" }, cleanDisplayText(p.years_before_nicole)));
+      metaHost.appendChild(el("span", { "aria-hidden": "true" }, "·"));
+      metaHost.appendChild(el("span", {}, cleanDisplayText(p.years_before_nicole)));
     }
-    metaHost.appendChild(el("span", { class: "dialog-meta-sep", "aria-hidden": "true" }, "·"));
+    metaHost.appendChild(el("span", { "aria-hidden": "true" }, "·"));
     metaHost.appendChild(el("span", { class: "dialog-sosa-pill" }, p.sosa ? `Sosa ${p.sosa}` : "Collatéral"));
 
     $("#dialog-person-name").textContent = p.full_name;
@@ -1209,18 +1347,19 @@
     const body = $("#dialog-body");
     body.innerHTML = "";
 
-    const banner = el("div", { class: "cert-banner is-verified" });
-    banner.appendChild(el("span", {}, `Preuve archivistique : ${p.certainty} % — ${p.certainty_label}`));
-    banner.appendChild(el("span", { class: "cert-banner-side" }, p.lineage_side || b.short_label));
+    const banner = el("div", { class: "cert-banner" });
+    const stamp = el("span", {});
+    stamp.appendChild(el("span", { class: "cert-banner-check", "aria-hidden": "true" }, "✓ "));
+    stamp.appendChild(document.createTextNode("Acte original consulté"));
+    banner.appendChild(stamp);
+    banner.appendChild(el("span", { class: "cert-banner-side" }, cleanDisplayText(p.lineage_side || b.short_label)));
     body.appendChild(banner);
 
     const dl = el("dl", { class: "facts-grid" });
+    const factEntries = [];
     const addFact = (label, value, full = false) => {
       if (!value) return;
-      const box = el("div", { class: `fact-item${full ? " is-full" : ""}` });
-      box.appendChild(el("dt", {}, label));
-      box.appendChild(el("dd", {}, cleanDisplayText(value)));
-      dl.appendChild(box);
+      factEntries.push({ label, value: cleanDisplayText(value), full });
     };
 
     const birthMain = [p.birth_date, p.birth_place].filter(Boolean).join(" — ");
@@ -1239,17 +1378,25 @@
       addFact("Décès", deathText);
     }
     if (p.occupation) addFact("Métier", p.occupation);
-    // Privacy care for public URL: omit living residence of Nicole Moreau while keeping her 1946 birth record intact
+    // Privacy care on public site: omit Nicole's current living address while keeping 1946 birth record
     if (p.residence && p.id !== "nicole-moreau") addFact("Domicile", p.residence);
+    // If only a single fact exists (e.g., Nicole's birth record), span full width cleanly (zero empty half-column!)
+    if (factEntries.length === 1) factEntries[0].full = true;
+    for (const fe of factEntries) {
+      const box = el("div", { class: `fact-item${fe.full ? " is-full" : ""}` });
+      box.appendChild(el("dt", {}, fe.label));
+      box.appendChild(el("dd", {}, fe.value));
+      dl.appendChild(box);
+    }
     if (p.marriages && p.marriages.length && p.id !== "nicole-moreau") {
       const box = el("div", { class: "fact-item is-full" });
       box.appendChild(el("dt", {}, p.marriages.length > 1 ? "Unions" : "Union"));
       const dd = el("dd");
       if (p.marriages.length === 1) {
-        dd.textContent = p.marriages[0];
+        dd.textContent = cleanDisplayText(p.marriages[0]);
       } else {
         const ul = el("ul");
-        for (const m of p.marriages) ul.appendChild(el("li", {}, m));
+        for (const m of p.marriages) ul.appendChild(el("li", {}, cleanDisplayText(m)));
         dd.appendChild(ul);
       }
       box.appendChild(dd);
@@ -1267,21 +1414,13 @@
     const relChips = [];
     const fmtRel = (prefix, rel) => {
       const r = rel.relation_short || "";
-      if (r && r.toLowerCase().includes(prefix.toLowerCase())) {
-        return `${r} · ${rel.short_name}`;
-      }
+      if (r && r.toLowerCase().includes(prefix.toLowerCase())) return `${r} · ${rel.short_name}`;
       return `${prefix} · ${rel.short_name}`;
     };
-    if (p.father_id && personsById.has(p.father_id)) {
-      relChips.push({ label: fmtRel("Père", personsById.get(p.father_id)), id: p.father_id });
-    }
-    if (p.mother_id && personsById.has(p.mother_id)) {
-      relChips.push({ label: fmtRel("Mère", personsById.get(p.mother_id)), id: p.mother_id });
-    }
+    if (p.father_id && personsById.has(p.father_id)) relChips.push({ label: fmtRel("Père", personsById.get(p.father_id)), id: p.father_id });
+    if (p.mother_id && personsById.has(p.mother_id)) relChips.push({ label: fmtRel("Mère", personsById.get(p.mother_id)), id: p.mother_id });
     for (const sid of p.spouse_ids || []) {
-      if (personsById.has(sid)) {
-        relChips.push({ label: `Conjoint(e) · ${personsById.get(sid).short_name}`, id: sid });
-      }
+      if (personsById.has(sid)) relChips.push({ label: `Conjoint(e) · ${personsById.get(sid).short_name}`, id: sid });
     }
     for (const ch of childrenByParent.get(p.id) || []) {
       relChips.push({ label: `Enfant · ${ch.short_name}`, id: ch.id });
@@ -1306,11 +1445,11 @@
       for (const sib of p.siblings) {
         const li = el("li", { class: "archive-entry" });
         li.appendChild(el("strong", {}, sib.name));
-        li.appendChild(el("span", {}, sib.detail));
+        li.appendChild(el("span", {}, cleanDisplayText(sib.detail)));
         if (sib.person_id && personsById.has(sib.person_id)) {
-          const btn = el("button", { type: "button", class: "person-chip", style: "margin-top:0.45rem;" }, "Ouvrir le dossier");
+          const btn = el("button", { type: "button", class: "person-chip", style: "margin-top:0.35rem;align-self:flex-start;" }, "Ouvrir le dossier");
           btn.addEventListener("click", () => openPersonDialog(sib.person_id));
-          li.appendChild(el("div")).appendChild(btn);
+          li.appendChild(btn);
         }
         ul.appendChild(li);
       }
@@ -1320,16 +1459,15 @@
 
     if (p.story_ids && p.story_ids.length) {
       const sec = el("section", { class: "fiche-section" });
-      sec.appendChild(el("h2", {}, "Chroniques d'archives associées"));
+      sec.appendChild(el("h2", {}, "Histoires associées"));
       const row = el("div", { class: "relatives-row" });
       for (const sid of p.story_ids) {
-        const st = storiesById.get(sid);
-        if (!st) continue;
-        const btn = el("button", { type: "button", class: "person-chip" }, `Lire : ${st.title}`);
+        const idx = DATA.stories.findIndex((st) => st.id === sid);
+        if (idx === -1) continue;
+        const btn = el("button", { type: "button", class: "person-chip" }, `Lire : ${cleanDisplayText(DATA.stories[idx].title)}`);
         btn.addEventListener("click", () => {
           dialog.close();
-          const target = document.getElementById(`story-${st.id}`);
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+          openStoryReader(idx);
         });
         row.appendChild(btn);
       }
@@ -1360,7 +1498,9 @@
             loading: "eager",
           })
         );
-        scanBtn.appendChild(el("span", { class: "act-scan-zoom-badge" }, "Agrandir l'acte"));
+        const zoomBadge = el("span", { class: "act-scan-zoom-badge", "aria-hidden": "true" });
+        zoomBadge.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>';
+        scanBtn.appendChild(zoomBadge);
         scanBtn.addEventListener("click", () =>
           openSingleLightbox({
             kicker: `${p.full_name} · ${a.type}`,
@@ -1373,23 +1513,9 @@
       } else {
         const statusBox = el("div", { class: "act-no-scan" });
         statusBox.appendChild(
-          el(
-            "strong",
-            {},
-            a.scan_status === "verified_online"
-              ? "Scan original lu sur le portail d'archives"
-              : "Source vérifiée (mention / registre officiel)"
-          )
+          el("strong", {}, a.scan_status === "verified_online" ? "Acte lu sur le portail d’archives" : "Source officielle vérifiée")
         );
-        statusBox.appendChild(
-          el(
-            "span",
-            {},
-            a.scan_status === "verified_online"
-              ? "Acte original consulté directement sur AGATHA Belgique ou AD Val-d'Oise ; cote exacte et transcription ci-contre."
-              : "Fait confirmé par mention marginale ou fichier officiel ; cote d'archive consignée ci-contre."
-          )
-        );
+        statusBox.appendChild(el("span", {}, "Cote exacte et transcription consignées ci-contre."));
         mediaCol.appendChild(statusBox);
       }
       card.appendChild(mediaCol);
@@ -1402,9 +1528,9 @@
 
       const transWrap = el("div", { class: "act-transcription" });
       transWrap.appendChild(el("span", { class: "act-transcription-label" }, "Transcription et éléments vérifiés"));
-      const transText = a.transcription || `Cote d'archive consignée : ${a.reference}.`;
+      const transText = a.transcription || `Cote d’archive consignée : ${a.reference}.`;
       for (const para of transText.split("\n").filter(Boolean)) {
-        transWrap.appendChild(el("p", {}, para));
+        transWrap.appendChild(el("p", {}, cleanDisplayText(para)));
       }
       textCol.appendChild(transWrap);
       card.appendChild(textCol);
@@ -1415,11 +1541,11 @@
     archSec.appendChild(cardsHost);
     body.appendChild(archSec);
 
-    if (!dialog.open) {
-      dialog.showModal();
-    }
+    if (!dialog.open) dialog.showModal();
     body.scrollTop = 0;
   }
+
+  // ==================== LIGHTBOX ====================
 
   function renderLightboxItem() {
     const item = lightboxMode === "single" ? singleLightboxItem : LIGHTBOX_ITEMS[lightboxIndex];
@@ -1452,7 +1578,7 @@
     lightboxIndex = Math.max(0, Math.min(LIGHTBOX_ITEMS.length - 1, index));
     renderLightboxItem();
     const dlg = $("#lightbox-dialog");
-    if (!dlg.open) dlg.showModal();
+    if (dlg && !dlg.open) dlg.showModal();
   }
 
   function openSingleLightbox(item) {
@@ -1460,11 +1586,162 @@
     singleLightboxItem = item;
     renderLightboxItem();
     const dlg = $("#lightbox-dialog");
-    if (!dlg.open) dlg.showModal();
+    if (dlg && !dlg.open) dlg.showModal();
   }
+
+  // ==================== NAVIGATION, SCROLLSPY & CARTE LIFECYCLE ====================
+
+  function ensureCarteInitialized() {
+    if (carteInitialized || !window.NOUS_CARTE) return Promise.resolve();
+    if (!carteInitPromise) {
+      carteInitPromise = Promise.resolve(
+        window.NOUS_CARTE.init({
+          data: DATA,
+          personsById,
+          openPersonDialog,
+        })
+      ).then(() => {
+        carteInitialized = true;
+      });
+    }
+    return carteInitPromise;
+  }
+
+  const supportsScrollTargetGroup =
+    typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("scroll-target-group: auto");
+
+  function setActiveNavLink(sectionId) {
+    for (const link of $$(".nav-link")) {
+      const isCurrent = link.dataset.section === sectionId;
+      if (!supportsScrollTargetGroup) {
+        link.classList.toggle("target-current", isCurrent);
+      } else {
+        link.classList.remove("target-current");
+      }
+      link.setAttribute("aria-current", isCurrent ? "true" : "false");
+    }
+    for (const item of $$(".drawer-nav-item")) {
+      item.classList.toggle("is-active", item.dataset.drawerSection === sectionId);
+    }
+  }
+
+  function scrollToSection(key, opts = {}) {
+    if (key === "registre") {
+      openRegistreModal();
+      return;
+    }
+    const sectionId = VUE_TO_SECTION[key] || key;
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+
+    if (sectionId !== "film") {
+      const video = $("#film-player");
+      if (video && !video.paused) video.pause();
+    }
+
+    setActiveNavLink(sectionId);
+    target.scrollIntoView({ behavior: opts.scrollInstant ? "instant" : "smooth", block: "start" });
+
+    if (sectionId === "arbre") {
+      requestAnimationFrame(() => focusOnNicole());
+    }
+    if (sectionId === "carte" && window.NOUS_CARTE) {
+      ensureCarteInitialized().then(() => {
+        window.NOUS_CARTE.onShow(opts.act, Boolean(opts.finale), opts);
+      });
+    }
+  }
+
+  function setupScrollspyAndCarteLifecycle() {
+    const sections = ["film", "carte", "histoires", "arbre", "imprimer"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (supportsScrollTargetGroup) {
+      const syncNativeAria = () => {
+        const currentLink = document.querySelector("#site-nav a:target-current");
+        setActiveNavLink(currentLink?.dataset.section || "film");
+      };
+      syncNativeAria();
+      document.addEventListener("scrollend", syncNativeAria, { passive: true });
+    } else if (typeof IntersectionObserver !== "undefined" && sections.length) {
+      const spy = new IntersectionObserver(
+        () => {
+          let bestId = null;
+          let bestScore = -1;
+          const anchorY = Math.min(200, window.innerHeight * 0.28);
+          for (const sec of sections) {
+            const r = sec.getBoundingClientRect();
+            const visibleH = Math.max(0, Math.min(window.innerHeight, r.bottom) - Math.max(0, r.top));
+            if (visibleH <= 0) continue;
+            const score = (r.top <= anchorY && r.bottom >= anchorY ? 10000 : 0) + visibleH - Math.abs(r.top - anchorY) * 0.35;
+            if (score > bestScore) {
+              bestScore = score;
+              bestId = sec.id;
+            }
+          }
+          if (bestId) setActiveNavLink(bestId);
+        },
+        { threshold: [0, 0.1, 0.35, 0.65] }
+      );
+      for (const sec of sections) spy.observe(sec);
+    }
+
+    // Observe #carte-viewport directly:
+    // Keep cold initial load at y=0 completely network-silent (offline heritage SVG preview),
+    // and initialize MapLibre 2.5D real tiles as soon as #carte-viewport is substantially in view (>= 40%)
+    // or upon user interaction with the map section.
+    const carteVp = document.getElementById("carte-viewport");
+    if (carteVp && typeof IntersectionObserver !== "undefined") {
+      ensureCarteInitialized().then(() => {
+        if (window.NOUS_CARTE) window.NOUS_CARTE.prepareStaticPreview();
+      });
+
+      let carteInView = false;
+      const activateCarteIfReady = () => {
+        if (!carteInView) return;
+        ensureCarteInitialized().then(() => {
+          if (window.NOUS_CARTE) window.NOUS_CARTE.onEnterViewport();
+        });
+      };
+
+      const playObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+              carteInView = true;
+              if (window.scrollY > 16) activateCarteIfReady();
+            } else if (!entry.isIntersecting || entry.intersectionRatio < 0.06) {
+              carteInView = false;
+              if (carteInitialized && window.NOUS_CARTE) {
+                window.NOUS_CARTE.onLeaveViewport();
+              }
+            }
+          }
+        },
+        { threshold: [0, 0.06, 0.35, 0.7] }
+      );
+      playObserver.observe(carteVp);
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (carteInView && window.scrollY > 16) activateCarteIfReady();
+        },
+        { passive: true }
+      );
+      carteVp.addEventListener("pointerdown", () => {
+        carteInView = true;
+        activateCarteIfReady();
+      }, { once: true });
+    }
+  }
+
+  // ==================== PAN & ZOOM + DIALOG FALLBACKS ====================
 
   function setupPanAndZoom() {
     const stage = $("#tree-stage");
+    if (!stage) return;
     let dragging = false;
     let startX = 0;
     let startY = 0;
@@ -1507,10 +1784,10 @@
       { passive: false }
     );
 
-    $("#btn-zoom-in").addEventListener("click", () => zoomAroundCenter(1.2));
-    $("#btn-zoom-out").addEventListener("click", () => zoomAroundCenter(1 / 1.2));
-    $("#btn-zoom-fit").addEventListener("click", fitToStage);
-    $("#btn-zoom-nicole").addEventListener("click", focusOnNicole);
+    $("#btn-zoom-in")?.addEventListener("click", () => zoomAroundCenter(1.2));
+    $("#btn-zoom-out")?.addEventListener("click", () => zoomAroundCenter(1 / 1.2));
+    $("#btn-zoom-fit")?.addEventListener("click", fitToStage);
+    $("#btn-zoom-nicole")?.addEventListener("click", focusOnNicole);
   }
 
   function setupDialogFallbacks() {
@@ -1530,37 +1807,49 @@
     }
   }
 
-  function setupTabsKeyboard() {
-    const tabs = $$(".nav-tab");
-    const tablist = $(".nav-inner");
-    tablist.addEventListener("keydown", (e) => {
-      const current = tabs.indexOf(document.activeElement);
-      if (current === -1) return;
-      let next = null;
-      if (e.key === "ArrowRight") next = (current + 1) % tabs.length;
-      else if (e.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
-      else if (e.key === "Home") next = 0;
-      else if (e.key === "End") next = tabs.length - 1;
-      if (next !== null) {
-        e.preventDefault();
-        tabs[next].focus();
-        switchTab(tabs[next].dataset.tab);
-      }
-    });
-  }
+  // ==================== INIT ====================
 
   async function init() {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
     const data = await loadData();
     indexData(data);
 
-    renderTreeCanvas();
-    renderGenerationList();
-    renderStories();
     renderFilmView();
-    renderPosterGallery();
+    renderStories();
+    renderTreeCanvas();
     renderRegistreKpis();
     renderRegistreTable();
     renderResearchLeads();
+    renderPosterGallery();
+
+    // Header & Mobile Navigation Drawer
+    const navDrawer = $("#nav-drawer");
+    const menuBtn = $("#btn-nav-drawer");
+    menuBtn?.addEventListener("click", () => {
+      if (navDrawer && !navDrawer.open) {
+        navDrawer.showModal();
+        menuBtn.setAttribute("aria-expanded", "true");
+      }
+    });
+    navDrawer?.addEventListener("close", () => {
+      menuBtn?.setAttribute("aria-expanded", "false");
+    });
+    for (const a of $$("[data-drawer-section]")) {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        navDrawer?.close();
+        scrollToSection(a.dataset.drawerSection);
+      });
+    }
+    $("#btn-drawer-explorer")?.addEventListener("click", () => {
+      navDrawer?.close();
+      openExplorerModal();
+    });
+    $("#btn-drawer-registre")?.addEventListener("click", () => {
+      navDrawer?.close();
+      openRegistreModal();
+    });
 
     $("#brand-home-link")?.addEventListener("click", (e) => {
       e.preventDefault();
@@ -1572,59 +1861,121 @@
         const sec = link.dataset.section;
         if (!sec) return;
         e.preventDefault();
-        scrollToSection(sec, { expandRegistre: sec === "registre" ? false : undefined });
+        scrollToSection(sec);
       });
     }
 
+    // Hero portrait & chapters modal
+    $("#btn-hero-portrait")?.addEventListener("click", () => openPersonDialog("nicole-moreau"));
+    $("#btn-open-chapters")?.addEventListener("click", () => {
+      const dlg = $("#chapters-dialog");
+      if (dlg && !dlg.open) dlg.showModal();
+    });
+
+    // Carte details modal
+    $("#btn-carte-details")?.addEventListener("click", () => {
+      ensureCarteInitialized().then(() => {
+        const dlg = $("#carte-details-dialog");
+        if (dlg && !dlg.open) dlg.showModal();
+      });
+    });
+
+    // Story reader prev/next
+    $("#btn-reader-prev")?.addEventListener("click", () => {
+      if (activeStoryIndex > 0) openStoryReader(activeStoryIndex - 1);
+    });
+    $("#btn-reader-next")?.addEventListener("click", () => {
+      if (activeStoryIndex < DATA.stories.length - 1) openStoryReader(activeStoryIndex + 1);
+    });
+
+    // Desktop Tree controls
     for (const stop of $$(".depth-stop")) {
       stop.addEventListener("click", () => focusOnGeneration(Number(stop.dataset.gen)));
     }
-
-    for (const pill of $$("#panel-arbre .filter-pill")) {
+    for (const pill of $$("#tree-desktop-shell .filter-pill")) {
       pill.addEventListener("click", () => {
         activeBranch = pill.dataset.branch;
         applyTreeFilters(false);
       });
     }
-    $("#tree-search").addEventListener("input", (e) => {
+    $("#tree-search")?.addEventListener("input", (e) => {
       treeQuery = e.target.value;
       applyTreeFilters(false);
     });
-    $("#tree-search").addEventListener("keydown", (e) => {
+    $("#tree-search")?.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
         applyTreeFilters(true);
       }
     });
+    $("#btn-tree-fullscreen")?.addEventListener("click", () => setTreeFullscreen(!isTreeFullscreen));
+    $("#btn-tree-exit-fs")?.addEventListener("click", () => setTreeFullscreen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isTreeFullscreen && !document.querySelector("dialog[open]")) {
+        setTreeFullscreen(false);
+      }
+    });
 
-    for (const mb of $$(".mode-btn")) {
-      mb.addEventListener("click", () => {
-        activeMode = mb.dataset.mode;
-        applyViewMode();
+    // Mobile Showcase & Explorer modal
+    $("#btn-showcase-nicole")?.addEventListener("click", () => openPersonDialog("nicole-moreau"));
+    $("#btn-open-explorer")?.addEventListener("click", () => openExplorerModal({ branch: "all", gen: 1 }));
+    for (const lp of $$(".land-pill[data-open-branch]")) {
+      lp.addEventListener("click", () => openExplorerModal({ branch: lp.dataset.openBranch, gen: 1 }));
+    }
+    $("#explorer-search")?.addEventListener("input", (e) => {
+      explorerQuery = e.target.value;
+      renderExplorerList();
+    });
+    for (const pill of $$("#explorer-branch-bar .filter-pill")) {
+      pill.addEventListener("click", () => {
+        explorerBranch = pill.dataset.expBranch;
+        renderExplorerList();
       });
     }
 
-    $("#btn-open-master-lightbox").addEventListener("click", () => openLightbox(0));
-    $("#btn-master-image").addEventListener("click", () => openLightbox(0));
-    $("#btn-lb-prev").addEventListener("click", () => {
+    // Registre triggers & filters
+    $("#btn-open-registre")?.addEventListener("click", openRegistreModal);
+    $("#btn-open-registre-mobile")?.addEventListener("click", openRegistreModal);
+    $("#btn-footer-registre")?.addEventListener("click", openRegistreModal);
+    $("#registre-search")?.addEventListener("input", (e) => {
+      registreQuery = e.target.value;
+      renderRegistreTable();
+    });
+    for (const pill of $$("#registre-dialog .filter-pill")) {
+      pill.addEventListener("click", () => {
+        registreCertFilter = pill.dataset.certFilter;
+        for (const p of $$("#registre-dialog .filter-pill")) {
+          p.classList.toggle("is-active", p.dataset.certFilter === registreCertFilter);
+        }
+        renderRegistreTable();
+      });
+    }
+
+    // Poster showcase & 12 plates gallery modal + Lightbox
+    $("#btn-master-image")?.addEventListener("click", () => openLightbox(0));
+    $("#btn-open-sheets")?.addEventListener("click", () => {
+      const dlg = $("#sheets-dialog");
+      if (dlg && !dlg.open) dlg.showModal();
+    });
+    $("#btn-lb-prev")?.addEventListener("click", () => {
       if (lightboxIndex > 0) {
         lightboxIndex -= 1;
         renderLightboxItem();
       }
     });
-    $("#btn-lb-next").addEventListener("click", () => {
+    $("#btn-lb-next")?.addEventListener("click", () => {
       if (lightboxIndex < LIGHTBOX_ITEMS.length - 1) {
         lightboxIndex += 1;
         renderLightboxItem();
       }
     });
-    $("#btn-lb-zoom").addEventListener("click", () => {
+    $("#btn-lb-zoom")?.addEventListener("click", () => {
       const vp = $("#lightbox-viewport");
       const zoomed = vp.classList.toggle("is-zoomed");
       $("#btn-lb-zoom").setAttribute("aria-pressed", String(zoomed));
       $("#btn-lb-zoom").textContent = zoomed ? "Ajuster" : "Zoom 200 %";
     });
-    $("#lightbox-dialog").addEventListener("keydown", (e) => {
+    $("#lightbox-dialog")?.addEventListener("keydown", (e) => {
       if (lightboxMode !== "poster") return;
       if (e.key === "ArrowLeft" && lightboxIndex > 0) {
         lightboxIndex -= 1;
@@ -1635,73 +1986,67 @@
       }
     });
 
-    for (const pill of $$("#panel-registre .filter-pill")) {
-      pill.addEventListener("click", () => {
-        registreCertFilter = pill.dataset.certFilter;
-        for (const p of $$("#panel-registre .filter-pill")) {
-          p.classList.toggle("is-active", p.dataset.certFilter === registreCertFilter);
-        }
-        renderRegistreTable();
-      });
-    }
-    $("#registre-search").addEventListener("input", (e) => {
-      registreQuery = e.target.value;
-      renderRegistreTable();
-    });
-
     setupPanAndZoom();
     setupDialogFallbacks();
-    await ensureCarteInitialized();
-    applyViewMode();
     setupScrollspyAndCarteLifecycle();
 
-    if ("scrollRestoration" in history) {
-      history.scrollRestoration = "manual";
-    }
+    requestAnimationFrame(() => focusOnNicole());
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 900) focusOnNicole();
+    });
+
+    // Deep-link compatibility (?vue=..., ?ancetre=..., ?planche=..., ?acte=...)
     const params = new URLSearchParams(window.location.search);
-    const vue = params.get("vue");
-    if (vue && VUE_TO_SECTION[vue]) {
-      const actParam = Number(params.get("acte") || 0);
-      const finaleParam = params.get("phase") === "final";
-      const tParamRaw = params.get("t");
-      const tParam = tParamRaw !== null && tParamRaw !== "" ? Number(tParamRaw) : undefined;
-      const instantParam = params.get("instant") === "1";
-      requestAnimationFrame(() => {
-        scrollToSection(vue, {
+    const vueParam = params.get("vue");
+    const ancetreParam = params.get("ancetre");
+    const plancheParam = params.get("planche");
+    const acteParam = params.get("acte");
+    const finaleParam = params.get("finale") === "1";
+
+    if (vueParam) {
+      if (vueParam === "registre") {
+        openRegistreModal();
+      } else {
+        scrollToSection(vueParam, {
           scrollInstant: true,
-          expandRegistre: vue === "registre",
-          act: actParam >= 1 && actParam <= 7 ? actParam : undefined,
+          act: acteParam ? Number(acteParam) : undefined,
           finale: finaleParam,
-          progress: Number.isFinite(tParam) ? tParam : undefined,
-          instant: instantParam,
-          explicitAct: actParam >= 1 && actParam <= 7,
+          explicitAct: Boolean(acteParam),
         });
-      });
-    } else if (window.location.hash && window.location.hash.length > 1) {
-      const hashId = window.location.hash.slice(1);
-      if (VUE_TO_SECTION[hashId]) {
-        requestAnimationFrame(() => scrollToSection(hashId, { scrollInstant: true }));
       }
+    } else if (acteParam) {
+      scrollToSection("carte", {
+        scrollInstant: true,
+        act: Number(acteParam),
+        finale: finaleParam,
+        explicitAct: true,
+      });
+    } else if (!window.location.hash) {
+      window.scrollTo(0, 0);
     }
-    if (params.get("mode") === "carte") {
-      activeMode = "canvas";
-      applyViewMode();
-    } else if (params.get("mode") === "liste") {
-      activeMode = "list";
-      applyViewMode();
+
+    if (ancetreParam && personsById.has(ancetreParam)) {
+      openPersonDialog(ancetreParam);
     }
-    const openId = params.get("ancetre");
-    if (openId && personsById.has(openId)) {
-      openPersonDialog(openId);
-    }
-    const openSheet = params.get("planche");
-    if (openSheet) {
-      const idx = LIGHTBOX_ITEMS.findIndex((x) => x.id === openSheet);
+    if (plancheParam) {
+      const idx = LIGHTBOX_ITEMS.findIndex((it) => it.id === plancheParam);
       if (idx >= 0) openLightbox(idx);
     }
+
+    // Public inspection hook for verification scripts
+    window.NOUS_APP = {
+      openStoryReader,
+      openExplorerModal,
+      openRegistreModal,
+      openPersonDialog,
+      openLightbox,
+      scrollToSection,
+    };
   }
 
-  init().catch((err) => {
-    console.error("Erreur au chargement de la généalogie :", err);
+  document.addEventListener("DOMContentLoaded", () => {
+    init().catch((err) => {
+      console.error("Erreur d’initialisation :", err);
+    });
   });
 })();
