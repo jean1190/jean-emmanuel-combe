@@ -8,7 +8,7 @@ window.ARBRE_NICOLE_DATA = {
     "occasion": "80 ans · 31 décembre 1946 – 31 décembre 2026",
     "span": "1946 → vers 1695",
     "pdf_filename": "arbre-nicole-80ans-mosaique-a4.pdf",
-    "source_policy": "Données établies exclusivement à partir des actes d'état civil, registres paroissiaux, archives AGATHA d'Ellezelles (9 actes originaux) et Cahiers de doléances de 1789 : 59 ancêtres directs établis sur actes originaux autour de Nicole, ainsi que 2 oncles attestés.",
+    "source_policy": "Données établies exclusivement à partir des actes d'état civil, registres paroissiaux, archives AGATHA d'Ellezelles (9 actes originaux) et Cahiers de doléances de 1789 : tes 59 ancêtres directs établis sur actes originaux, ainsi que tes 2 oncles attestés.",
     "research_leads": [
       {
         "id": "agatha-ellezelles",
@@ -22,14 +22,30 @@ window.ARBRE_NICOLE_DATA = {
         "region": "Algérie · Oran & Tlemcen (ANOM)",
         "branch": "oran-tlemcen",
         "status": "Actes originaux d'Oran · 1884–1885",
-        "summary": "Actes de naissance originaux consultés aux Archives nationales d'outre-mer (ANOM) : Élie Serfati à Oran le 13 novembre 1884 (acte n° 1991, ark:/61561/a2cbf1fb2eac56634a598128d51d58e0) et Djohar Bentata à Oran le 21 novembre 1885 (acte n° 2080, ark:/61561/c9010699f3019ee5fa352cb68bb35856), portant leurs mentions marginales de mariage du 30 juin 1920 à Oran et la filiation complète vers Abraham Serfati, Messaouda Consani, Judas Bentata (originaire de Tlemcen) et Ricca Cohen."
+        "summary": "Actes de naissance originaux consultés aux Archives nationales d'outre-mer (ANOM) : Élie Serfati à Oran le 13 novembre 1884 (acte n° 1991) et Djohar Bentata à Oran le 21 novembre 1885 (acte n° 2080), portant leurs mentions marginales de mariage du 30 juin 1920 à Oran et la filiation complète vers Abraham Serfati, Messaouda Consani, Judas Bentata (originaire de Tlemcen) et Ricca Cohen.",
+        "links": [
+          {
+            "label": "Acte d'Élie Serfati (ANOM, 1884)",
+            "url": "https://recherche-anom.culture.gouv.fr/ark:/61561/a2cbf1fb2eac56634a598128d51d58e0"
+          },
+          {
+            "label": "Acte de Djohar Bentata (ANOM, 1885)",
+            "url": "https://recherche-anom.culture.gouv.fr/ark:/61561/c9010699f3019ee5fa352cb68bb35856"
+          }
+        ]
       },
       {
         "id": "ad58-recensement-1926",
         "region": "Nièvre · Varennes-lès-Nevers (AD 58)",
         "branch": "oran-tlemcen",
         "status": "Actes originaux · 1923 & 1925",
-        "summary": "Actes de naissance originaux conservés aux Archives départementales de la Nièvre (cote 4 E 303/23) : Léon Serfati (19 avril 1923, acte n° 19, vue 6/16) et Louise Serfati (10 avril 1925, acte n° 17, vue 5/19), établis à la Cité ouvrière de Varennes-lès-Nevers (40 avenue des Marronniers puis 1 avenue des Pruniers), portant la profession d'Élie Serfati (rectifieur), sa signature originale « Serfati » et les mentions marginales des mariages à Oigny-en-Valois (1942 et 1943)."
+        "summary": "Actes de naissance originaux conservés aux Archives départementales de la Nièvre (cote 4 E 303/23) : Léon Serfati (19 avril 1923, acte n° 19, vue 6/16) et Louise Serfati (10 avril 1925, acte n° 17, vue 5/19), établis à la Cité ouvrière de Varennes-lès-Nevers (40 avenue des Marronniers puis 1 avenue des Pruniers), portant la profession d'Élie Serfati (rectifieur), sa signature originale « Serfati » et les mentions marginales des mariages à Oigny-en-Valois (1942 et 1943).",
+        "links": [
+          {
+            "label": "Registre AD Nièvre 4 E 303/23",
+            "url": "https://archives.nievre.fr/ark:/60877/mfwxvd8zc307/8369c52f-c7f7-42f3-9097-ae6c06871bb0"
+          }
+        ]
       },
       {
         "id": "ad95-paroissiaux-xviii",
@@ -139,7 +155,7 @@ window.ARBRE_NICOLE_DATA = {
         "period": "v. 1695 – 1760",
         "years_back": "–186 à ~250 ans",
         "century": "Fin XVIIe – XVIIIe siècle · Louis XIV & Louis XV",
-        "historical_era": "Jusqu'à la génération ~1695–1700 en Belgique (8e gén. depuis Jean-Emmanuel) & 16/16 Val-d'Oise"
+        "historical_era": "Jusque vers 1695–1700 en Belgique & 16/16 en Val-d'Oise"
       }
     ]
   },
@@ -243,7 +259,7 @@ window.ARBRE_NICOLE_DATA = {
           "transcription": "Mention marginale portée sur l'acte de naissance n° 5 (Silly-la-Poterie, 1913) et recoupée avec le fichier INSEE des décès : Jean André Louis Moreau est décédé au Raincy (Seine-Saint-Denis, 93) le 25 juin 1974 à l'âge de 60 ans (acte de décès n° 212)."
         }
       ],
-      "notes": "Père de Nicole Moreau. Il perd son frère aîné, le sergent Louis Moreau, tombé au combat dans l'Aisne en mai 1917 alors qu'il n'a pas encore quatre ans.",
+      "notes": "Ton père. Il perd son frère aîné, ton oncle le sergent Louis Moreau, tombé au combat dans l'Aisne en mai 1917 alors qu'il n'a pas encore quatre ans.",
       "poster_note": "Frère : Sergent Louis Moreau (1896–1917, Mort pour la France)",
       "story_ids": [
         "sergent-louis-moreau"
@@ -307,7 +323,7 @@ window.ARBRE_NICOLE_DATA = {
           "transcription": "Fichier officiel INSEE des décès et mentions marginales : Louise Serfati, née le 10 avril 1925 à Varennes-lès-Nevers (58), remariée le 14 avril 1984 à Gagny (93) avec Maurice Georges Griffeuille, est décédée à Gagny (93) le 25 mars 2018 à l'âge de 92 ans (acte n° 68)."
         }
       ],
-      "notes": "Mère de Nicole Moreau. Née en métropole deux ans après son frère aîné Léon Serfati (né le 19 avril 1923), dans la Cité Ouvrière de Varennes-lès-Nevers où leur père Élie travaille comme rectifieur. Elle se marie à Oigny-en-Valois le 5 décembre 1942, suivie par son frère Léon le 13 novembre 1943.",
+      "notes": "Ta mère. Née en métropole deux ans après son frère aîné Léon Serfati (né le 19 avril 1923), dans la Cité ouvrière de Varennes-lès-Nevers où leur père Élie travaille comme rectifieur. Elle se marie à Oigny-en-Valois le 5 décembre 1942 avec ton père Jean André Louis Moreau, suivie par son frère Léon le 13 novembre 1943.",
       "poster_note": "Frère aîné : Léon Serfati (1923–2001, marié à Oigny-en-Valois 1943)",
       "story_ids": [
         "elie-djohar-oran-nievre"
@@ -497,19 +513,23 @@ window.ARBRE_NICOLE_DATA = {
       "archives": [
         {
           "type": "Acte de naissance",
-          "reference": "ANOM, Oran, acte n° 1991 du 15/11/1884 (ark:/61561/a2cbf1fb2eac56634a598128d51d58e0)",
+          "reference": "ANOM, Oran, acte n° 1991 du 15/11/1884",
           "scan_status": "available",
           "scan_file": "media/actes/acte-elie-serfati-1884.jpg",
           "scan_caption": "ANOM Oran, acte n° 1991 (15 novembre 1884) — Naissance d'Élie Serfati (né le 13 novembre 1884).",
-          "transcription": "N° 1991 — SERFATI Élie · Mention « Isr. » (Oran, 15 novembre 1884).\n« L'an mil huit cent quatre-vingt-quatre, le quinze novembre à deux heures du soir, devant Nous Alexandre Saurel, adjoint au Maire de la ville d'Oran, officier de l'état civil délégué, a comparu le sieur Abraham Serfati, âgé de trente-quatre ans, brocanteur, né à Oran, y domicilié, quartier du Village Nègre, lequel nous a présenté un enfant du sexe masculin. Il nous a déclaré qu'il était né le treize novembre courant à cinq heures du soir, de son union légitime avec Dame Messaouda Consani, âgée de vingt-neuf ans, sans profession, demeurant avec lui. Et qu'il est donné à l'enfant le prénom de Élie. »\nMention marginale : Marié à Oran le 30 juin 1920 avec Djohar Bentata."
+          "transcription": "N° 1991 — SERFATI Élie · Mention « Isr. » (Oran, 15 novembre 1884).\n« L'an mil huit cent quatre-vingt-quatre, le quinze novembre à deux heures du soir, devant Nous Alexandre Saurel, adjoint au Maire de la ville d'Oran, officier de l'état civil délégué, a comparu le sieur Abraham Serfati, âgé de trente-quatre ans, brocanteur, né à Oran, y domicilié, quartier du Village Nègre, lequel nous a présenté un enfant du sexe masculin. Il nous a déclaré qu'il était né le treize novembre courant à cinq heures du soir, de son union légitime avec Dame Messaouda Consani, âgée de vingt-neuf ans, sans profession, demeurant avec lui. Et qu'il est donné à l'enfant le prénom de Élie. »\nMention marginale : Marié à Oran le 30 juin 1920 avec Djohar Bentata.\nNote historique : le quartier d'Oran appelé alors le Village Nègre porte aujourd'hui le nom de Médina Jdida.",
+          "url": "https://recherche-anom.culture.gouv.fr/ark:/61561/a2cbf1fb2eac56634a598128d51d58e0",
+          "url_label": "Consulter sur l'ANOM"
         },
         {
           "type": "Acte de naissance de son fils Léon",
-          "reference": "AD Nièvre 4 E 303/23, acte n° 19, vue 6/16 (Varennes-lès-Nevers, 19/04/1923 · ARK https://archives.nievre.fr/ark:/60877/mfwxvd8zc307/8369c52f-c7f7-42f3-9097-ae6c06871bb0)",
+          "reference": "AD Nièvre, 4 E 303/23, acte n° 19, vue 6/16 (Varennes-lès-Nevers, 19/04/1923)",
           "scan_status": "available",
           "transcription": "N° 19 — Naissance SERFATI Léon (Varennes-lès-Nevers, 19 avril 1923 · AD Nièvre 4 E 303/23, vue 6/16).\n« Le dix-neuf avril mil neuf cent vingt-trois, vingt-deux heures et demie, est né à la Cité Ouvrière, de cette commune, Léon, du sexe masculin, de Élie Serfati, trente-huit ans, rectifieur, et de Djohar Bentata, trente-cinq ans, son épouse, sans profession, domiciliés à la Cité Ouvrière, 40 avenue des Marronniers. Dressé le vingt-deux avril mil neuf cent vingt-trois, dix heures, sur la déclaration du père. En présence de Louis Larue, instituteur, et de René Boisset, garde-champêtre, tous deux domiciliés au Bourg de Varennes, qui, lecture faite, ont signé avec le déclarant et Nous, Comte Joseph de Maumigny, maire de Varennes-lès-Nevers. »\nSignatures : Boisset · Serfati · Cte de Maumigny · L. Larue.\nMention marginale : Marié à Oigny-en-Valois (Aisne) le 13 novembre 1943 avec Odette Renée Riconnes.",
           "scan_file": "media/actes/acte-leon-serfati-1923.jpg",
-          "scan_caption": "AD Nièvre, 4 E 303/23, acte n° 19, vue 6/16 — Naissance de Léon Serfati à Varennes-lès-Nevers, 19 avril 1923 (déclaration et signature d'Élie Serfati, rectifieur)."
+          "scan_caption": "AD Nièvre, 4 E 303/23, acte n° 19, vue 6/16 — Naissance de Léon Serfati à Varennes-lès-Nevers, 19 avril 1923 (déclaration et signature d'Élie Serfati, rectifieur).",
+          "url": "https://archives.nievre.fr/ark:/60877/mfwxvd8zc307/8369c52f-c7f7-42f3-9097-ae6c06871bb0",
+          "url_label": "Consulter sur AD Nièvre"
         }
       ],
       "notes": "Né à Oran, marié à Djohar Bentata en juin 1920 dans sa ville natale, il traverse la Méditerranée au début des années 1920 pour travailler comme rectifieur à la Cité Ouvrière de Varennes-lès-Nevers (Nièvre), domicilié au 40 avenue des Marronniers à la naissance de son fils Léon (19 avril 1923), puis au 1 avenue des Pruniers à la naissance de sa fille Louise (10 avril 1925).",
@@ -558,19 +578,23 @@ window.ARBRE_NICOLE_DATA = {
       "archives": [
         {
           "type": "Acte de naissance",
-          "reference": "ANOM, Oran, acte n° 2080 du 23/11/1885 (ark:/61561/c9010699f3019ee5fa352cb68bb35856)",
+          "reference": "ANOM, Oran, acte n° 2080 du 23/11/1885",
           "scan_status": "available",
           "scan_file": "media/actes/acte-djohar-bentata-1885.jpg",
           "scan_caption": "ANOM Oran, acte n° 2080 (23 novembre 1885) — Naissance de Djohar Bentata (née le 21 novembre 1885).",
-          "transcription": "N° 2080 — BENTATA Djohar [indexée Djhor] · Mention « Isr. » (Oran, 23 novembre 1885).\n« L'an mil huit cent quatre-vingt-cinq, le vingt-trois novembre à quatre heures du soir, devant Nous Félix Durel, adjoint au Maire de la ville d'Oran, officier de l'état civil délégué, a comparu le sieur Judas Bentata, âgé de vingt-huit ans, commerçant, né à Tlemcen (Oran), domicilié à Oran y demeurant impasse Quatre-Bras, lequel nous a présenté un enfant du sexe féminin et nous a déclaré qu'il était né le vingt-et-un novembre courant à huit heures du matin, de son union légitime avec Dame Ricca Cohen, âgée de vingt-trois ans, sans profession, demeurant avec lui. Et qu'il est donné à l'enfant le prénom de Djohar. »\nMentions marginales : 1er mariage à Oran le 5 avril 1911 avec Abraham Abecassis ; 2e mariage à Oran le 30 juin 1920 avec Élie Serfati."
+          "transcription": "N° 2080 — BENTATA Djohar [indexée Djhor] · Mention « Isr. » (Oran, 23 novembre 1885).\n« L'an mil huit cent quatre-vingt-cinq, le vingt-trois novembre à quatre heures du soir, devant Nous Félix Durel, adjoint au Maire de la ville d'Oran, officier de l'état civil délégué, a comparu le sieur Judas Bentata, âgé de vingt-huit ans, commerçant, né à Tlemcen (Oran), domicilié à Oran y demeurant impasse Quatre-Bras, lequel nous a présenté un enfant du sexe féminin et nous a déclaré qu'il était né le vingt-et-un novembre courant à huit heures du matin, de son union légitime avec Dame Ricca Cohen, âgée de vingt-trois ans, sans profession, demeurant avec lui. Et qu'il est donné à l'enfant le prénom de Djohar. »\nMentions marginales : 1er mariage à Oran le 5 avril 1911 avec Abraham Abecassis ; 2e mariage à Oran le 30 juin 1920 avec Élie Serfati.",
+          "url": "https://recherche-anom.culture.gouv.fr/ark:/61561/c9010699f3019ee5fa352cb68bb35856",
+          "url_label": "Consulter sur l'ANOM"
         },
         {
           "type": "Acte de naissance de son fils Léon",
-          "reference": "AD Nièvre 4 E 303/23, acte n° 19, vue 6/16 (Varennes-lès-Nevers, 19/04/1923 · ARK https://archives.nievre.fr/ark:/60877/mfwxvd8zc307/8369c52f-c7f7-42f3-9097-ae6c06871bb0)",
+          "reference": "AD Nièvre, 4 E 303/23, acte n° 19, vue 6/16 (Varennes-lès-Nevers, 19/04/1923)",
           "scan_status": "available",
           "transcription": "N° 19 — Naissance SERFATI Léon (Varennes-lès-Nevers, 19 avril 1923 · AD Nièvre 4 E 303/23, vue 6/16).\n« Le dix-neuf avril mil neuf cent vingt-trois, vingt-deux heures et demie, est né à la Cité Ouvrière, de cette commune, Léon, du sexe masculin, de Élie Serfati, trente-huit ans, rectifieur, et de Djohar Bentata, trente-cinq ans, son épouse, sans profession, domiciliés à la Cité Ouvrière, 40 avenue des Marronniers. Dressé le vingt-deux avril mil neuf cent vingt-trois, dix heures, sur la déclaration du père. En présence de Louis Larue, instituteur, et de René Boisset, garde-champêtre, tous deux domiciliés au Bourg de Varennes, qui, lecture faite, ont signé avec le déclarant et Nous, Comte Joseph de Maumigny, maire de Varennes-lès-Nevers. »\nSignatures : Boisset · Serfati · Cte de Maumigny · L. Larue.\nMention marginale : Marié à Oigny-en-Valois (Aisne) le 13 novembre 1943 avec Odette Renée Riconnes.",
           "scan_file": "media/actes/acte-leon-serfati-1923.jpg",
-          "scan_caption": "AD Nièvre, 4 E 303/23, acte n° 19, vue 6/16 — Naissance de Léon Serfati à Varennes-lès-Nevers, 19 avril 1923 (déclaration et signature d'Élie Serfati, rectifieur)."
+          "scan_caption": "AD Nièvre, 4 E 303/23, acte n° 19, vue 6/16 — Naissance de Léon Serfati à Varennes-lès-Nevers, 19 avril 1923 (déclaration et signature d'Élie Serfati, rectifieur).",
+          "url": "https://archives.nievre.fr/ark:/60877/mfwxvd8zc307/8369c52f-c7f7-42f3-9097-ae6c06871bb0",
+          "url_label": "Consulter sur AD Nièvre"
         }
       ],
       "notes": "Fille de Judas Bentata (originaire de Tlemcen) et de Ricca Cohen. Après un premier mariage en 1911, elle épouse Élie Serfati à Oran en 1920 avant de rejoindre la Cité Ouvrière de Varennes-lès-Nevers (40 avenue des Marronniers en 1923, puis 1 avenue des Pruniers en 1925), où naissent leurs enfants Léon (1923) et Louise (1925).",
@@ -864,10 +888,10 @@ window.ARBRE_NICOLE_DATA = {
       "death_short": null,
       "death_place": null,
       "dates_compact": "v. 1850",
-      "place_compact": "Oran (Village Nègre)",
+      "place_compact": "Oran (Algérie)",
       "occupation": "Brocanteur",
       "occupation_short": "Brocanteur",
-      "residence": "Quartier du Village Nègre, Oran.",
+      "residence": "Quartier populaire d'Oran appelé alors le Village Nègre, aujourd'hui Médina Jdida.",
       "marriages": [
         "Époux de Messaouda Consani."
       ],
@@ -883,14 +907,16 @@ window.ARBRE_NICOLE_DATA = {
       "archives": [
         {
           "type": "Acte de naissance de son fils Élie",
-          "reference": "ANOM, Oran, acte n° 1991 du 15/11/1884 (ark:/61561/a2cbf1fb2eac56634a598128d51d58e0)",
+          "reference": "ANOM, Oran, acte n° 1991 du 15/11/1884",
           "scan_status": "available",
           "scan_file": "media/actes/acte-elie-serfati-1884.jpg",
           "scan_caption": "ANOM Oran, acte n° 1991 (15 novembre 1884) — Naissance d'Élie Serfati (né le 13 novembre 1884).",
-          "transcription": "N° 1991 — SERFATI Élie · Mention « Isr. » (Oran, 15 novembre 1884).\n« L'an mil huit cent quatre-vingt-quatre, le quinze novembre à deux heures du soir, devant Nous Alexandre Saurel, adjoint au Maire de la ville d'Oran, officier de l'état civil délégué, a comparu le sieur Abraham Serfati, âgé de trente-quatre ans, brocanteur, né à Oran, y domicilié, quartier du Village Nègre, lequel nous a présenté un enfant du sexe masculin. Il nous a déclaré qu'il était né le treize novembre courant à cinq heures du soir, de son union légitime avec Dame Messaouda Consani, âgée de vingt-neuf ans, sans profession, demeurant avec lui. Et qu'il est donné à l'enfant le prénom de Élie. »\nMention marginale : Marié à Oran le 30 juin 1920 avec Djohar Bentata."
+          "transcription": "N° 1991 — SERFATI Élie · Mention « Isr. » (Oran, 15 novembre 1884).\n« L'an mil huit cent quatre-vingt-quatre, le quinze novembre à deux heures du soir, devant Nous Alexandre Saurel, adjoint au Maire de la ville d'Oran, officier de l'état civil délégué, a comparu le sieur Abraham Serfati, âgé de trente-quatre ans, brocanteur, né à Oran, y domicilié, quartier du Village Nègre, lequel nous a présenté un enfant du sexe masculin. Il nous a déclaré qu'il était né le treize novembre courant à cinq heures du soir, de son union légitime avec Dame Messaouda Consani, âgée de vingt-neuf ans, sans profession, demeurant avec lui. Et qu'il est donné à l'enfant le prénom de Élie. »\nMention marginale : Marié à Oran le 30 juin 1920 avec Djohar Bentata.\nNote historique : le quartier d'Oran appelé alors le Village Nègre porte aujourd'hui le nom de Médina Jdida.",
+          "url": "https://recherche-anom.culture.gouv.fr/ark:/61561/a2cbf1fb2eac56634a598128d51d58e0",
+          "url_label": "Consulter sur l'ANOM"
         }
       ],
-      "notes": "Brocanteur installé dans le quartier du Village Nègre à Oran.",
+      "notes": "Ton arrière-grand-père maternel, brocanteur établi dans le quartier populaire d'Oran appelé alors le Village Nègre, aujourd'hui Médina Jdida.",
       "story_ids": [
         "elie-djohar-oran-nievre"
       ],
@@ -933,14 +959,16 @@ window.ARBRE_NICOLE_DATA = {
       "archives": [
         {
           "type": "Acte de naissance de son fils Élie",
-          "reference": "ANOM, Oran, acte n° 1991 du 15/11/1884 (ark:/61561/a2cbf1fb2eac56634a598128d51d58e0)",
+          "reference": "ANOM, Oran, acte n° 1991 du 15/11/1884",
           "scan_status": "available",
           "scan_file": "media/actes/acte-elie-serfati-1884.jpg",
           "scan_caption": "ANOM Oran, acte n° 1991 (15 novembre 1884) — Naissance d'Élie Serfati (né le 13 novembre 1884).",
-          "transcription": "N° 1991 — SERFATI Élie · Mention « Isr. » (Oran, 15 novembre 1884).\n« L'an mil huit cent quatre-vingt-quatre, le quinze novembre à deux heures du soir, devant Nous Alexandre Saurel, adjoint au Maire de la ville d'Oran, officier de l'état civil délégué, a comparu le sieur Abraham Serfati, âgé de trente-quatre ans, brocanteur, né à Oran, y domicilié, quartier du Village Nègre, lequel nous a présenté un enfant du sexe masculin. Il nous a déclaré qu'il était né le treize novembre courant à cinq heures du soir, de son union légitime avec Dame Messaouda Consani, âgée de vingt-neuf ans, sans profession, demeurant avec lui. Et qu'il est donné à l'enfant le prénom de Élie. »\nMention marginale : Marié à Oran le 30 juin 1920 avec Djohar Bentata."
+          "transcription": "N° 1991 — SERFATI Élie · Mention « Isr. » (Oran, 15 novembre 1884).\n« L'an mil huit cent quatre-vingt-quatre, le quinze novembre à deux heures du soir, devant Nous Alexandre Saurel, adjoint au Maire de la ville d'Oran, officier de l'état civil délégué, a comparu le sieur Abraham Serfati, âgé de trente-quatre ans, brocanteur, né à Oran, y domicilié, quartier du Village Nègre, lequel nous a présenté un enfant du sexe masculin. Il nous a déclaré qu'il était né le treize novembre courant à cinq heures du soir, de son union légitime avec Dame Messaouda Consani, âgée de vingt-neuf ans, sans profession, demeurant avec lui. Et qu'il est donné à l'enfant le prénom de Élie. »\nMention marginale : Marié à Oran le 30 juin 1920 avec Djohar Bentata.\nNote historique : le quartier d'Oran appelé alors le Village Nègre porte aujourd'hui le nom de Médina Jdida.",
+          "url": "https://recherche-anom.culture.gouv.fr/ark:/61561/a2cbf1fb2eac56634a598128d51d58e0",
+          "url_label": "Consulter sur l'ANOM"
         }
       ],
-      "notes": "Mère d'Élie Serfati, domiciliée avec son époux Abraham Serfati dans le quartier du Village Nègre à Oran lors de la naissance de leur fils le 13 novembre 1884.",
+      "notes": "Ton arrière-grand-mère maternelle, mère d'Élie Serfati, domiciliée avec son époux Abraham Serfati dans le quartier populaire d'Oran appelé alors le Village Nègre, aujourd'hui Médina Jdida, lors de la naissance de leur fils le 13 novembre 1884.",
       "story_ids": [
         "elie-djohar-oran-nievre"
       ],
@@ -983,14 +1011,16 @@ window.ARBRE_NICOLE_DATA = {
       "archives": [
         {
           "type": "Acte de naissance de sa fille Djohar",
-          "reference": "ANOM, Oran, acte n° 2080 du 23/11/1885 (ark:/61561/c9010699f3019ee5fa352cb68bb35856)",
+          "reference": "ANOM, Oran, acte n° 2080 du 23/11/1885",
           "scan_status": "available",
           "scan_file": "media/actes/acte-djohar-bentata-1885.jpg",
           "scan_caption": "ANOM Oran, acte n° 2080 (23 novembre 1885) — Naissance de Djohar Bentata (née le 21 novembre 1885).",
-          "transcription": "N° 2080 — BENTATA Djohar [indexée Djhor] · Mention « Isr. » (Oran, 23 novembre 1885).\n« L'an mil huit cent quatre-vingt-cinq, le vingt-trois novembre à quatre heures du soir, devant Nous Félix Durel, adjoint au Maire de la ville d'Oran, officier de l'état civil délégué, a comparu le sieur Judas Bentata, âgé de vingt-huit ans, commerçant, né à Tlemcen (Oran), domicilié à Oran y demeurant impasse Quatre-Bras, lequel nous a présenté un enfant du sexe féminin et nous a déclaré qu'il était né le vingt-et-un novembre courant à huit heures du matin, de son union légitime avec Dame Ricca Cohen, âgée de vingt-trois ans, sans profession, demeurant avec lui. Et qu'il est donné à l'enfant le prénom de Djohar. »\nMentions marginales : 1er mariage à Oran le 5 avril 1911 avec Abraham Abecassis ; 2e mariage à Oran le 30 juin 1920 avec Élie Serfati."
+          "transcription": "N° 2080 — BENTATA Djohar [indexée Djhor] · Mention « Isr. » (Oran, 23 novembre 1885).\n« L'an mil huit cent quatre-vingt-cinq, le vingt-trois novembre à quatre heures du soir, devant Nous Félix Durel, adjoint au Maire de la ville d'Oran, officier de l'état civil délégué, a comparu le sieur Judas Bentata, âgé de vingt-huit ans, commerçant, né à Tlemcen (Oran), domicilié à Oran y demeurant impasse Quatre-Bras, lequel nous a présenté un enfant du sexe féminin et nous a déclaré qu'il était né le vingt-et-un novembre courant à huit heures du matin, de son union légitime avec Dame Ricca Cohen, âgée de vingt-trois ans, sans profession, demeurant avec lui. Et qu'il est donné à l'enfant le prénom de Djohar. »\nMentions marginales : 1er mariage à Oran le 5 avril 1911 avec Abraham Abecassis ; 2e mariage à Oran le 30 juin 1920 avec Élie Serfati.",
+          "url": "https://recherche-anom.culture.gouv.fr/ark:/61561/c9010699f3019ee5fa352cb68bb35856",
+          "url_label": "Consulter sur l'ANOM"
         }
       ],
-      "notes": "Originaire de Tlemcen, commerçant installé impasse Quatre-Bras à Oran lors de la naissance de Djohar.",
+      "notes": "Ton arrière-grand-père maternel, originaire de Tlemcen et commerçant à Oran, domicilié avec son épouse Ricca Cohen impasse Quatre-Bras lors de la naissance de leur fille Djohar en 1885.",
       "story_ids": [
         "elie-djohar-oran-nievre"
       ],
@@ -1032,14 +1062,16 @@ window.ARBRE_NICOLE_DATA = {
       "archives": [
         {
           "type": "Acte de naissance de sa fille Djohar",
-          "reference": "ANOM, Oran, acte n° 2080 du 23/11/1885 (ark:/61561/c9010699f3019ee5fa352cb68bb35856)",
+          "reference": "ANOM, Oran, acte n° 2080 du 23/11/1885",
           "scan_status": "available",
           "scan_file": "media/actes/acte-djohar-bentata-1885.jpg",
           "scan_caption": "ANOM Oran, acte n° 2080 (23 novembre 1885) — Naissance de Djohar Bentata (née le 21 novembre 1885).",
-          "transcription": "N° 2080 — BENTATA Djohar [indexée Djhor] · Mention « Isr. » (Oran, 23 novembre 1885).\n« L'an mil huit cent quatre-vingt-cinq, le vingt-trois novembre à quatre heures du soir, devant Nous Félix Durel, adjoint au Maire de la ville d'Oran, officier de l'état civil délégué, a comparu le sieur Judas Bentata, âgé de vingt-huit ans, commerçant, né à Tlemcen (Oran), domicilié à Oran y demeurant impasse Quatre-Bras, lequel nous a présenté un enfant du sexe féminin et nous a déclaré qu'il était né le vingt-et-un novembre courant à huit heures du matin, de son union légitime avec Dame Ricca Cohen, âgée de vingt-trois ans, sans profession, demeurant avec lui. Et qu'il est donné à l'enfant le prénom de Djohar. »\nMentions marginales : 1er mariage à Oran le 5 avril 1911 avec Abraham Abecassis ; 2e mariage à Oran le 30 juin 1920 avec Élie Serfati."
+          "transcription": "N° 2080 — BENTATA Djohar [indexée Djhor] · Mention « Isr. » (Oran, 23 novembre 1885).\n« L'an mil huit cent quatre-vingt-cinq, le vingt-trois novembre à quatre heures du soir, devant Nous Félix Durel, adjoint au Maire de la ville d'Oran, officier de l'état civil délégué, a comparu le sieur Judas Bentata, âgé de vingt-huit ans, commerçant, né à Tlemcen (Oran), domicilié à Oran y demeurant impasse Quatre-Bras, lequel nous a présenté un enfant du sexe féminin et nous a déclaré qu'il était né le vingt-et-un novembre courant à huit heures du matin, de son union légitime avec Dame Ricca Cohen, âgée de vingt-trois ans, sans profession, demeurant avec lui. Et qu'il est donné à l'enfant le prénom de Djohar. »\nMentions marginales : 1er mariage à Oran le 5 avril 1911 avec Abraham Abecassis ; 2e mariage à Oran le 30 juin 1920 avec Élie Serfati.",
+          "url": "https://recherche-anom.culture.gouv.fr/ark:/61561/c9010699f3019ee5fa352cb68bb35856",
+          "url_label": "Consulter sur l'ANOM"
         }
       ],
-      "notes": "Mère de Djohar Bentata, domiciliée avec Judas Bentata impasse Quatre-Bras à Oran.",
+      "notes": "Ton arrière-grand-mère maternelle, mère de Djohar Bentata, domiciliée avec son époux Judas Bentata impasse Quatre-Bras à Oran lors de la naissance de leur fille en 1885.",
       "story_ids": [
         "elie-djohar-oran-nievre"
       ],
@@ -2020,7 +2052,7 @@ window.ARBRE_NICOLE_DATA = {
       "birth_date": "vers 1725",
       "birth_short": "v. 1725",
       "birth_place": "Ellezelles (Hainaut, Belgique)",
-      "birth_detail": "Natif d'Ellezelles, âgé de 90 ans à son décès le 23 décembre 1815 — né vers 1725, doyen daté attesté de tout l'arbre (221 ans avant Nicole !).",
+      "birth_detail": "Natif d'Ellezelles, âgé de 90 ans à son décès le 23 décembre 1815 — né vers 1725, doyen daté attesté de tout ton arbre (221 ans avant ta naissance).",
       "death_date": "23 décembre 1815",
       "death_short": "23/12/1815",
       "death_place": "Ellezelles (Hainaut, Belgique)",
@@ -2047,7 +2079,7 @@ window.ARBRE_NICOLE_DATA = {
           "type": "Acte de décès original de Jean-Baptiste Cornil (Belgique · AGATHA)",
           "reference": "Archives de l'État en Belgique (AGATHA), cote 527_9999_999_1383366_000/0_1014, Ellezelles (Actes mélangés 1801–1817), vue 1010, acte n° 106 (23/12/1815)",
           "scan_status": "verified_online",
-          "transcription": "Acte de décès n° 106 — CORNIL Jean-Baptiste (Ellezelles, 23 décembre 1815 · AGATHA 527_9999_999_1383366_000/0_1014, Actes mélangés 1801–1817, vue 1010).\nActe original consulté sur AGATHA : Jean-Baptiste Cornil, âgé de 90 ans (né vers 1725 — doyen daté attesté de tout l'arbre, 221 ans avant Nicole !), ouvrier de bois, natif d'Ellezelles, veuf de Jeanne Catherine Carlier, décédé le 23 décembre 1815 à Ellezelles.\nParents attestés sur l'acte : feu Jean-Baptiste Cornil et feue Marie Joseph Mansart (génération ~1695–1700, fin du XVIIe siècle !)."
+          "transcription": "Acte de décès n° 106 — CORNIL Jean-Baptiste (Ellezelles, 23 décembre 1815 · AGATHA 527_9999_999_1383366_000/0_1014, Actes mélangés 1801–1817, vue 1010).\nActe original consulté sur AGATHA : Jean-Baptiste Cornil, âgé de 90 ans (né vers 1725 — doyen daté attesté de tout ton arbre, 221 ans avant ta naissance), ouvrier de bois, natif d'Ellezelles, veuf de Jeanne Catherine Carlier, décédé le 23 décembre 1815 à Ellezelles.\nParents attestés sur l'acte : feu Jean-Baptiste Cornil et feue Marie Joseph Mansart (génération ~1695–1700, fin du XVIIe siècle !)."
         },
         {
           "type": "Acte de mariage original Vénérand Delabre × Adèle Hardy (Belgique · AGATHA)",
@@ -2062,7 +2094,7 @@ window.ARBRE_NICOLE_DATA = {
           "transcription": "Acte de décès n° 51 — CARLIER Jeanne Catherine (Ellezelles, 6 mai 1815 · AGATHA 527_9999_999_1383366_000/0_1004, Actes mélangés 1801–1817, vue 1000, dressé le 7 mai 1815).\nActe original consulté sur AGATHA : Jeanne Catherine Carlier, fileuse, épouse de Jean-Baptiste Cornil, décédée le 6 mai 1815 à 13 h dans sa demeure au hameau de la Haissette (section de la Bruyère) à Ellezelles (âge déclaré 43 ans sur l'acte). Décès déclaré par son gendre (beau-fils) Charles François Delabre, ouvrier journalier.\nParents attestés sur l'acte : feu Alexis Carlier et Marie Françoise Homnoi."
         }
       ],
-      "notes": "Doyen daté de tout l'arbre généalogique de Nicole : né vers 1725 à Ellezelles (221 ans avant la naissance de Nicole !), fils de feu Jean-Baptiste Cornil et de feue Marie Joseph Mansart (génération ~1695–1700, fin du XVIIe siècle). Ouvrier de bois et journalier, il traverse près d'un siècle — des Pays-Bas autrichiens jusqu'à la fin de l'Empire napoléonien — et décède nonagénaire à 90 ans le 23 décembre 1815 à Ellezelles, sept mois après son épouse Jeanne Catherine Carlier.",
+      "notes": "Doyen daté de tout ton arbre généalogique : né vers 1725 à Ellezelles, 221 ans avant ta naissance, fils de feu Jean-Baptiste Cornil et de feue Marie Joseph Mansart (génération vers 1695–1700, fin du XVIIe siècle). Ouvrier de bois et journalier, il traverse près d'un siècle — des Pays-Bas autrichiens jusqu'à la fin de l'Empire napoléonien — et décède nonagénaire à 90 ans le 23 décembre 1815 à Ellezelles, sept mois après son épouse Jeanne Catherine Carlier.",
       "poster_note": "Doyen daté (v. 1725 · –221 ans) · 90 ans",
       "story_ids": [
         "hortense-delabre-belgique"
@@ -2957,7 +2989,7 @@ window.ARBRE_NICOLE_DATA = {
       "birth_date": "vers 1732",
       "birth_short": "v. 1732",
       "birth_place": "Glatigny / Jouy-le-Moutier (Val-d'Oise, 95)",
-      "birth_detail": "Âgé de 67 ans en août 1799 au mariage de sa fille Marie-Jeanne Naftel au Temple décadaire de Cergy — né vers 1732 sous Louis XV, doyen attesté de la branche Val-d'Oise (214 ans avant Nicole).",
+      "birth_detail": "Âgé de 67 ans en août 1799 au mariage de sa fille Marie-Jeanne Naftel au Temple décadaire de Cergy — né vers 1732 sous Louis XV, doyen attesté de ta branche du Val-d'Oise (214 ans avant ta naissance).",
       "death_date": null,
       "death_short": null,
       "death_place": null,
@@ -2986,7 +3018,7 @@ window.ARBRE_NICOLE_DATA = {
           "transcription": "Acte de mariage n° 36 — PETIT Jean-Louis × NAFTEL Marie-Jeanne (Temple décadaire de Cergy, 10 fructidor an VII / 27 août 1799 à midi · AD Val-d'Oise 3 E 37 17, vue 37/38).\nFaits vérifiés sur l'acte original : sous le Directoire, mariage célébré au Temple décadaire du canton de Cergy entre Jean-Louis Petit, 23 ans, vigneron, né le 27 juin 1776 à Vincourt (Jouy-le-Moutier), fils de Jean Petit (57 ans, né vers 1742, vigneron à Vincourt, signe « Jean Petit ») et de Marie-Jeanne Allain (vigneronne à Vincourt) ; et Marie-Jeanne Naftel, 36 ans (13 ans son aînée, deux mois avant la naissance de leur fille Marie Jeanne Petit), vigneronne, née le 20 avril 1763 à Glatigny (Jouy-le-Moutier), fille de Philippe Naftel (67 ans, né vers 1732 sous Louis XV, vigneron à Glatigny — doyen attesté du Val-d'Oise) et de défunte Marie-Marthe Robert, décédée à Glatigny le 17 pluviôse an II (5 février 1794).\nSignatures originales : « Jean Louis petit » · « marie j. naftel » · « Jean Petit »."
         }
       ],
-      "notes": "Né vers 1732 sous le règne de Louis XV, vigneron au hameau de Glatigny (Jouy-le-Moutier). Âgé de 67 ans lors du mariage de sa fille Marie-Jeanne Naftel au Temple décadaire de Cergy le 27 août 1799, il est le doyen daté de la branche Val-d'Oise (214 ans avant la naissance de Nicole).",
+      "notes": "Né vers 1732 sous le règne de Louis XV, vigneron au hameau de Glatigny à Jouy-le-Moutier. Âgé de 67 ans lors du mariage de sa fille Marie-Jeanne Naftel au Temple décadaire de Cergy le 27 août 1799, il est le doyen daté de ta branche du Val-d'Oise, né 214 ans avant ta naissance.",
       "poster_note": "Doyen Val-d'Oise · 67 ans en 1799",
       "story_ids": [
         "temple-decadaire-cergy-1799"
@@ -3084,7 +3116,7 @@ window.ARBRE_NICOLE_DATA = {
           "transcription": "Acte de décès n° 4 — DELABRE (« le Labre ») Nicolas François (Ellezelles, 9 thermidor an X / 28 juillet 1802 · AGATHA 527_9999_999_1383366_000/0_0111, Actes mélangés 1801–1817, vue 107, déclaré le 22 vendémiaire an XI / 14 octobre 1802).\nActe original consulté sur AGATHA : Nicolas François Delabre (écrit « le Labre »), âgé de 68 ans (né vers 1734), cultivateur, né à Lahamaide (Hainaut, aujourd'hui section d'Ellezelles), demeurant à Ellezelles, époux d'Élisabeth Lagneau, décédé le 9 thermidor an X (28 juillet 1802) à 3 h du matin.\nParents attestés sur l'acte : Pierre Delabre (écrit « le labre ») et Marie Françoise Donfour (génération ~1705–1710)."
         }
       ],
-      "notes": "Plus ancien porteur attesté du patronyme Delabre (écrit « le labre » sur l'acte de décès de 1802 de son fils Nicolas François Delabre, né vers 1734 à Lahamaide). Époux de Marie Françoise Donfour, génération ~1705–1710 (7e génération depuis Nicole, 8e génération depuis Jean-Emmanuel).",
+      "notes": "Plus ancien porteur attesté du patronyme Delabre — orthographié « le labre » sur l'acte de décès de 1802 de son fils Nicolas François Delabre, né vers 1734 à Lahamaide. Époux de Marie Françoise Donfour, il appartient à la 7e génération de ton arbre, vers 1705–1710.",
       "poster_note": "Écrit « le labre » · Père de N. Fr. Delabre",
       "story_ids": [
         "hortense-delabre-belgique"
@@ -3273,10 +3305,10 @@ window.ARBRE_NICOLE_DATA = {
           "type": "Acte de décès original de Jean-Baptiste Cornil (Belgique · AGATHA)",
           "reference": "Archives de l'État en Belgique (AGATHA), cote 527_9999_999_1383366_000/0_1014, Ellezelles (Actes mélangés 1801–1817), vue 1010, acte n° 106 (23/12/1815)",
           "scan_status": "verified_online",
-          "transcription": "Acte de décès n° 106 — CORNIL Jean-Baptiste (Ellezelles, 23 décembre 1815 · AGATHA 527_9999_999_1383366_000/0_1014, Actes mélangés 1801–1817, vue 1010).\nActe original consulté sur AGATHA : Jean-Baptiste Cornil, âgé de 90 ans (né vers 1725 — doyen daté attesté de tout l'arbre, 221 ans avant Nicole !), ouvrier de bois, natif d'Ellezelles, veuf de Jeanne Catherine Carlier, décédé le 23 décembre 1815 à Ellezelles.\nParents attestés sur l'acte : feu Jean-Baptiste Cornil et feue Marie Joseph Mansart (génération ~1695–1700, fin du XVIIe siècle !)."
+          "transcription": "Acte de décès n° 106 — CORNIL Jean-Baptiste (Ellezelles, 23 décembre 1815 · AGATHA 527_9999_999_1383366_000/0_1014, Actes mélangés 1801–1817, vue 1010).\nActe original consulté sur AGATHA : Jean-Baptiste Cornil, âgé de 90 ans (né vers 1725 — doyen daté attesté de tout ton arbre, 221 ans avant ta naissance), ouvrier de bois, natif d'Ellezelles, veuf de Jeanne Catherine Carlier, décédé le 23 décembre 1815 à Ellezelles.\nParents attestés sur l'acte : feu Jean-Baptiste Cornil et feue Marie Joseph Mansart (génération ~1695–1700, fin du XVIIe siècle !)."
         }
       ],
-      "notes": "Avec son épouse Marie Joseph Mansart, il forme le couple le plus reculé dans le temps de tout l'arbre généalogique de Nicole (génération ~1695–1700, fin du XVIIe siècle sous Louis XIV, environ 250 ans avant la naissance de Nicole !). Cité défunt (« feu Jean-Baptiste Cornil ») sur l'acte de décès original de son fils nonagénaire Jean-Baptiste Cornil (90 ans, † 23 décembre 1815 à Ellezelles).",
+      "notes": "Avec son épouse Marie Joseph Mansart, il forme le couple le plus reculé dans le temps de tout ton arbre généalogique : génération vers 1695–1700, fin du XVIIe siècle sous Louis XIV, environ 250 ans avant ta naissance. Cité défunt (« feu Jean-Baptiste Cornil ») sur l'acte de décès original de son fils nonagénaire Jean-Baptiste Cornil (90 ans, † 23 décembre 1815 à Ellezelles).",
       "poster_note": "Fin XVIIe (v. 1695–1700) · Père du doyen",
       "story_ids": [
         "hortense-delabre-belgique"
@@ -3321,10 +3353,10 @@ window.ARBRE_NICOLE_DATA = {
           "type": "Acte de décès original de Jean-Baptiste Cornil (Belgique · AGATHA)",
           "reference": "Archives de l'État en Belgique (AGATHA), cote 527_9999_999_1383366_000/0_1014, Ellezelles (Actes mélangés 1801–1817), vue 1010, acte n° 106 (23/12/1815)",
           "scan_status": "verified_online",
-          "transcription": "Acte de décès n° 106 — CORNIL Jean-Baptiste (Ellezelles, 23 décembre 1815 · AGATHA 527_9999_999_1383366_000/0_1014, Actes mélangés 1801–1817, vue 1010).\nActe original consulté sur AGATHA : Jean-Baptiste Cornil, âgé de 90 ans (né vers 1725 — doyen daté attesté de tout l'arbre, 221 ans avant Nicole !), ouvrier de bois, natif d'Ellezelles, veuf de Jeanne Catherine Carlier, décédé le 23 décembre 1815 à Ellezelles.\nParents attestés sur l'acte : feu Jean-Baptiste Cornil et feue Marie Joseph Mansart (génération ~1695–1700, fin du XVIIe siècle !)."
+          "transcription": "Acte de décès n° 106 — CORNIL Jean-Baptiste (Ellezelles, 23 décembre 1815 · AGATHA 527_9999_999_1383366_000/0_1014, Actes mélangés 1801–1817, vue 1010).\nActe original consulté sur AGATHA : Jean-Baptiste Cornil, âgé de 90 ans (né vers 1725 — doyen daté attesté de tout ton arbre, 221 ans avant ta naissance), ouvrier de bois, natif d'Ellezelles, veuf de Jeanne Catherine Carlier, décédé le 23 décembre 1815 à Ellezelles.\nParents attestés sur l'acte : feu Jean-Baptiste Cornil et feue Marie Joseph Mansart (génération ~1695–1700, fin du XVIIe siècle !)."
         }
       ],
-      "notes": "Avec son époux Jean-Baptiste Cornil, elle forme le couple le plus ancien de tout l'arbre généalogique de Nicole (génération ~1695–1700, fin du XVIIe siècle, environ 250 ans avant Nicole). Citée défunte (« feue Marie Joseph Mansart ») sur l'acte de décès original de son fils nonagénaire Jean-Baptiste Cornil († 23 décembre 1815 à 90 ans).",
+      "notes": "Avec son époux Jean-Baptiste Cornil, elle forme le couple le plus ancien de tout ton arbre généalogique : génération vers 1695–1700, fin du XVIIe siècle, environ 250 ans avant ta naissance. Citée défunte (« feue Marie Joseph Mansart ») sur l'acte de décès original de son fils nonagénaire Jean-Baptiste Cornil († 23 décembre 1815 à 90 ans).",
       "poster_note": "Fin XVIIe (v. 1695–1700) · Mère du doyen",
       "story_ids": [
         "hortense-delabre-belgique"
@@ -3457,7 +3489,7 @@ window.ARBRE_NICOLE_DATA = {
       "siblings": [
         {
           "name": "Jean André Louis Moreau (1913–1974)",
-          "detail": "Frère cadet, père de Nicole Moreau.",
+          "detail": "Frère cadet, ton père.",
           "person_id": "jean-andre-louis-moreau"
         }
       ],
@@ -3510,7 +3542,7 @@ window.ARBRE_NICOLE_DATA = {
       "siblings": [
         {
           "name": "Louise Serfati (1925–2018)",
-          "detail": "Sœur cadette, mère de Nicole Moreau, née le 10/04/1925 à Varennes-lès-Nevers (58).",
+          "detail": "Sœur cadette, ta mère, née le 10/04/1925 à Varennes-lès-Nevers (58).",
           "person_id": "louise-serfati"
         }
       ],
@@ -3520,14 +3552,16 @@ window.ARBRE_NICOLE_DATA = {
       "archives": [
         {
           "type": "Acte de naissance",
-          "reference": "AD Nièvre 4 E 303/23, acte n° 19, vue 6/16 (ARK https://archives.nievre.fr/ark:/60877/mfwxvd8zc307/8369c52f-c7f7-42f3-9097-ae6c06871bb0)",
+          "reference": "AD Nièvre, 4 E 303/23, acte n° 19, vue 6/16",
           "scan_status": "available",
           "transcription": "N° 19 — Naissance SERFATI Léon (Varennes-lès-Nevers, 19 avril 1923 · AD Nièvre 4 E 303/23, vue 6/16).\n« Le dix-neuf avril mil neuf cent vingt-trois, vingt-deux heures et demie, est né à la Cité Ouvrière, de cette commune, Léon, du sexe masculin, de Élie Serfati, trente-huit ans, rectifieur, et de Djohar Bentata, trente-cinq ans, son épouse, sans profession, domiciliés à la Cité Ouvrière, 40 avenue des Marronniers. Dressé le vingt-deux avril mil neuf cent vingt-trois, dix heures, sur la déclaration du père. En présence de Louis Larue, instituteur, et de René Boisset, garde-champêtre, tous deux domiciliés au Bourg de Varennes, qui, lecture faite, ont signé avec le déclarant et Nous, Comte Joseph de Maumigny, maire de Varennes-lès-Nevers. »\nSignatures : Boisset · Serfati · Cte de Maumigny · L. Larue.\nMention marginale : Marié à Oigny-en-Valois (Aisne) le 13 novembre 1943 avec Odette Renée Riconnes.",
           "scan_file": "media/actes/acte-leon-serfati-1923.jpg",
-          "scan_caption": "AD Nièvre, 4 E 303/23, acte n° 19, vue 6/16 — Naissance de Léon Serfati à Varennes-lès-Nevers, 19 avril 1923 (déclaration et signature d'Élie Serfati, rectifieur)."
+          "scan_caption": "AD Nièvre, 4 E 303/23, acte n° 19, vue 6/16 — Naissance de Léon Serfati à Varennes-lès-Nevers, 19 avril 1923 (déclaration et signature d'Élie Serfati, rectifieur).",
+          "url": "https://archives.nievre.fr/ark:/60877/mfwxvd8zc307/8369c52f-c7f7-42f3-9097-ae6c06871bb0",
+          "url_label": "Consulter sur AD Nièvre"
         }
       ],
-      "notes": "Frère aîné de Louise Serfati et oncle maternel de Nicole Moreau. Né deux ans avant sa sœur à la Cité Ouvrière de Varennes-lès-Nevers (40 avenue des Marronniers), où son père Élie Serfati travaille comme rectifieur et signe l'acte original de sa main (« Serfati »). Comme sa sœur Louise (mariée le 5 décembre 1942), il se marie à Oigny-en-Valois (Aisne) le 13 novembre 1943 avec Odette Renée Riconnes, avant de décéder le 13 février 2001 à Issy-les-Moulineaux.",
+      "notes": "Ton oncle maternel, frère aîné de ta mère Louise Serfati. Né deux ans avant sa sœur à la Cité ouvrière de Varennes-lès-Nevers (40 avenue des Marronniers), où leur père Élie Serfati travaille comme rectifieur et signe l'acte original de sa main (« Serfati »). Comme sa sœur Louise, mariée le 5 décembre 1942, il se marie à Oigny-en-Valois (Aisne) le 13 novembre 1943 avec Odette Renée Riconnes, avant de décéder le 13 février 2001 à Issy-les-Moulineaux.",
       "story_ids": [
         "elie-djohar-oran-nievre"
       ],
@@ -3544,7 +3578,7 @@ window.ARBRE_NICOLE_DATA = {
       "branch": "oran-tlemcen",
       "title": "D'Oran à la Cité Ouvrière de la Nièvre",
       "poster_summary": "Nés à Oran (1884–1885) et mariés en 1920, Élie — rectifieur — et Djohar s'installent à la Cité Ouvrière de Varennes-lès-Nevers (40 av. des Marronniers en 1923, puis 1 av. des Pruniers en 1925). Y naissent Léon (avril 1923) puis Louise (avril 1925), tous deux mariés à Oigny-en-Valois (1942 et 1943).",
-      "body": "De l'autre côté de la Méditerranée, à Oran, naissent à un an d'intervalle Élie Serfati (13 novembre 1884, fils du brocanteur Abraham Serfati et de Messaouda Consani, quartier du Village Nègre) et Djohar Bentata (21 novembre 1885, fille du commerçant Judas Bentata originaire de Tlemcen et de Ricca Cohen, impasse Quatre-Bras). Élie et Djohar se marient à Oran le 30 juin 1920, puis traversent la Méditerranée pour s'installer en métropole dans la Cité Ouvrière de Varennes-lès-Nevers (Nièvre), où Élie exerce le métier de rectifieur. Le foyer vit d'abord au 40 avenue des Marronniers lors de la naissance de leur fils Léon Serfati le 19 avril 1923, puis au 1 avenue des Pruniers lors de la naissance de leur fille Louise Serfati — la mère de Nicole — le 10 avril 1925. Vingt ans plus tard, frère et sœur se marient tous deux dans l'Aisne, à Oigny-en-Valois : Louise le 5 décembre 1942 avec Jean André Louis Moreau, puis Léon le 13 novembre 1943.",
+      "body": "De l'autre côté de la Méditerranée, à Oran, naissent à un an d'intervalle tes grands-parents maternels. Le 13 novembre 1884 vient au monde Élie Serfati, fils du brocanteur Abraham Serfati et de Messaouda Consani, qui vivent dans le quartier populaire d'Oran appelé alors le Village Nègre, aujourd'hui Médina Jdida. Un an plus tard, le 21 novembre 1885, naît Djohar Bentata, fille du commerçant Judas Bentata, originaire de Tlemcen, et de Ricca Cohen, à leur domicile de l'impasse Quatre-Bras, où vivaient ses parents lors de sa naissance.\nÉlie et Djohar se marient à Oran le 30 juin 1920, puis traversent la Méditerranée pour s'installer en métropole, dans la Cité ouvrière de Varennes-lès-Nevers, dans la Nièvre, où Élie exerce le métier de rectifieur. Le foyer vit d'abord au 40 avenue des Marronniers lors de la naissance de ton oncle Léon Serfati le 19 avril 1923, puis au 1 avenue des Pruniers lors de la naissance de ta mère Louise Serfati le 10 avril 1925. Vingt ans plus tard, frère et sœur se marient tous deux dans l'Aisne, à Oigny-en-Valois : ta mère Louise le 5 décembre 1942 avec ton père Jean André Louis Moreau, puis Léon le 13 novembre 1943.",
       "archive_ref": "ANOM Oran 1884 (n° 1991) & 1885 (n° 2080) · AD Nièvre, 4 E 303/23, acte n° 19 (vue 6/16, 1923) & acte n° 17 (vue 5/19, 1925)",
       "person_ids": [
         "elie-serfati",
@@ -3572,7 +3606,7 @@ window.ARBRE_NICOLE_DATA = {
       "branch": "val-doise-aisne",
       "title": "Sergent Louis Moreau, tombé en 1917",
       "poster_summary": "Frère aîné de Jean André Louis Moreau, sergent au 294e RI, né à Jouy-le-Moutier en 1896 et « Mort pour la France » le 25 mai 1917 à Filain (Aisne), à l'âge de 20 ans.",
-      "body": "Premier fils de Louis Désiré Moreau et d'Hortense Delabre, Louis Moreau naît le 6 juin 1896 à Jouy-le-Moutier avant que la famille ne s'installe à Silly-la-Poterie, dans l'Aisne. Devenu sergent au 294e régiment d'infanterie pendant la Grande Guerre, il tombe « Mort pour la France » le 25 mai 1917 à Filain, à tout juste 20 ans. Son jugement déclaratif de décès, rendu par le tribunal de Château-Thierry en septembre 1920, est transcrit à Silly-la-Poterie en novembre 1920. Son jeune frère Jean André Louis — le père de Nicole — n'avait pas encore quatre ans.",
+      "body": "Ton oncle Louis Moreau, premier fils de tes grands-parents paternels Louis Désiré Moreau et Hortense Delabre, naît le 6 juin 1896 à Jouy-le-Moutier avant que la famille ne s'installe à Silly-la-Poterie, dans l'Aisne. Devenu sergent au 294e régiment d'infanterie pendant la Grande Guerre, il tombe « Mort pour la France » le 25 mai 1917 à Filain, à tout juste 20 ans. Son jugement déclaratif de décès, rendu par le tribunal de Château-Thierry en septembre 1920, est transcrit à Silly-la-Poterie en novembre 1920. Son jeune frère Jean André Louis, ton père, n'avait pas encore quatre ans.",
       "archive_ref": "AD Aisne, 1E0904_007, vue 7/8",
       "person_ids": [
         "sergent-louis-moreau",
@@ -3598,7 +3632,7 @@ window.ARBRE_NICOLE_DATA = {
       "branch": "belgique-hainaut",
       "title": "Ellezelles & Lahamaide : fileurs de lin, la Haissette et le doyen né vers 1725",
       "poster_summary": "À Ellezelles (la Spilette, la Haissette) et Lahamaide, 9 actes AGATHA remontent des fileurs Hardy–Taverne et des Delabre–Cornil jusqu'au doyen nonagénaire Jean-Baptiste Cornil (v. 1725–1815, 90 ans) et ses parents (~1695–1700), avant le départ d'Hortense (1871) vers l'Oise en 1894.",
-      "body": "Neuf actes originaux des Archives de l'État en Belgique (AGATHA) retracent toute l'histoire familiale du Pays des Collines (Hainaut), d'Ellezelles à Lahamaide, sur plus de deux siècles jusqu'à la fin du XVIIe siècle (~1695–1700, 7e génération autour de Nicole et 8e génération familiale). Au hameau de la Spilette (section A), trois générations se transmettent le filage du lin : Nicolas Hardy (né vers 1782, fileur de lin, époux d'Éléonore Taverne), sa fille Marie Augustine Hardy (née le 11 mai 1806 sous l'Empire français) et sa petite-fille Adèle Hardy, fileuse, née le 25 mai 1834 dans la maison de son grand-père. Le 3 janvier 1856 (acte n° 1), en présence de Marie Augustine consentante, Adèle épouse le journalier Vénérand Delabre (1821–1893, veuf de Joséphine Buidin † 10/06/1853), fils de Charles François Delabre (v. 1781 – † 15/06/1843, journalier) et de Jeanne Catherine Cornil (fileuse, † 05/01/1848). Cet acte remonte ensuite au hameau de la Haissette (section de la Bruyère) et à Lahamaide : le cultivateur Nicolas François Delabre (« le Labre », né à Lahamaide vers 1734, † 28/07/1802 à 68 ans, fils de Pierre Delabre × Marie Françoise Donfour ~1705–1710) × la fileuse de lin Élisabeth Lagneau (v. 1741–1809, fille de Philippe Lagneau × Marie Anne Hanselin ~1715) ; et surtout le doyen daté de tout l'arbre, l'ouvrier de bois Jean-Baptiste Cornil, né vers 1725 à Ellezelles — 221 ans avant Nicole ! — et décédé nonagénaire à 90 ans le 23 décembre 1815 (fils de feu Jean-Baptiste Cornil × feue Marie Joseph Mansart, génération ~1695–1700), époux de la fileuse Jeanne Catherine Carlier († 06/05/1815 à la Haissette, acte déclaré par son gendre Charles François Delabre, fille d'Alexis Carlier × Marie Françoise Homnoi). De Vénérand et Adèle naît Hortense Delabre le 26 janvier 1871, qui descend en région parisienne et épouse Louis Désiré Moreau le 9 juin 1894 à Jouy-le-Moutier.",
+      "body": "Neuf actes originaux des Archives de l'État en Belgique retracent toute l'histoire de ta lignée du Pays des Collines, dans le Hainaut, d'Ellezelles à Lahamaide, sur plus de deux siècles jusque vers 1695–1700, à la septième génération de ton arbre.\nAu hameau de la Spilette, à Ellezelles, trois générations se transmettent le filage du lin : Nicolas Hardy, né vers 1782 et époux d'Éléonore Taverne, sa fille Marie Augustine Hardy, née le 11 mai 1806 alors qu'Ellezelles appartient au département de Jemmapes sous l'Empire français, et sa petite-fille Adèle Hardy, fileuse comme sa mère, née le 25 mai 1834 dans la maison de son grand-père. Le 3 janvier 1856, en présence de Marie Augustine consentante, Adèle épouse le journalier Vénérand Delabre, né en 1821 et décédé en 1893, veuf de Joséphine Buidin morte le 10 juin 1853. Vénérand est le fils du journalier Charles François Delabre, né vers 1781 et mort le 15 juin 1843, et de la fileuse Jeanne Catherine Cornil, disparue le 5 janvier 1848.\nDe registre en registre, la lignée remonte ensuite au hameau de la Haissette et au village voisin de Lahamaide. Côté Delabre, le cultivateur Nicolas François Delabre — parfois orthographié « le Labre », né à Lahamaide vers 1734 et décédé le 28 juillet 1802 à 68 ans, fils de Pierre Delabre et de Marie Françoise Donfour, génération vers 1705–1710 — épouse la fileuse de lin Élisabeth Lagneau, née vers 1741 et décédée en 1809, fille de Philippe Lagneau et de Marie Anne Hanselin, génération vers 1715. Côté Cornil apparaît le doyen daté de tout ton arbre : l'ouvrier de bois Jean-Baptiste Cornil, né vers 1725 à Ellezelles — 221 ans avant ta naissance — et décédé nonagénaire à 90 ans le 23 décembre 1815, fils de feu Jean-Baptiste Cornil et de feue Marie Joseph Mansart, qui vivaient à la fin du XVIIe siècle, vers 1695–1700. Il avait épousé la fileuse Jeanne Catherine Carlier, fille d'Alexis Carlier et de Marie Françoise Homnoi, morte le 6 mai 1815 à la Haissette, dont le décès est déclaré par son gendre Charles François Delabre. De Vénérand et Adèle naît ta grand-mère Hortense Delabre le 26 janvier 1871, qui rejoint plus tard la région parisienne et épouse ton grand-père Louis Désiré Moreau le 9 juin 1894 à Jouy-le-Moutier.",
       "archive_ref": "AGATHA (Ellezelles) : 1383366/0_0111 (1802), 0_0344 (1806), 0_0589 (1809), 0_1004 & 0_1014 (1815), 1383367/0_0290 (1821), 1383368/0_0637 (1834), 1383370/0_0769–0770 (mariage 03/01/1856), 1383378/0_0109 (1871) · AD 95 3 E 94 27 (1894)",
       "person_ids": [
         "hortense-delabre",
@@ -3641,7 +3675,7 @@ window.ARBRE_NICOLE_DATA = {
       "branch": "val-doise-aisne",
       "title": "Charles François Mellon Pincebourde, disparu en 1809",
       "poster_summary": "Vigneron à Cergy puis domicilié à Pontoise, il disparaît le 13 novembre 1809. Son fils doit en faire la déclaration sous serment pour pouvoir se marier à Éragny en octobre 1810.",
-      "body": "Le 25 octobre 1810, à la mairie d'Éragny, le jeune vigneron Michel Mellon Pincebourde veut épouser Marie Thérèse Delaisse. Sa mère Geneviève Simon est déjà décédée, et son père, Charles François Mellon Pincebourde — vigneron originaire de Cergy dont le dernier domicile connu est à Pontoise — a disparu sans laisser de nouvelles depuis le 13 novembre 1809. Pour autoriser l'union malgré l'absence du consentement paternel, la famille fait consigner sa disparition sous serment dans l'acte de mariage.",
+      "body": "Le 25 octobre 1810, à la mairie d'Éragny, le jeune vigneron Michel Mellon Pincebourde, ton ancêtre de la 6e génération, veut épouser Marie Thérèse Delaisse. Sa mère Geneviève Simon est déjà décédée, et son père, Charles François Mellon Pincebourde — vigneron originaire de Cergy dont le dernier domicile connu est à Pontoise — a disparu sans laisser de nouvelles depuis le 13 novembre 1809. Pour autoriser l'union malgré l'absence du consentement paternel, la famille fait consigner sa disparition sous serment dans l'acte de mariage.",
       "archive_ref": "AD Val-d'Oise, 3 E 64 17, acte n° 58, vue 149/156",
       "person_ids": [
         "charles-francois-mellon-pincebourde",
@@ -3666,7 +3700,7 @@ window.ARBRE_NICOLE_DATA = {
       "branch": "val-doise-aisne",
       "title": "Le double mariage du 28 janvier 1805",
       "poster_summary": "Le 8 pluviôse an XIII à Éragny, le vigneron Louis Moreau (né en 1781) épouse Honorine Valleran (née en 1776) lors d'un double mariage célébré le même matin que le frère d'Honorine.",
-      "body": "En plein hiver, le 28 janvier 1805 — encore daté « 8 pluviôse an XIII » selon le calendrier républicain —, le village d'Éragny célèbre deux noces d'affilée dans la même matinée. Louis Moreau, vigneron né en 1781, fils de Christophe Moreau et Marie Anne Crosnier, y épouse Honorine Valleran, née en 1776, fille du vigneron Germain Valleran. Le même matin, le frère d'Honorine se marie également : deux familles de vignerons d'Éragny unies en une seule fête.",
+      "body": "En plein hiver, le 28 janvier 1805 — encore daté « 8 pluviôse an XIII » selon le calendrier républicain —, le village d'Éragny célèbre deux noces d'affilée dans la même matinée. Ton aïeul Louis Moreau, vigneron né en 1781, fils de Christophe Moreau et de Marie Anne Crosnier, y épouse Honorine Valleran, née en 1776, fille du vigneron Germain Valleran. Le même matin, le frère d'Honorine se marie également : deux familles de vignerons d'Éragny unies en une seule fête.",
       "archive_ref": "AD Val-d'Oise, 3 E 64 16, acte n° 27, vues 97–98/111",
       "person_ids": [
         "louis-moreau-1781",
@@ -3692,7 +3726,7 @@ window.ARBRE_NICOLE_DATA = {
       "branch": "val-doise-aisne",
       "title": "Mariage au Temple décadaire de Cergy sous le Directoire",
       "poster_summary": "Le 10 fructidor an VII (27/08/1799) à midi, au Temple décadaire de Cergy, le vigneron Jean-Louis Petit (23 ans, Vincourt) épouse Marie-Jeanne Naftel (36 ans, Glatigny, fille du doyen Philippe Naftel né v. 1732), deux mois avant la naissance de leur fille.",
-      "body": "Sous le Directoire, la loi impose de célébrer tous les mariages civils le décadi (dixième jour de la décade), collectivement, au « Temple décadaire » du chef-lieu de canton. Le 10 fructidor an VII (27 août 1799) à midi, au Temple décadaire de Cergy, le jeune vigneron Jean-Louis Petit (23 ans, né à Vincourt le 27 juin 1776, fils de Jean Petit, 57 ans, et de Marie-Jeanne Allain) épouse la vigneronne Marie-Jeanne Naftel (36 ans — treize ans son aînée —, née à Glatigny le 20 avril 1763, fille de Philippe Naftel, 67 ans, né vers 1732 sous Louis XV et doyen attesté du Val-d'Oise, et de défunte Marie-Marthe Robert, décédée le 5 février 1794). Tous deux signent de leur main : « Jean Louis petit » et « marie j. naftel » (nom parfois indexé « Naflet » en table décennale). Deux mois jour pour jour plus tard, le 27 octobre 1799, naît à Glatigny leur fille Marie Jeanne Petit.",
+      "body": "Sous le Directoire, la loi impose de célébrer tous les mariages civils le décadi, dixième jour de la décade républicaine, collectivement, au Temple décadaire du chef-lieu de canton. Le 27 août 1799 à midi — le 10 fructidor an VII —, au Temple décadaire de Cergy, le jeune vigneron Jean-Louis Petit, âgé de 23 ans et né à Vincourt le 27 juin 1776, fils de Jean Petit, 57 ans, et de Marie-Jeanne Allain, épouse la vigneronne Marie-Jeanne Naftel. Âgée de 36 ans, treize ans son aînée, elle est née à Glatigny le 20 avril 1763 ; elle est la fille de défunte Marie-Marthe Robert, disparue le 5 février 1794, et de Philippe Naftel, 67 ans, né vers 1732 sous Louis XV et doyen attesté de ta branche du Val-d'Oise.\nTous deux signent l'acte de leur main, « Jean Louis petit » et « marie j. naftel », patronyme parfois indexé « Naflet » dans la table décennale. Deux mois jour pour jour plus tard, le 27 octobre 1799, naît à Glatigny leur fille Marie Jeanne Petit.",
       "archive_ref": "AD Val-d'Oise, 3 E 37 17, acte n° 36, vue 37/38 (10 fructidor an VII) · Table décennale 4 E 783, vue 11/16",
       "person_ids": [
         "jean-louis-petit",
@@ -3721,7 +3755,7 @@ window.ARBRE_NICOLE_DATA = {
       "branch": "val-doise-aisne",
       "title": "Le deuxième double mariage en miroir d'Éragny (1796)",
       "poster_summary": "Le 20 vendémiaire an V (11/10/1796), à 18 h — une heure après le mariage Davion × Trou (acte n° 1, 17 h) —, Jean François Trou (1769) épouse Marie Marguerite Davion (1778) à Éragny, scellant une alliance croisée entre familles vigneronnes de Neuville.",
-      "body": "Neuf ans avant le double mariage Moreau–Valleran de 1805, les archives d'Éragny révèlent déjà une noce croisée en miroir le 20 vendémiaire an V (11 octobre 1796). À 17 heures (acte n° 1, vue 75/94), Jacques Philippe Davion épouse Anne Marie Geneviève Trou ; une heure plus tard, à 18 heures (acte n° 2, vue 76/94), Jean François Trou — né le 25 novembre 1769 à Éragny, fils de feu Pierre Trou (vigneron à Neuville) et de Geneviève Mathière — épouse Marie Marguerite Davion — née le 8 décembre 1778 à Éragny, fille de feu Philippe Davion (cultivateur à Neuville) et de Marie Marguerite Geneviève Maillot. En 1796, Jean François déclare ne savoir signer (il apprendra à tracer « J. F. TROU » en capitales avant 1830), tandis que son épouse signe « M. Marguerite Davion » et sa mère « G. M. Mailliot ve davion ».",
+      "body": "Neuf ans avant le double mariage Moreau–Valleran de 1805, les archives d'Éragny révèlent déjà une noce croisée en miroir le 11 octobre 1796, soit le 20 vendémiaire an V. À 17 heures, Jacques Philippe Davion épouse Anne Marie Geneviève Trou ; une heure plus tard, à 18 heures, Jean François Trou, né le 25 novembre 1769 à Éragny, fils de feu Pierre Trou, vigneron à Neuville, et de Geneviève Mathière, épouse Marie Marguerite Davion, née le 8 décembre 1778 à Éragny, fille de feu Philippe Davion, cultivateur à Neuville, et de Marie Marguerite Geneviève Maillot.\nEn 1796, ton aïeul Jean François déclare ne savoir signer, même s'il apprendra avant 1830 à tracer « J. F. TROU » en lettres capitales ; son épouse signe déjà « M. Marguerite Davion », et sa mère « G. M. Mailliot ve davion ».",
       "archive_ref": "AD Val-d'Oise, 3 E 64 13, actes n° 1 & 2, vues 75–76/94 (Éragny, 20 vendémiaire an V)",
       "person_ids": [
         "jean-francois-trou-1769",
@@ -3749,7 +3783,7 @@ window.ARBRE_NICOLE_DATA = {
       "branch": "val-doise-aisne",
       "title": "Marie Thérèse Delaisse, orpheline adoptée",
       "poster_summary": "Née à Pontoise en 1783, fille d'un tailleur d'habits, orpheline de père et mère, elle est recueillie et adoptée par un couple de vignerons d'Éragny : Joseph Fresneau et Marie Nicolle Jourdain.",
-      "body": "Née le 22 octobre 1783 à Pontoise, Marie Thérèse Delaisse est la fille de Louis Delaisse, tailleur d'habits, et de Marie Louise Lastier. Devenue orpheline de père et de mère avant son mariage, elle trouve un nouveau foyer de l'autre côté de l'Oise : Joseph Fresneau et Marie Nicolle Jourdain, vignerons à Éragny, l'adoptent et l'élèvent comme leur fille. Devenue vigneronne à son tour, elle épouse Michel Mellon Pincebourde à Éragny en 1810.",
+      "body": "Née le 22 octobre 1783 à Pontoise, ton aïeule Marie Thérèse Delaisse est la fille de Louis Delaisse, tailleur d'habits, et de Marie Louise Lastier. Devenue orpheline de père et de mère avant son mariage, elle trouve un nouveau foyer de l'autre côté de l'Oise : Joseph Fresneau et Marie Nicolle Jourdain, vignerons à Éragny, l'adoptent et l'élèvent comme leur fille. Devenue vigneronne à son tour, elle épouse Michel Mellon Pincebourde à Éragny en 1810.",
       "archive_ref": "AD Val-d'Oise, 3 E 64 17, acte n° 58, vue 149/156",
       "person_ids": [
         "marie-therese-delaisse",
@@ -3774,7 +3808,7 @@ window.ARBRE_NICOLE_DATA = {
       "branch": "val-doise-aisne",
       "title": "Février 1789 : deux aïeux signent les Cahiers de doléances",
       "poster_summary": "Le 23 février 1789 à Pontoise, le maître tailleur Louis Delaisse (rue de la Savatterie) signe le cahier de sa corporation ; le 25 février à Éragny, le vigneron Germain Valleran signe celui de sa paroisse pour le vote par tête aux États généraux.",
-      "body": "À la veille de la Révolution française, deux de tes ancêtres de la 7e génération prennent la plume à quarante-huit heures d'intervalle sur les deux rives de l'Oise. Le lundi 23 février 1789, à Pontoise, le maître tailleur d'habits Louis Delaisse — domicilié rue de la Savatterie — siège avec quatorze confrères de la Communauté des Maîtres Tailleurs et signe de sa main (« Louis Delaisse ») un cahier réclamant un impôt territorial unique, la suppression des aides et gabelles, la liberté du commerce intérieur et la réforme de la justice. Deux jours plus tard, le mercredi des Cendres 25 février 1789, devant la porte de l'église d'Éragny-sur-Oise, le vigneron Germain Valleran — veuf de Marie Jeanne Leroux depuis cinq mois — signe aux côtés du curé Sigongne le cahier d'une paroisse ruinée par la grêle du 13 juillet 1788 et les gelées d'hiver, demandant que le Tiers-État opine « par tête et non par corps » aux États généraux.",
+      "body": "À la veille de la Révolution française, deux de tes ancêtres de la 7e génération prennent la plume à quarante-huit heures d'intervalle sur les deux rives de l'Oise. Le lundi 23 février 1789, à Pontoise, le maître tailleur d'habits Louis Delaisse, domicilié rue de la Savatterie, siège avec quatorze confrères de la Communauté des Maîtres Tailleurs et signe de sa main « Louis Delaisse » un cahier réclamant un impôt territorial unique, la suppression des aides et gabelles, la liberté du commerce intérieur et la réforme de la justice.\nDeux jours plus tard, le mercredi des Cendres 25 février 1789, devant la porte de l'église d'Éragny-sur-Oise, le vigneron Germain Valleran, veuf de Marie Jeanne Leroux depuis cinq mois, signe aux côtés du curé Sigongne le cahier d'une paroisse ruinée par la grêle du 13 juillet 1788 et les gelées d'hiver, demandant que le Tiers-État opine « par tête et non par corps » aux États généraux.",
       "archive_ref": "Ernest Mallet (1909), Bailliage de Pontoise en 1789, p. 177–178 & p. 278–284",
       "person_ids": [
         "germain-valleran",
@@ -3906,7 +3940,7 @@ window.ARBRE_NICOLE_DATA = {
       {
         "id": "dezoom-arbre",
         "num": "VII",
-        "title": "L'Arbre complet · De 1946 jusqu'en vers 1695",
+        "title": "L'Arbre complet · De 1946 jusque vers 1695",
         "kinship": "Tes 59 ancêtres directs réunis",
         "era": "1946 → vers 1695",
         "delta": "250 ans",

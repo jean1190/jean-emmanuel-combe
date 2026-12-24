@@ -261,8 +261,6 @@
       .replace(/\b5e\b/g, "5ᵉ")
       .replace(/\b(XVII|XVIII|XIX|XX)e\b/g, "$1ᵉ")
       .replace(/Cité Ouvrière/g, "Cité ouvrière")
-      .replace(/quartier\s+(?:du|dit\s*«\s*)\s*Village\s+Nègre(?:\s*»)?/gi, "quartier alors appelé «\u00a0Village nègre\u00a0» — dénomination coloniale, actuelle Médina Jdida")
-      .replace(/\(Village\s+Nègre\)/gi, "(Médina Jdida, alors dit «\u00a0Village nègre\u00a0»)")
       .replace(/\b(\d{1,2})\s+(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b/gi, "$1\u00a0$2")
       .replace(/(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\s+(\d{4})\b/gi, "$1\u00a0$2")
       .replace(/quatre terres familiales/gi, "trois lignées familiales")
@@ -279,6 +277,53 @@
       .replace(/Jouy-le-Moutier/g, "Jouy\u2011le\u2011Moutier")
       .replace(/Silly-la-Poterie/g, "Silly\u2011la\u2011Poterie")
       .replace(/fac-similé/gi, (m) => m.replace("-", "\u2011"));
+  }
+
+  function createArchiveLinkEl(url, label = "Consulter l’acte", className = "act-ext-link") {
+    const a = el("a", {
+      href: url,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      class: className,
+    });
+    a.appendChild(document.createTextNode(cleanDisplayText(label)));
+    a.appendChild(el("span", { class: "ext-arrow", "aria-hidden": "true" }, "\u202f↗"));
+    return a;
+  }
+
+  function inferArchiveLinkLabel(url) {
+    if (/archives\.nievre\.fr/i.test(url)) return "Consulter sur AD Nièvre";
+    if (/anom|61561/i.test(url)) return "Consulter sur l’ANOM";
+    if (/agatha|arch\.be/i.test(url)) return "Consulter sur AGATHA";
+    return "Consulter l’archive";
+  }
+
+  function appendSafeArchiveText(container, text) {
+    if (!text) return;
+    // Defensive shift-left guard: convert any raw URL or standalone ARK token into a short clickable link
+    const tokenRe = /(https?:\/\/[^\s)]+|ark:\/[0-9]+\/[^\s).,;]+)/gi;
+    let lastIdx = 0;
+    let m;
+    while ((m = tokenRe.exec(text)) !== null) {
+      if (m.index > lastIdx) {
+        container.appendChild(document.createTextNode(text.slice(lastIdx, m.index)));
+      }
+      const raw = m[1];
+      const href = raw.startsWith("http")
+        ? raw
+        : raw.startsWith("ark:/61561/")
+          ? `https://recherche-anom.culture.gouv.fr/${raw}`
+          : null;
+      if (href) {
+        container.appendChild(createArchiveLinkEl(href, inferArchiveLinkLabel(raw), "act-ext-link"));
+      } else {
+        container.appendChild(el("span", { class: "archive-code-token" }, raw));
+      }
+      lastIdx = m.index + raw.length;
+    }
+    if (lastIdx < text.length) {
+      container.appendChild(document.createTextNode(text.slice(lastIdx)));
+    }
   }
 
   function buildNicolePortraitPicture({ lazy = false, className = "" } = {}) {
@@ -729,7 +774,10 @@
     }
 
     if (s.archive_ref) {
-      host.appendChild(el("div", { class: "story-reader-archive" }, `Source d’archive\u202f: ${s.archive_ref}`));
+      const archDiv = el("div", { class: "story-reader-archive" });
+      archDiv.appendChild(document.createTextNode("Source d’archive\u202f: "));
+      appendSafeArchiveText(archDiv, s.archive_ref);
+      host.appendChild(archDiv);
     }
 
     const actions = el("div", { class: "story-reader-actions" });
@@ -1309,8 +1357,17 @@
       branchTd.appendChild(brSpan);
       tr.appendChild(branchTd);
 
-      const cotesText = (p.archives || []).map((a) => a.reference).join(" · ");
-      tr.appendChild(el("td", { class: "registre-cotes" }, cotesText));
+      const cotesTd = el("td", { class: "registre-cotes" });
+      const archives = p.archives || [];
+      archives.forEach((a, idx) => {
+        if (idx > 0) cotesTd.appendChild(document.createTextNode(" · "));
+        appendSafeArchiveText(cotesTd, a.reference || "");
+        if (a.url) {
+          cotesTd.appendChild(document.createTextNode(" "));
+          cotesTd.appendChild(createArchiveLinkEl(a.url, a.url_label || "Voir l’acte", "registre-ext-link"));
+        }
+      });
+      tr.appendChild(cotesTd);
 
       tbody.appendChild(tr);
     }
@@ -1336,7 +1393,16 @@
       head.appendChild(el("h4", {}, lead.region));
       head.appendChild(el("span", { class: "lead-status" }, cleanDisplayText(lead.status)));
       card.appendChild(head);
-      card.appendChild(el("p", {}, cleanDisplayText(lead.summary)));
+      const leadP = el("p");
+      appendSafeArchiveText(leadP, cleanDisplayText(lead.summary));
+      card.appendChild(leadP);
+      if (lead.links && lead.links.length) {
+        const linksRow = el("div", { class: "lead-links" });
+        for (const lnk of lead.links) {
+          linksRow.appendChild(createArchiveLinkEl(lnk.url, lnk.label, "act-ext-link"));
+        }
+        card.appendChild(linksRow);
+      }
       grid.appendChild(card);
     }
   }
@@ -1604,14 +1670,23 @@
       const textCol = el("div", { class: "act-text-col" });
       const head = el("div", { class: "act-text-head" });
       head.appendChild(el("strong", { class: "act-type" }, a.type));
-      head.appendChild(el("span", { class: "act-ref" }, a.reference));
+      const refLine = el("div", { class: "act-ref-line" });
+      const refSpan = el("span", { class: "act-ref" });
+      appendSafeArchiveText(refSpan, a.reference || "");
+      refLine.appendChild(refSpan);
+      if (a.url) {
+        refLine.appendChild(createArchiveLinkEl(a.url, a.url_label || "Consulter l’acte", "act-ext-link"));
+      }
+      head.appendChild(refLine);
       textCol.appendChild(head);
 
       const transWrap = el("div", { class: "act-transcription" });
       transWrap.appendChild(el("span", { class: "act-transcription-label" }, "Transcription et éléments vérifiés"));
       const transText = a.transcription || `Cote d’archive consignée : ${a.reference}.`;
       for (const para of transText.split("\n").filter(Boolean)) {
-        transWrap.appendChild(el("p", {}, cleanDisplayText(para)));
+        const pEl = el("p");
+        appendSafeArchiveText(pEl, cleanDisplayText(para));
+        transWrap.appendChild(pEl);
       }
       textCol.appendChild(transWrap);
       card.appendChild(textCol);

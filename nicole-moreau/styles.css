@@ -1196,7 +1196,7 @@ dialog::backdrop {
   left: 12px;
   right: 12px;
   bottom: 12px;
-  max-width: 440px;
+  max-width: min(440px, calc(100% - 24px));
   background: rgba(252, 249, 242, 0.98);
   border: 1px solid var(--brass);
   border-left: 4px solid var(--seal);
@@ -1206,6 +1206,8 @@ dialog::backdrop {
   z-index: 9;
   max-height: 60%;
   overflow-y: auto;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .carte-city-head {
   display: flex;
@@ -2263,9 +2265,14 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 
 .imprimer-split {
   display: grid;
-  grid-template-columns: 1fr 1.12fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   gap: 2.2rem;
   align-items: center;
+}
+.imprimer-copy {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* Framed gallery poster presentation (walnut border + cream passe-partout + wall shadow) */
@@ -2732,6 +2739,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 
 .dialog-shell {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 100%;
   background: var(--surface-pure);
   border-left: 1px solid var(--brass-light);
@@ -2835,6 +2844,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 
 .dialog-body {
   flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
   overflow-y: auto;
   padding: 0.95rem 1.2rem 1.4rem;
   display: flex;
@@ -2887,6 +2898,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   gap: 0.65rem;
 }
 .fact-item {
+  min-width: 0;
+  max-width: 100%;
   padding: 0.7rem 0.85rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--rule);
@@ -2907,12 +2920,18 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   margin: 0;
   font-size: 0.94rem;
   color: var(--ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .fact-item dd ul {
   margin: 0;
   padding-left: 1.1rem;
 }
 
+.fiche-section {
+  min-width: 0;
+  max-width: 100%;
+}
 .fiche-section h2 {
   font-size: 1.04rem;
   margin-bottom: 0.55rem;
@@ -2924,6 +2943,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   font-size: 0.96rem;
   line-height: 1.66;
   color: var(--ink-soft);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .relatives-row,
@@ -2939,6 +2960,7 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 .carte-place-chip {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.38rem;
   padding: 0.4rem 0.74rem;
   border-radius: 999px;
@@ -2947,6 +2969,9 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   color: var(--ink);
   font-size: 0.83rem;
   font-weight: 500;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 .person-chip:hover,
 .carte-person-chip:hover,
@@ -2980,6 +3005,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   gap: 0.5rem;
 }
 .archive-entry {
+  min-width: 0;
+  max-width: 100%;
   padding: 0.6rem 0.78rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--rule);
@@ -2988,22 +3015,34 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   display: flex;
   flex-direction: column;
   gap: 0.18rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .act-cards {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
+  max-width: 100%;
 }
 /* Full-width editorial folio card: large warm archival scan on top, full-width italic serif transcription below */
 .act-card {
   display: flex;
   flex-direction: column;
   gap: 0.95rem;
+  min-width: 0;
+  max-width: 100%;
   padding: 1rem 1.05rem 1.1rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule);
   background: var(--surface);
+}
+.act-media-col,
+.act-text-col,
+.act-transcription {
+  min-width: 0;
+  max-width: 100%;
 }
 .act-scan-btn {
   position: relative;
@@ -3052,18 +3091,58 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 .act-text-head {
   display: flex;
   flex-direction: column;
-  gap: 0.12rem;
+  gap: 0.2rem;
   margin-bottom: 0.55rem;
+  min-width: 0;
+  max-width: 100%;
 }
 .act-type {
   font-family: var(--font-serif);
   font-size: 1.05rem;
   color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.act-ref-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.32rem 0.6rem;
+  min-width: 0;
+  max-width: 100%;
 }
 .act-ref {
   font-size: 0.8rem;
   color: var(--brass-dark);
   font-weight: 600;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.act-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+  padding: 0.14rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid var(--brass-light);
+  background: var(--paper);
+  color: var(--seal);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.act-ext-link:hover {
+  border-color: var(--seal);
+  background: var(--seal-tint);
+}
+.archive-code-token {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .act-transcription-label {
   display: block;
@@ -3081,6 +3160,9 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   font-size: 0.99rem;
   line-height: 1.66;
   color: var(--ink-soft);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Carte Folio inside Details Drawer (airy multi-paragraph reading layout) */
@@ -3198,6 +3280,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 }
 .story-reader-body {
   flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
   overflow-y: auto;
   padding: 1.6rem clamp(1.2rem, 5vw, 3.2rem) 2.2rem;
   scrollbar-width: thin;
@@ -3207,7 +3291,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   font-size: clamp(1.5rem, 2.8vw, 2.2rem);
   line-height: 1.15;
   margin-bottom: 1.1rem;
-  max-width: 30ch;
+  max-width: min(30ch, 100%);
+  overflow-wrap: anywhere;
 }
 .story-reader-figure {
   margin: 0 0 1.35rem;
@@ -3256,8 +3341,10 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   font-size: 1.08rem;
   line-height: 1.76;
   color: var(--ink-soft);
-  max-width: 60ch;
+  max-width: min(60ch, 100%);
   margin: 0 0 1.1rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .story-reader-archive {
   padding: 0.68rem 0.9rem;
@@ -3267,12 +3354,24 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   font-size: 0.86rem;
   color: var(--ink-soft);
   margin: 1.25rem 0 1rem;
-  max-width: 62ch;
+  max-width: min(62ch, 100%);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .story-reader-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.story-reader-actions .btn-outline,
+.dialog-body .btn-outline,
+.sheet-body .btn-outline {
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .story-reader-footer-nav {
   margin-top: 1.65rem;
@@ -3332,6 +3431,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 }
 .explorer-shell {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 100%;
   background: var(--paper);
   display: flex;
@@ -3457,6 +3558,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+  min-width: 0;
+  max-width: 100%;
   padding: 0.8rem 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule);
@@ -3465,6 +3568,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   text-align: left;
   color: var(--ink);
   box-shadow: 0 2px 8px rgba(26, 22, 18, 0.04);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .explorer-card:hover {
   border-color: var(--brass);
@@ -3538,6 +3643,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 }
 .sheet-shell {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 100%;
   background: var(--surface-pure);
   display: flex;
@@ -3569,6 +3676,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 }
 .sheet-body {
   flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
   overflow-y: auto;
   padding: 1.15rem 1.25rem 1.6rem;
 }
@@ -3676,12 +3785,15 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   margin-bottom: 0.85rem;
 }
 .table-wrapper {
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
 }
 .registre-table {
   width: 100%;
+  min-width: 720px;
   border-collapse: collapse;
   font-size: 0.85rem;
 }
@@ -3694,11 +3806,13 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ink-soft);
+  white-space: nowrap;
 }
 .registre-table td {
   padding: 0.58rem 0.7rem;
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 .registre-name-btn {
   border: 0;
@@ -3709,12 +3823,29 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   text-align: left;
   text-decoration: underline;
   text-underline-offset: 2px;
+  overflow-wrap: break-word;
 }
 .registre-sosa-sub,
-.registre-place,
+.registre-place {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  overflow-wrap: break-word;
+}
 .registre-cotes {
   font-size: 0.76rem;
   color: var(--ink-muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 34ch;
+}
+.registre-ext-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--seal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
 }
 .registre-branch {
   display: inline-flex;
@@ -3736,6 +3867,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   gap: 0.75rem;
 }
 .lead-card {
+  min-width: 0;
+  max-width: 100%;
   padding: 0.8rem 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule);
@@ -3746,11 +3879,13 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
   margin-bottom: 0.35rem;
 }
 .lead-card-head h4 {
   font-size: 0.96rem;
+  overflow-wrap: anywhere;
 }
 .lead-status {
   font-size: 0.72rem;
@@ -3761,6 +3896,14 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   margin: 0;
   font-size: 0.82rem;
   color: var(--ink-muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.lead-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-top: 0.55rem;
 }
 
 /* Poster 12 Plates Modal Grid */
@@ -3920,6 +4063,33 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   font-size: 0.84rem;
   color: rgba(255, 253, 249, 0.82);
   text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Global anti-overflow containment for long spaceless tokens (URLs, ARKs, archive cotes) */
+.dialog-body,
+.sheet-body,
+.story-reader-body,
+.explorer-body,
+.carte-folio-modal-content,
+.carte-dock,
+.story-teaser-body,
+.story-neighbor-btn,
+.ledger-stat,
+.sheet-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.dialog-body a,
+.sheet-body a,
+.story-reader-body a,
+.carte-folio-modal-content a,
+.carte-city-card a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
 }
 
 .empty-state {

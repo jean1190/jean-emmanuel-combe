@@ -88,14 +88,14 @@
       id: "varennes-les-nevers",
       name: "Varennes-lès-Nevers",
       shortName: "Varennes-lès-Nevers",
-      region: "Nièvre (58) · Cité Ouvrière (auj. Varennes-Vauzelles)",
+      region: "Nièvre (58) · Cité ouvrière (aujourd’hui Varennes-Vauzelles)",
       lon: 3.1478,
       lat: 47.0128,
       role: "mother",
       cluster: null,
       anchorDir: "e",
       summary:
-        "Cité Ouvrière (Nièvre) où naît ta mère Louise Serfati le 10 avril 1925 (1 avenue des Pruniers), deux ans après ton oncle Léon Serfati (1923), enfants d’Élie Serfati et de Djohar Bentata venus d’Oran.",
+        "Cité ouvrière (Nièvre) où naît ta mère Louise Serfati le 10 avril 1925 (1 avenue des Pruniers), deux ans après ton oncle Léon Serfati (1923), enfants d’Élie Serfati et de Djohar Bentata venus d’Oran.",
       personIds: ["louise-serfati", "leon-serfati", "elie-serfati", "djohar-bentata"],
     },
     {
