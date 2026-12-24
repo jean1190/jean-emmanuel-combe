@@ -130,7 +130,7 @@
       cluster: null,
       prefDir: "ne",
       summary:
-        "Village belge du Hainaut (Pays des Collines) et sa section voisine de Lahamaide, verrouillés à 100 % sur 9 scans originaux AGATHA jusqu'à la fin du XVIIe siècle (~1695–1700) : au hameau de la Haissette vivent la fileuse Élisabeth Lagneau (v. 1741–1809, épouse de Nicolas François Delabre né à Lahamaide v. 1734) et Jeanne Catherine Carlier († 1815), épouse du doyen daté de tout l'arbre, l'ouvrier de bois nonagénaire Jean-Baptiste Cornil (v. 1725–1815, 90 ans, fils de Jean-Baptiste Cornil × Marie Joseph Mansart ~1695–1700) ; au hameau de la Spilette, trois générations de fileurs de lin Hardy–Taverne (v. 1782–1834) mènent au mariage de Vénérand Delabre × Adèle Hardy (3 janvier 1856) et à ta grand-mère Hortense Delabre (1871).",
+        "Village belge du Hainaut (Pays des Collines) et sa section voisine de Lahamaide, établis sur 9 actes originaux AGATHA jusqu'à la fin du XVIIe siècle (~1695–1700) : au hameau de la Haissette vivent la fileuse Élisabeth Lagneau (v. 1741–1809, épouse de Nicolas François Delabre né à Lahamaide v. 1734) et Jeanne Catherine Carlier († 1815), épouse du doyen daté de tout l'arbre, l'ouvrier de bois nonagénaire Jean-Baptiste Cornil (v. 1725–1815, 90 ans, fils de Jean-Baptiste Cornil × Marie Joseph Mansart ~1695–1700) ; au hameau de la Spilette, trois générations de fileurs de lin Hardy–Taverne (v. 1782–1834) mènent au mariage de Vénérand Delabre × Adèle Hardy (3 janvier 1856) et à ta grand-mère Hortense Delabre (1871).",
       personIds: [
         "hortense-delabre",
         "venerand-delabre",
@@ -3264,7 +3264,7 @@
       kin.textContent = p.relation_short || p.relation_to_nicole;
       const name = document.createElement("span");
       name.className = "carte-person-chip-name";
-      name.textContent = p.certainty < 99 ? `${p.short_name} (~95 %)` : p.short_name;
+      name.textContent = p.short_name;
       btn.appendChild(kin);
       btn.appendChild(name);
       btn.addEventListener("click", () => {
