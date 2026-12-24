@@ -174,36 +174,29 @@
       <div class="chapter-inner" id="panel-carte">
         <header class="carte-header-row">
           <div class="carte-heading-group">
-            <span class="section-eyebrow">Chapitre II · Parcours par lignées</span>
+            <span class="section-eyebrow">Chapitre II · De Nicole aux origines</span>
             <h2 id="carte-heading">La Carte des origines</h2>
           </div>
-          <div class="branch-filters carte-branch-filters" id="carte-branch-filters" role="group" aria-label="Filtrer par terre familiale">
-            <button type="button" class="filter-pill is-active" data-carte-branch="all">Toutes</button>
-            <button type="button" class="filter-pill" data-carte-branch="val-doise-aisne">
-              <span class="swatch swatch-vda" aria-hidden="true"></span><span class="carte-label-desktop">Val&#8209;d’Oise &amp; Aisne</span><span class="carte-label-mobile">Val&#8209;d’Oise</span>
-            </button>
-            <button type="button" class="filter-pill" data-carte-branch="belgique-hainaut">
-              <span class="swatch swatch-bel" aria-hidden="true"></span><span class="carte-label-desktop">Hainaut belge</span><span class="carte-label-mobile">Hainaut</span>
-            </button>
-            <button type="button" class="filter-pill" data-carte-branch="oran-tlemcen">
-              <span class="swatch swatch-ora" aria-hidden="true"></span><span class="carte-label-desktop">Oran &amp; Nièvre</span><span class="carte-label-mobile">Oran</span>
-            </button>
+          <div class="carte-color-legend" id="carte-color-legend" aria-label="Code couleur des lignées">
+            <span class="carte-legend-item"><i class="swatch swatch-nicole" aria-hidden="true"></i>Nicole&#160;(1946)</span>
+            <span class="carte-legend-item"><i class="swatch swatch-father" aria-hidden="true"></i>Père</span>
+            <span class="carte-legend-item"><i class="swatch swatch-mother" aria-hidden="true"></i>Mère</span>
           </div>
         </header>
 
         <!-- Unified 1-viewport frame: Map + Glued Controls (zero intervening text or lists) -->
         <div class="carte-unified-frame">
-          <div class="carte-viewport is-static-poster" id="carte-viewport" tabindex="0" aria-label="Atlas interactif animé des mouvements familiaux">
+          <div class="carte-viewport is-static-poster" id="carte-viewport" tabindex="0" aria-label="Atlas interactif des générations depuis Nicole Moreau">
             <div id="carte-maplibre" class="carte-maplibre-host" aria-hidden="true"></div>
             <div class="carte-horizon-veil" aria-hidden="true"></div>
-            <svg id="carte-svg" class="carte-svg" aria-hidden="false" role="img" aria-label="Atlas cartographique de la Belgique, la France, la Méditerranée et l’Algérie retraçant les ancêtres de Nicole Moreau"></svg>
+            <svg id="carte-svg" class="carte-svg" aria-hidden="false" role="img" aria-label="Atlas cartographique de Villers-Cotterêts vers la Belgique, le Val-d’Oise, la Nièvre et l’Algérie"></svg>
 
             <div class="carte-odometer" aria-live="polite">
               <div class="carte-odo-top">
-                <span class="carte-odo-act" id="carte-odo-act">Acte I / VII</span>
-                <span class="carte-odo-dist" id="carte-odo-dist">env. 4&#160;km</span>
+                <span class="carte-odo-act" id="carte-odo-act">G1 · Étape 1 / 5</span>
+                <span class="carte-odo-dist" id="carte-odo-dist">Villers&#8209;Cotterêts</span>
               </div>
-              <div class="carte-odo-year" id="carte-odo-year">1732 – 1810</div>
+              <div class="carte-odo-year" id="carte-odo-year">1946</div>
             </div>
 
             <div class="carte-map-tools" role="group" aria-label="Contrôles de la carte">
@@ -224,7 +217,7 @@
                 <span class="carte-label-desktop">Explorer</span>
                 <span class="carte-label-mobile">Explorer</span>
               </button>
-              <button type="button" class="carte-tool-btn" id="carte-btn-refocus" hidden title="Recadrer sur l’acte">
+              <button type="button" class="carte-tool-btn" id="carte-btn-refocus" hidden title="Recadrer sur l’étape">
                 <span class="carte-label-desktop">Recadrer</span>
                 <span class="carte-label-mobile">Recadrer</span>
               </button>
@@ -255,18 +248,14 @@
             </aside>
           </div>
 
-          <!-- Docked control console glued directly under the map (event caption lives here, never covering the map!) -->
-          <div class="carte-dock" role="region" aria-label="Contrôles et étape affichée">
+          <!-- Docked control console glued directly under the map (active step ancestors & kinship live here, never covering city names!) -->
+          <div class="carte-dock" role="region" aria-label="Contrôles et génération affichée">
             <div class="carte-dock-head">
               <div class="carte-dock-titles" aria-live="polite">
                 <div class="carte-dock-title-line">
-                  <strong id="carte-mobile-digest-title">Acte I · Les racines vigneronnes du Val&#8209;d’Oise</strong>
-                  <span class="carte-event-banner" id="carte-event-banner" hidden>
-                    <span class="carte-event-date" id="carte-event-date"></span>
-                    <span class="carte-event-title" id="carte-event-title"></span>
-                  </span>
+                  <strong id="carte-mobile-digest-title">G1 · Nicole Moreau — Villers&#8209;Cotterêts (1946)</strong>
                 </div>
-                <span class="carte-dock-sub" id="carte-mobile-digest-kinship">Tes plus anciens ancêtres paternels (16/16 en 7ᵉ génération, établis dès 1732 environ)</span>
+                <div class="carte-dock-sub carte-step-roster" id="carte-mobile-digest-kinship"></div>
               </div>
               <button type="button" class="btn-details-step" id="btn-carte-details">
                 <span class="carte-label-desktop">Détails de cette étape</span>
@@ -281,34 +270,28 @@
                   <span id="carte-play-label">Lecture</span>
                 </button>
                 <div class="carte-step-btns">
-                  <button type="button" class="btn-outline carte-step-btn" id="carte-btn-prev" aria-label="Acte précédent">←</button>
-                  <button type="button" class="btn-outline carte-step-btn" id="carte-btn-next" aria-label="Acte suivant">→</button>
+                  <button type="button" class="btn-outline carte-step-btn" id="carte-btn-prev" aria-label="Étape précédente">←</button>
+                  <button type="button" class="btn-outline carte-step-btn" id="carte-btn-next" aria-label="Étape suivante">→</button>
                 </div>
                 <div class="carte-scrubber-wrap">
-                  <label class="sr-only" for="carte-scrubber">Progression dans les sept actes</label>
+                  <label class="sr-only" for="carte-scrubber">Progression des cinq étapes de G1 à G7</label>
                   <input
                     type="range"
                     id="carte-scrubber"
                     class="carte-scrubber"
                     min="1"
-                    max="7"
+                    max="5"
                     step="1"
                     value="1"
                     list="carte-act-ticks"
                   >
                   <datalist id="carte-act-ticks">
                     <option value="1"></option><option value="2"></option><option value="3"></option>
-                    <option value="4"></option><option value="5"></option><option value="6"></option><option value="7"></option>
+                    <option value="4"></option><option value="5"></option>
                   </datalist>
                 </div>
               </div>
-              <div class="carte-acts-strip" id="carte-acts-strip" role="group" aria-label="Choisir un des sept actes"></div>
-              <p class="carte-color-key" aria-label="Légende des couleurs d’actes">
-                <span><i class="swatch swatch-vda" aria-hidden="true"></i>Val&#8209;d’Oise &amp; Aisne</span>
-                <span><i class="swatch swatch-bel" aria-hidden="true"></i>Hainaut belge</span>
-                <span><i class="swatch swatch-ora" aria-hidden="true"></i>Oran &amp; Nièvre</span>
-                <span><i class="swatch swatch-conf" aria-hidden="true"></i>Rencontre des lignées</span>
-              </p>
+              <div class="carte-acts-strip" id="carte-acts-strip" role="group" aria-label="Choisir une génération de G1 à G7"></div>
             </div>
           </div>
         </div>
@@ -619,7 +602,7 @@
       </div>
       <nav class="nav-drawer-links" aria-label="Sections">
         <a href="#film" class="drawer-nav-item is-active" data-drawer-section="film"><span>01</span><strong>Le Film documentaire</strong></a>
-        <a href="#carte" class="drawer-nav-item" data-drawer-section="carte"><span>02</span><strong>La Carte animée (7&#160;actes)</strong></a>
+        <a href="#carte" class="drawer-nav-item" data-drawer-section="carte"><span>02</span><strong>La Carte des origines (G1 à&#160;G7)</strong></a>
         <a href="#histoires" class="drawer-nav-item" data-drawer-section="histoires"><span>03</span><strong>Neuf histoires de famille</strong></a>
         <a href="#arbre" class="drawer-nav-item" data-drawer-section="arbre"><span>04</span><strong>L’Arbre généalogique</strong></a>
         <a href="#imprimer" class="drawer-nav-item" data-drawer-section="imprimer"><span>05</span><strong>Imprimer le Grand Arbre</strong></a>
@@ -661,9 +644,9 @@
       <div class="dialog-header">
         <div class="dialog-title-group">
           <div class="dialog-folio-meta">
-            <span class="carte-folio-act" id="carte-folio-act">ACTE I / VII</span>
+            <span class="carte-folio-act" id="carte-folio-act">ÉTAPE 1 / 5 · G1</span>
             <span class="dialog-meta-sep" aria-hidden="true">·</span>
-            <span class="carte-folio-era" id="carte-folio-era">vers 1732 – 1810</span>
+            <span class="carte-folio-era" id="carte-folio-era">31 décembre 1946</span>
           </div>
           <h1 class="dialog-title" id="carte-folio-title" tabindex="-1" autofocus></h1>
           <p class="carte-folio-kinship" id="carte-folio-kinship"></p>
@@ -687,11 +670,10 @@
             <div class="carte-places-chips" id="carte-places-chips"></div>
           </section>
 
-          <aside class="carte-legend" aria-label="Légende des terres">
-            <div class="carte-legend-row"><span class="carte-leg-line is-vda" aria-hidden="true"></span><span>Val&#8209;d’Oise &amp; Aisne (Moreau, Pincebourde, Valleran, Trou, Petit, Naftel)</span></div>
-            <div class="carte-legend-row"><span class="carte-leg-line is-bel" aria-hidden="true"></span><span>Hainaut belge (Delabre, Cornil, Lagneau, Carlier, Hardy)</span></div>
-            <div class="carte-legend-row"><span class="carte-leg-line is-ora" aria-hidden="true"></span><span>Oran &amp; Nièvre (Serfati et Bentata)</span></div>
-            <div class="carte-legend-row"><span class="carte-leg-star" aria-hidden="true">★</span><span>Villers&#8209;Cotterêts · Ta naissance (31&#160;décembre 1946)</span></div>
+          <aside class="carte-legend" aria-label="Code couleur de la carte">
+            <div class="carte-legend-row"><span class="carte-leg-star" aria-hidden="true">★</span><span><strong>Or / Laiton</strong> — Nicole Moreau, Villers&#8209;Cotterêts (31&#160;décembre 1946)</span></div>
+            <div class="carte-legend-row"><span class="carte-leg-line is-father" aria-hidden="true"></span><span><strong>Bleu</strong> — Branche vers le père (lignée paternelle)</span></div>
+            <div class="carte-legend-row"><span class="carte-leg-line is-mother" aria-hidden="true"></span><span><strong>Rouge</strong> — Branche vers la mère (lignée maternelle)</span></div>
           </aside>
         </article>
       </div>
