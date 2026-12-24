@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  const WORLD_W = 2540;
+  const WORLD_W = 2680;
   const WORLD_H = 4720;
   const ROMAN_GEN = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII" };
   const ROMAN_STORY = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX" };
@@ -31,87 +31,108 @@
     3: "Ellezelles & Lahamaide\u202f: fileurs de lin et doyen né vers 1725",
   };
 
-  // Visual override for Story #1 (sunlit Oran archway adds visual variety vs winter Villers-Cotterêts hero!)
+  // Bespoke museum editorial photography (breaks silhouette-from-behind repetition across cards & reader)
   const STORY_VISUAL_OVERRIDE = {
-    1: "media/scenes/03-oran-1884.jpg",
+    1: {
+      src: "media/editorial/01-oran-traversee-1920.jpg",
+      alt: "Arche de pierre ocre à Oran ouverte sur la Méditerranée, valise de cuir nouée de ficelle sur le rebord",
+      caption: "Oran, juin 1920 (illustration éditoriale) — à la veille de la traversée de la Méditerranée vers la Nièvre.",
+    },
+    2: {
+      src: "media/editorial/02-filain-memoire-1917.jpg",
+      alt: "Vareuse bleu horizon pliée avec galon de sergent, lettres anciennes nouées d’un ruban et coquelicots à l’aube sur les collines de l’Aisne",
+      caption: "Filain (Aisne), 25\u00a0mai 1917 (illustration éditoriale) — en mémoire du jeune sergent Louis Moreau, tombé à vingt ans.",
+    },
+    3: {
+      src: "media/editorial/03-ellezelles-lin-atelier.jpg",
+      alt: "Gerbes de lin doré, fuseaux de bois tourné et toile tissée sur une table d’atelier baignée de lumière dans le Hainaut",
+      caption: "Ellezelles et Lahamaide (illustration éditoriale) — ateliers de fileurs de lin du Hainaut dès le XVIIIᵉ\u00a0siècle.",
+    },
+    6: {
+      src: "media/editorial/04-cergy-registre-1799.jpg",
+      alt: "Registre civil d’époque ouvert sur un lutrin de chêne avec plume d’oie et sceau de cire sous une arche de pierre de l’Oise",
+      caption: "Cergy, 10\u00a0fructidor an\u00a0VII (illustration éditoriale) — mariage civil au Temple décadaire.",
+    },
   };
 
+  // G1..G3 framed tightly on y=72..656 (all 7 cards Sosa 1..7 + headers visible whole, zero top/bottom/right clipping!)
+  // G4 starts at x=1320 so it sits cleanly off-canvas on initial desktop/tablet load until panned or clicked.
   const NODE_POS = {
-    "nicole-moreau": { x: 28, y: 650, w: 300, h: 310 },
-    "jean-andre-louis-moreau": { x: 382, y: 496, w: 304, h: 198 },
-    "louise-serfati": { x: 382, y: 916, w: 304, h: 198 },
+    "nicole-moreau": { x: 28, y: 244, w: 304, h: 242 },
+    "jean-andre-louis-moreau": { x: 420, y: 148, w: 312, h: 136 },
+    "louise-serfati": { x: 420, y: 446, w: 312, h: 136 },
 
-    "louis-desire-moreau": { x: 740, y: 162, w: 304, h: 204 },
-    "hortense-delabre": { x: 740, y: 590, w: 304, h: 204 },
-    "elie-serfati": { x: 740, y: 1016, w: 304, h: 190 },
-    "djohar-bentata": { x: 740, y: 1378, w: 304, h: 190 },
+    "louis-desire-moreau": { x: 820, y: 74, w: 316, h: 136 },
+    "hortense-delabre": { x: 820, y: 222, w: 316, h: 136 },
+    "elie-serfati": { x: 820, y: 372, w: 316, h: 136 },
+    "djohar-bentata": { x: 820, y: 520, w: 316, h: 136 },
 
-    "louis-moreau-1835": { x: 1098, y: 86, w: 304, h: 188 },
-    "marie-zoe-trou": { x: 1098, y: 288, w: 304, h: 188 },
-    "venerand-delabre": { x: 1098, y: 500, w: 304, h: 194 },
-    "adele-hardy": { x: 1098, y: 710, w: 304, h: 194 },
-    "abraham-serfati": { x: 1098, y: 942, w: 304, h: 168 },
-    "messaouda-consani": { x: 1098, y: 1122, w: 304, h: 168 },
-    "judas-bentata": { x: 1098, y: 1306, w: 304, h: 168 },
-    "ricca-cohen": { x: 1098, y: 1486, w: 304, h: 168 },
+    "louis-moreau-1835": { x: 1320, y: 74, w: 296, h: 146 },
+    "marie-zoe-trou": { x: 1320, y: 236, w: 296, h: 146 },
+    "venerand-delabre": { x: 1320, y: 406, w: 296, h: 146 },
+    "adele-hardy": { x: 1320, y: 568, w: 296, h: 146 },
+    "abraham-serfati": { x: 1320, y: 748, w: 296, h: 142 },
+    "messaouda-consani": { x: 1320, y: 904, w: 296, h: 142 },
+    "judas-bentata": { x: 1320, y: 1076, w: 296, h: 142 },
+    "ricca-cohen": { x: 1320, y: 1232, w: 296, h: 142 },
 
-    "antoine-hubert-moreau": { x: 1456, y: 86, w: 304, h: 188 },
-    "marie-therese-pincebourde": { x: 1456, y: 288, w: 304, h: 196 },
-    "jean-francois-trou-1797": { x: 1456, y: 500, w: 304, h: 174 },
-    "marie-jeanne-petit": { x: 1456, y: 686, w: 304, h: 174 },
-    "charles-francois-delabre": { x: 1456, y: 878, w: 304, h: 178 },
-    "jeanne-catherine-cornil": { x: 1456, y: 1068, w: 304, h: 178 },
-    "marie-augustine-hardy": { x: 1456, y: 1264, w: 304, h: 194 },
+    "antoine-hubert-moreau": { x: 1666, y: 74, w: 292, h: 150 },
+    "marie-therese-pincebourde": { x: 1666, y: 242, w: 292, h: 154 },
+    "jean-francois-trou-1797": { x: 1666, y: 422, w: 292, h: 146 },
+    "marie-jeanne-petit": { x: 1666, y: 584, w: 292, h: 146 },
+    "charles-francois-delabre": { x: 1666, y: 756, w: 292, h: 148 },
+    "jeanne-catherine-cornil": { x: 1666, y: 920, w: 292, h: 148 },
+    "marie-augustine-hardy": { x: 1666, y: 1094, w: 292, h: 152 },
 
-    "louis-moreau-1781": { x: 1814, y: 86, w: 306, h: 188 },
-    "honorine-valleran": { x: 1814, y: 288, w: 306, h: 188 },
-    "michel-mellon-pincebourde": { x: 1814, y: 740, w: 306, h: 200 },
-    "marie-therese-delaisse": { x: 1814, y: 1030, w: 306, h: 200 },
-    "jean-francois-trou-1769": { x: 1814, y: 1560, w: 306, h: 188 },
-    "marie-marguerite-davion": { x: 1814, y: 1910, w: 306, h: 188 },
-    "jean-louis-petit": { x: 1814, y: 2262, w: 306, h: 188 },
-    "marie-jeanne-naftel": { x: 1814, y: 2608, w: 306, h: 188 },
-    "nicolas-francois-delabre": { x: 1814, y: 2972, w: 306, h: 188 },
-    "elisabeth-lagneau": { x: 1814, y: 3320, w: 306, h: 188 },
-    "jean-baptiste-cornil": { x: 1814, y: 3668, w: 306, h: 188 },
-    "jeanne-catherine-carlier": { x: 1814, y: 4016, w: 306, h: 188 },
-    "nicolas-hardy": { x: 1814, y: 4280, w: 306, h: 188 },
-    "eleonore-taverne": { x: 1814, y: 4482, w: 306, h: 188 },
+    "louis-moreau-1781": { x: 2006, y: 74, w: 292, h: 152 },
+    "honorine-valleran": { x: 2006, y: 244, w: 292, h: 152 },
+    "michel-mellon-pincebourde": { x: 2006, y: 680, w: 292, h: 160 },
+    "marie-therese-delaisse": { x: 2006, y: 950, w: 292, h: 160 },
+    "jean-francois-trou-1769": { x: 2006, y: 1460, w: 292, h: 152 },
+    "marie-marguerite-davion": { x: 2006, y: 1800, w: 292, h: 152 },
+    "jean-louis-petit": { x: 2006, y: 2140, w: 292, h: 152 },
+    "marie-jeanne-naftel": { x: 2006, y: 2480, w: 292, h: 152 },
+    "nicolas-francois-delabre": { x: 2006, y: 2840, w: 292, h: 152 },
+    "elisabeth-lagneau": { x: 2006, y: 3180, w: 292, h: 152 },
+    "jean-baptiste-cornil": { x: 2006, y: 3520, w: 292, h: 152 },
+    "jeanne-catherine-carlier": { x: 2006, y: 3860, w: 292, h: 152 },
+    "nicolas-hardy": { x: 2006, y: 4120, w: 292, h: 152 },
+    "eleonore-taverne": { x: 2006, y: 4300, w: 292, h: 152 },
 
-    "christophe-moreau": { x: 2174, y: 86, w: 330, h: 162 },
-    "marie-anne-crosnier": { x: 2174, y: 256, w: 330, h: 162 },
-    "germain-valleran": { x: 2174, y: 428, w: 330, h: 162 },
-    "marie-jeanne-leroux": { x: 2174, y: 598, w: 330, h: 162 },
-    "charles-francois-mellon-pincebourde": { x: 2174, y: 774, w: 330, h: 180 },
-    "genevieve-simon": { x: 2174, y: 964, w: 330, h: 162 },
-    "louis-delaisse": { x: 2174, y: 1138, w: 330, h: 162 },
-    "marie-louise-lastier": { x: 2174, y: 1308, w: 330, h: 162 },
-    "pierre-trou": { x: 2174, y: 1490, w: 330, h: 162 },
-    "genevieve-mathiere": { x: 2174, y: 1660, w: 330, h: 162 },
-    "philippe-davion": { x: 2174, y: 1836, w: 330, h: 162 },
-    "marie-marguerite-genevieve-maillot": { x: 2174, y: 2006, w: 330, h: 174 },
-    "jean-petit": { x: 2174, y: 2192, w: 330, h: 162 },
-    "marie-jeanne-allain": { x: 2174, y: 2362, w: 330, h: 162 },
-    "philippe-naftel": { x: 2174, y: 2538, w: 330, h: 162 },
-    "marie-marthe-robert": { x: 2174, y: 2708, w: 330, h: 162 },
-    "pierre-delabre": { x: 2174, y: 2900, w: 330, h: 162 },
-    "marie-francoise-donfour": { x: 2174, y: 3070, w: 330, h: 162 },
-    "philippe-lagneau": { x: 2174, y: 3248, w: 330, h: 162 },
-    "marie-anne-hanselin": { x: 2174, y: 3418, w: 330, h: 162 },
-    "jean-baptiste-cornil-pere": { x: 2174, y: 3596, w: 330, h: 162 },
-    "marie-joseph-mansart": { x: 2174, y: 3766, w: 330, h: 162 },
-    "alexis-carlier": { x: 2174, y: 3944, w: 330, h: 162 },
-    "marie-francoise-homnoi": { x: 2174, y: 4114, w: 330, h: 162 },
+    "christophe-moreau": { x: 2344, y: 74, w: 312, h: 142 },
+    "marie-anne-crosnier": { x: 2344, y: 230, w: 312, h: 142 },
+    "germain-valleran": { x: 2344, y: 392, w: 312, h: 142 },
+    "marie-jeanne-leroux": { x: 2344, y: 548, w: 312, h: 142 },
+    "charles-francois-mellon-pincebourde": { x: 2344, y: 714, w: 312, h: 154 },
+    "genevieve-simon": { x: 2344, y: 884, w: 312, h: 142 },
+    "louis-delaisse": { x: 2344, y: 1046, w: 312, h: 142 },
+    "marie-louise-lastier": { x: 2344, y: 1202, w: 312, h: 142 },
+    "pierre-trou": { x: 2344, y: 1384, w: 312, h: 142 },
+    "genevieve-mathiere": { x: 2344, y: 1540, w: 312, h: 142 },
+    "philippe-davion": { x: 2344, y: 1724, w: 312, h: 142 },
+    "marie-marguerite-genevieve-maillot": { x: 2344, y: 1880, w: 312, h: 154 },
+    "jean-petit": { x: 2344, y: 2064, w: 312, h: 142 },
+    "marie-jeanne-allain": { x: 2344, y: 2220, w: 312, h: 142 },
+    "philippe-naftel": { x: 2344, y: 2404, w: 312, h: 142 },
+    "marie-marthe-robert": { x: 2344, y: 2560, w: 312, h: 142 },
+    "pierre-delabre": { x: 2344, y: 2764, w: 312, h: 142 },
+    "marie-francoise-donfour": { x: 2344, y: 2920, w: 312, h: 142 },
+    "philippe-lagneau": { x: 2344, y: 3104, w: 312, h: 142 },
+    "marie-anne-hanselin": { x: 2344, y: 3260, w: 312, h: 142 },
+    "jean-baptiste-cornil-pere": { x: 2344, y: 3444, w: 312, h: 142 },
+    "marie-joseph-mansart": { x: 2344, y: 3600, w: 312, h: 142 },
+    "alexis-carlier": { x: 2344, y: 3784, w: 312, h: 142 },
+    "marie-francoise-homnoi": { x: 2344, y: 3940, w: 312, h: 142 },
   };
 
   const GEN_COLUMNS = [
-    { gen: 1, x: 28, w: 300, bandX: 0, bandW: 354, title: "Gén. I · Toi (1946)", era: "Villers-Cotterêts" },
-    { gen: 2, x: 382, w: 304, bandX: 354, bandW: 358, title: "Gén. II · Tes parents", era: "1913 – 1925" },
-    { gen: 3, x: 740, w: 304, bandX: 712, bandW: 358, title: "Gén. III · Grands-parents", era: "1862 – 1885" },
-    { gen: 4, x: 1098, w: 304, bandX: 1070, bandW: 358, title: "Gén. IV · Arrière-grands-parents", era: "1821 – 1862" },
-    { gen: 5, x: 1456, w: 304, bandX: 1428, bandW: 358, title: "Gén. V · 5ᵉ génération", era: "vers 1781 – 1811" },
-    { gen: 6, x: 1814, w: 306, bandX: 1786, bandW: 360, title: "Gén. VI · Doyen vers 1725", era: "vers 1725 – 1784" },
-    { gen: 7, x: 2174, w: 330, bandX: 2146, bandW: 394, title: "Gén. VII · Fin XVIIᵉ et XVIIIᵉ", era: "vers 1695 – 1760" },
+    { gen: 1, x: 28, w: 304, bandX: 0, bandW: 376, title: "Gén. I · Nicole", era: "1946" },
+    { gen: 2, x: 420, w: 312, bandX: 376, bandW: 400, title: "Gén. II · Tes parents", era: "1913\u20131925" },
+    { gen: 3, x: 820, w: 316, bandX: 776, bandW: 444, title: "Gén. III · Grands\u2011parents", era: "1862\u20131885" },
+    { gen: 4, x: 1320, w: 296, bandX: 1220, bandW: 422, title: "Gén. IV · Arrière\u2011grands\u2011parents", era: "1821\u20131862" },
+    { gen: 5, x: 1666, w: 292, bandX: 1642, bandW: 340, title: "Gén. V · 5ᵉ génération", era: "vers 1781\u20131811" },
+    { gen: 6, x: 2006, w: 292, bandX: 1982, bandW: 340, title: "Gén. VI · Doyen vers 1725", era: "vers 1725\u20131784" },
+    { gen: 7, x: 2344, w: 312, bandX: 2322, bandW: 358, title: "Gén. VII · Fin XVIIᵉ et XVIIIᵉ", era: "vers 1695\u20131760" },
   ];
 
   const POSTER_SHEETS = [
@@ -212,20 +233,41 @@
       .replace(/[\u0300-\u036f]/g, "");
   }
 
+  const MONTHS_FR = [
+    "", "janvier", "février", "mars", "avril", "mai", "juin",
+    "juillet", "août", "septembre", "octobre", "novembre", "décembre",
+  ];
+
+  function formatSlashDatesFr(str) {
+    return str.replace(/\b(\d{1,2})\/(\d{2})\/(\d{4})\b/g, (_m, dStr, mStr, yStr) => {
+      const d = Number(dStr);
+      const mo = Number(mStr);
+      const monthName = MONTHS_FR[mo];
+      if (!monthName || d < 1 || d > 31) return _m;
+      const dayLabel = d === 1 ? "1ᵉʳ" : String(d);
+      return `${dayLabel}\u00a0${monthName}\u00a0${yStr}`;
+    });
+  }
+
   function cleanDisplayText(str) {
     if (!str) return "";
-    return str
-      .replace(/jusqu['’]en\s+(?:~|v\.\s*)(\d{4})/gi, "jusque vers $1")
-      .replace(/~(\d{4})/g, "vers $1")
-      .replace(/\bv\.\s*(\d{4})/g, "vers $1")
+    return formatSlashDatesFr(str)
+      .replace(/jusqu['’]en\s+(?:~|v\.\s*)(\d{4})/gi, "jusque vers\u00a0$1")
+      .replace(/~(\d{4})/g, "vers\u00a0$1")
+      .replace(/\bv\.\s*(\d{4})/g, "vers\u00a0$1")
       .replace(/\b80e\b/g, "80ᵉ")
       .replace(/\b7e\b/g, "7ᵉ")
       .replace(/\b6e\b/g, "6ᵉ")
       .replace(/\b5e\b/g, "5ᵉ")
       .replace(/\b(XVII|XVIII|XIX|XX)e\b/g, "$1ᵉ")
       .replace(/Cité Ouvrière/g, "Cité ouvrière")
-      .replace(/quartier du Village Nègre/g, "quartier dit «\u00a0Village nègre\u00a0»")
-      .replace(/trois histoires familiales/gi, "quatre terres familiales")
+      .replace(/quartier\s+(?:du|dit\s*«\s*)\s*Village\s+Nègre(?:\s*»)?/gi, "quartier alors appelé «\u00a0Village nègre\u00a0» — dénomination coloniale, actuelle Médina Jdida")
+      .replace(/\(Village\s+Nègre\)/gi, "(Médina Jdida, alors dit «\u00a0Village nègre\u00a0»)")
+      .replace(/\b(\d{1,2})\s+(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b/gi, "$1\u00a0$2")
+      .replace(/(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\s+(\d{4})\b/gi, "$1\u00a0$2")
+      .replace(/quatre terres familiales/gi, "trois lignées familiales")
+      .replace(/trois histoires familiales/gi, "trois lignées familiales")
+      .replace(/Confluence des deux branches/gi, "Confluence des trois lignées")
       .replace(/'/g, "’")
       .replace(/«\s+/g, "«\u00a0")
       .replace(/\s+»/g, "\u00a0»")
@@ -332,11 +374,11 @@
     const heroPlayBtn = $("#btn-hero-play");
 
     const renderSpecs = (durSec) => {
-      let durLabel = film.duration_label || "1\u00a0min\u00a013";
+      let durLabel = "1\u00a0min\u00a013\u00a0s";
       if (typeof durSec === "number" && Number.isFinite(durSec) && durSec > 0) {
         const mins = Math.floor(durSec / 60);
         const secs = Math.floor(durSec % 60);
-        durLabel = `${mins}\u00a0min\u00a0${String(secs).padStart(2, "0")}`;
+        durLabel = `${mins}\u00a0min\u00a0${String(secs).padStart(2, "0")}\u00a0s`;
       }
       if (badge) badge.textContent = `Film documentaire · ${durLabel}`;
     };
@@ -440,6 +482,7 @@
           "data-chapter-id": ch.id,
         });
         pill.appendChild(el("span", { class: "chapter-pill-time" }, ch.time_label));
+        pill.appendChild(el("span", { class: "chapter-pill-tick", "aria-hidden": "true" }));
         pill.appendChild(el("span", { class: "chapter-pill-name" }, shortTitle));
         pill.addEventListener("click", () => seekToChapter(ch));
         rail.appendChild(pill);
@@ -485,14 +528,16 @@
     DATA.stories.forEach((s, idx) => {
       const b = branchesById.get(s.branch);
       const vis = s.visual || {};
-      const imgSrc = STORY_VISUAL_OVERRIDE[s.number] || vis.src;
+      const ov = STORY_VISUAL_OVERRIDE[s.number];
+      const imgSrc = (ov && ov.src) || vis.src;
+      const imgAlt = (ov && ov.alt) || vis.alt;
       const titleText = STORY_TITLES[s.number] || cleanDisplayText(s.title);
       const isFeatured = idx === 0;
       const hookText = STORY_HOOKS[s.number] || cleanDisplayText(s.body).slice(0, 120) + "…";
 
       const card = el("button", {
         type: "button",
-        class: `story-teaser-card${isFeatured ? " is-featured" : ""}${vis.kind === "archive" ? " is-archive-plate" : ""}`,
+        class: `story-teaser-card${isFeatured ? " is-featured" : ""}${!ov && vis.kind === "archive" ? " is-archive-plate" : ""}`,
         style: `--story-accent:${b ? b.color : "var(--brass)"};`,
         id: `story-${s.id}`,
         role: "group",
@@ -505,12 +550,12 @@
         media.appendChild(
           el("img", {
             src: imgSrc,
-            alt: vis.alt || titleText,
+            alt: imgAlt || titleText,
             loading: idx < 3 ? "eager" : "lazy",
             decoding: "async",
           })
         );
-        media.appendChild(el("span", { class: "story-teaser-badge" }, cleanDisplayText(s.era)));
+        media.appendChild(el("span", { class: "story-teaser-badge" }, cleanDisplayText(s.era).replace(/\s*[–—-]\s*/g, "\u2013")));
         card.appendChild(media);
       }
 
@@ -636,38 +681,44 @@
     const s = DATA.stories[activeStoryIndex];
     const b = branchesById.get(s.branch);
     const vis = s.visual || null;
+    const ov = STORY_VISUAL_OVERRIDE[s.number] || null;
+    const readerImgSrc = (ov && ov.src) || (vis && vis.src);
+    const readerImgAlt = (ov && ov.alt) || (vis && vis.alt) || cleanDisplayText(s.title);
+    const readerCaption = (ov && ov.caption) || (vis && vis.caption);
+    const isArchiveImg = !ov && vis && vis.kind === "archive";
 
+    const compactEra = cleanDisplayText(s.era).replace(/\s*[–—-]\s*/g, "\u2013");
     $("#story-dialog-accent").style.background = b ? b.color : "var(--brass)";
-    $("#story-dialog-meta").textContent = `Chronique ${ROMAN_STORY[s.number] || s.number} / IX · ${cleanDisplayText(s.era)}`;
-    $("#story-dialog-title").textContent = cleanDisplayText(s.title);
+    $("#story-dialog-meta").textContent = `Chronique\u00a0${ROMAN_STORY[s.number] || s.number}/IX · ${compactEra}`;
+    $("#story-dialog-title").textContent = STORY_TITLES[s.number] || cleanDisplayText(s.title);
     $("#btn-reader-prev").disabled = activeStoryIndex <= 0;
     $("#btn-reader-next").disabled = activeStoryIndex >= total - 1;
 
     const host = $("#story-dialog-content");
     host.innerHTML = "";
 
-    if (vis && vis.src) {
+    if (readerImgSrc) {
       const fig = el("figure", { class: "story-reader-figure" });
       const imgBtn = el("button", {
         type: "button",
-        class: `story-reader-img-btn${vis.kind === "archive" ? " is-archive" : ""}`,
+        class: `story-reader-img-btn${isArchiveImg ? " is-archive" : ""}`,
         "aria-label": `Agrandir l’image : ${cleanDisplayText(s.title)}`,
       });
-      imgBtn.appendChild(el("img", { src: vis.src, alt: vis.alt || cleanDisplayText(s.title) }));
+      imgBtn.appendChild(el("img", { src: readerImgSrc, alt: readerImgAlt }));
       imgBtn.appendChild(
-        el("span", { class: "story-reader-zoom" }, vis.kind === "archive" ? "Agrandir le fac-similé" : "Agrandir l’illustration")
+        el("span", { class: "story-reader-zoom" }, isArchiveImg ? "Agrandir le fac\u2011similé" : "Agrandir l’illustration")
       );
       imgBtn.addEventListener("click", () =>
         openSingleLightbox({
-          kicker: `Chronique ${ROMAN_STORY[s.number] || s.number} · ${cleanDisplayText(s.era)}`,
-          title: cleanDisplayText(s.title),
-          src: vis.src,
-          caption: vis.caption || s.archive_ref,
+          kicker: `Chronique ${ROMAN_STORY[s.number] || s.number} · ${compactEra}`,
+          title: STORY_TITLES[s.number] || cleanDisplayText(s.title),
+          src: readerImgSrc,
+          caption: readerCaption || s.archive_ref,
         })
       );
       fig.appendChild(imgBtn);
-      if (vis.caption) {
-        fig.appendChild(el("figcaption", { class: "story-reader-figcaption" }, cleanDisplayText(vis.caption)));
+      if (readerCaption) {
+        fig.appendChild(el("figcaption", { class: "story-reader-figcaption" }, cleanDisplayText(readerCaption)));
       }
       host.appendChild(fig);
     }
@@ -678,15 +729,15 @@
     }
 
     if (s.archive_ref) {
-      host.appendChild(el("div", { class: "story-reader-archive" }, `Source d’archive : ${s.archive_ref}`));
+      host.appendChild(el("div", { class: "story-reader-archive" }, `Source d’archive\u202f: ${s.archive_ref}`));
     }
 
     const actions = el("div", { class: "story-reader-actions" });
-    if (vis && vis.scan_src && vis.scan_src !== vis.src) {
-      const scanBtn = el("button", { type: "button", class: "btn-outline btn-sm" }, vis.scan_label || "Voir le fac-similé original");
+    if (vis && vis.scan_src && vis.scan_src !== readerImgSrc) {
+      const scanBtn = el("button", { type: "button", class: "btn-outline btn-sm" }, vis.scan_label || "Voir le fac\u2011similé original");
       scanBtn.addEventListener("click", () =>
         openSingleLightbox({
-          kicker: `Fac-similé original · ${cleanDisplayText(s.era)}`,
+          kicker: `Fac\u2011similé original · ${compactEra}`,
           title: vis.scan_label || cleanDisplayText(s.title),
           src: vis.scan_src,
           caption: s.archive_ref,
@@ -706,6 +757,28 @@
       actions.appendChild(chip);
     }
     host.appendChild(actions);
+
+    // Editorial neighbor footer with real chronicle titles
+    const footNav = el("nav", { class: "story-reader-footer-nav", "aria-label": "Chroniques voisines" });
+    if (activeStoryIndex > 0) {
+      const prevStory = DATA.stories[activeStoryIndex - 1];
+      const prevBtn = el("button", { type: "button", class: "story-neighbor-btn is-prev" });
+      prevBtn.appendChild(el("span", { class: "story-neighbor-dir" }, "← Chronique précédente"));
+      prevBtn.appendChild(el("strong", {}, STORY_TITLES[prevStory.number] || cleanDisplayText(prevStory.title)));
+      prevBtn.addEventListener("click", () => openStoryReader(activeStoryIndex - 1));
+      footNav.appendChild(prevBtn);
+    } else {
+      footNav.appendChild(el("span", {}));
+    }
+    if (activeStoryIndex < total - 1) {
+      const nextStory = DATA.stories[activeStoryIndex + 1];
+      const nextBtn = el("button", { type: "button", class: "story-neighbor-btn is-next" });
+      nextBtn.appendChild(el("span", { class: "story-neighbor-dir" }, "Chronique suivante →"));
+      nextBtn.appendChild(el("strong", {}, STORY_TITLES[nextStory.number] || cleanDisplayText(nextStory.title)));
+      nextBtn.addEventListener("click", () => openStoryReader(activeStoryIndex + 1));
+      footNav.appendChild(nextBtn);
+    }
+    host.appendChild(footNav);
 
     const dlg = $("#story-dialog");
     if (!dlg.open) dlg.showModal();
@@ -767,19 +840,21 @@
     const stage = $("#tree-stage");
     if (!stage || stage.clientWidth === 0) return;
     const sw = stage.clientWidth;
-    const sh = stage.clientHeight || 590;
-    const jean = NODE_POS["jean-andre-louis-moreau"];
-    const louise = NODE_POS["louise-serfati"];
+    const sh = stage.clientHeight || 560;
     const nic = NODE_POS["nicole-moreau"];
-    // Frame exactly 3 complete columns (Nicole + Parents + Grands-parents) at crisp ~96-100% scale!
-    const familySpan = louise.y + louise.h - jean.y;
-    const fitScaleY = (sh - 56) / familySpan;
-    const maxColRight = 1060; // Exact right edge of Col 3 (Grands-parents) — zero mid-name slicing!
-    const fitScaleX = (sw - 80) / (maxColRight - nic.x);
-    scale = Math.max(0.86, Math.min(1.0, Math.min(fitScaleY, fitScaleX)));
-    const midY = (jean.y + louise.y + louise.h) / 2;
-    tx = Math.round(28 - nic.x * scale);
-    ty = Math.round(sh / 2 - midY * scale);
+    // Tablet portrait (740..899px): frame G1 + G2 tightly (zero empty wasteland & zero right-edge G3 slivers)
+    // Desktop / Tablet landscape (>= 900px): frame G1 + G2 + G3 (all 7 Sosa 1..7 cards + column headers, zero cut-off!)
+    const compactTablet = sw < 920;
+    const targetRight = compactTablet ? 734 : 1136;
+    const spanX = targetRight - nic.x;
+    const minY = compactTablet ? 16 : 16;
+    const maxY = compactTablet ? 592 : 668;
+    const spanY = maxY - minY;
+    const fitScaleX = (sw - 40) / spanX;
+    const fitScaleY = (sh - 24) / spanY;
+    scale = Math.max(0.66, Math.min(compactTablet ? 0.96 : 0.91, Math.min(fitScaleX, fitScaleY)));
+    tx = Math.round((sw - spanX * scale) / 2 - nic.x * scale);
+    ty = Math.round((sh - spanY * scale) / 2 - minY * scale);
     applyTransform();
     for (const btn of $$(".depth-stop")) {
       btn.classList.toggle("is-active", Number(btn.dataset.gen) === 1);
@@ -901,44 +976,44 @@
 
     const nic = NODE_POS["nicole-moreau"];
     const nx = nic.x + nic.w;
-    addPath(`M ${nx} ${cy("nicole-moreau") - 28} H 354 V ${cy("jean-andre-louis-moreau")} H ${left("jean-andre-louis-moreau")}`, "val-doise-aisne", 2.6);
-    addPath(`M ${nx} ${cy("nicole-moreau") + 28} H 354 V ${cy("louise-serfati")} H ${left("louise-serfati")}`, "oran-tlemcen", 2.6);
+    addPath(`M ${nx} ${cy("nicole-moreau") - 22} H 376 V ${cy("jean-andre-louis-moreau")} H ${left("jean-andre-louis-moreau")}`, "val-doise-aisne", 2.4);
+    addPath(`M ${nx} ${cy("nicole-moreau") + 22} H 376 V ${cy("louise-serfati")} H ${left("louise-serfati")}`, "oran-tlemcen", 2.4);
 
-    addPath(`M ${right("jean-andre-louis-moreau")} ${cy("jean-andre-louis-moreau")} H 712 V ${cy("louis-desire-moreau")} H ${left("louis-desire-moreau")}`, "val-doise-aisne", 2.4);
-    addPath(`M 712 ${cy("jean-andre-louis-moreau")} V ${cy("hortense-delabre")} H ${left("hortense-delabre")}`, "belgique-hainaut", 2.4);
-    addDot(712, cy("jean-andre-louis-moreau"), "val-doise-aisne");
-    elbow("louise-serfati", ["elie-serfati", "djohar-bentata"], 712, "oran-tlemcen");
+    addPath(`M ${right("jean-andre-louis-moreau")} ${cy("jean-andre-louis-moreau")} H 776 V ${cy("louis-desire-moreau")} H ${left("louis-desire-moreau")}`, "val-doise-aisne", 2.2);
+    addPath(`M 776 ${cy("jean-andre-louis-moreau")} V ${cy("hortense-delabre")} H ${left("hortense-delabre")}`, "belgique-hainaut", 2.2);
+    addDot(776, cy("jean-andre-louis-moreau"), "val-doise-aisne");
+    elbow("louise-serfati", ["elie-serfati", "djohar-bentata"], 776, "oran-tlemcen");
 
-    elbow("louis-desire-moreau", ["louis-moreau-1835", "marie-zoe-trou"], 1070, "val-doise-aisne");
-    elbow("hortense-delabre", ["venerand-delabre", "adele-hardy"], 1070, "belgique-hainaut");
-    elbow("elie-serfati", ["abraham-serfati", "messaouda-consani"], 1070, "oran-tlemcen");
-    elbow("djohar-bentata", ["judas-bentata", "ricca-cohen"], 1070, "oran-tlemcen");
+    elbow("louis-desire-moreau", ["louis-moreau-1835", "marie-zoe-trou"], 1228, "val-doise-aisne");
+    elbow("hortense-delabre", ["venerand-delabre", "adele-hardy"], 1244, "belgique-hainaut");
+    elbow("elie-serfati", ["abraham-serfati", "messaouda-consani"], 1260, "oran-tlemcen");
+    elbow("djohar-bentata", ["judas-bentata", "ricca-cohen"], 1276, "oran-tlemcen");
 
-    elbow("louis-moreau-1835", ["antoine-hubert-moreau", "marie-therese-pincebourde"], 1438, "val-doise-aisne");
-    elbow("marie-zoe-trou", ["jean-francois-trou-1797", "marie-jeanne-petit"], 1430, "val-doise-aisne", 26);
-    elbow("venerand-delabre", ["charles-francois-delabre", "jeanne-catherine-cornil"], 1422, "belgique-hainaut");
-    elbow("adele-hardy", ["marie-augustine-hardy"], 1414, "belgique-hainaut");
+    elbow("louis-moreau-1835", ["antoine-hubert-moreau", "marie-therese-pincebourde"], 1646, "val-doise-aisne");
+    elbow("marie-zoe-trou", ["jean-francois-trou-1797", "marie-jeanne-petit"], 1640, "val-doise-aisne", 20);
+    elbow("venerand-delabre", ["charles-francois-delabre", "jeanne-catherine-cornil"], 1634, "belgique-hainaut");
+    elbow("adele-hardy", ["marie-augustine-hardy"], 1628, "belgique-hainaut");
 
-    elbow("antoine-hubert-moreau", ["louis-moreau-1781", "honorine-valleran"], 1798, "val-doise-aisne");
-    elbow("marie-therese-pincebourde", ["michel-mellon-pincebourde", "marie-therese-delaisse"], 1792, "val-doise-aisne", 26);
-    elbow("jean-francois-trou-1797", ["jean-francois-trou-1769", "marie-marguerite-davion"], 1786, "val-doise-aisne");
-    elbow("marie-jeanne-petit", ["jean-louis-petit", "marie-jeanne-naftel"], 1780, "val-doise-aisne");
-    elbow("charles-francois-delabre", ["nicolas-francois-delabre", "elisabeth-lagneau"], 1774, "belgique-hainaut");
-    elbow("jeanne-catherine-cornil", ["jean-baptiste-cornil", "jeanne-catherine-carlier"], 1768, "belgique-hainaut");
-    elbow("marie-augustine-hardy", ["nicolas-hardy", "eleonore-taverne"], 1762, "belgique-hainaut");
+    elbow("antoine-hubert-moreau", ["louis-moreau-1781", "honorine-valleran"], 1988, "val-doise-aisne");
+    elbow("marie-therese-pincebourde", ["michel-mellon-pincebourde", "marie-therese-delaisse"], 1982, "val-doise-aisne", 20);
+    elbow("jean-francois-trou-1797", ["jean-francois-trou-1769", "marie-marguerite-davion"], 1976, "val-doise-aisne");
+    elbow("marie-jeanne-petit", ["jean-louis-petit", "marie-jeanne-naftel"], 1970, "val-doise-aisne");
+    elbow("charles-francois-delabre", ["nicolas-francois-delabre", "elisabeth-lagneau"], 1964, "belgique-hainaut");
+    elbow("jeanne-catherine-cornil", ["jean-baptiste-cornil", "jeanne-catherine-carlier"], 1958, "belgique-hainaut");
+    elbow("marie-augustine-hardy", ["nicolas-hardy", "eleonore-taverne"], 1952, "belgique-hainaut");
 
-    elbow("louis-moreau-1781", ["christophe-moreau", "marie-anne-crosnier"], 2146, "val-doise-aisne");
-    elbow("honorine-valleran", ["germain-valleran", "marie-jeanne-leroux"], 2146, "val-doise-aisne");
-    elbow("michel-mellon-pincebourde", ["charles-francois-mellon-pincebourde", "genevieve-simon"], 2146, "val-doise-aisne");
-    elbow("marie-therese-delaisse", ["louis-delaisse", "marie-louise-lastier"], 2146, "val-doise-aisne");
-    elbow("jean-francois-trou-1769", ["pierre-trou", "genevieve-mathiere"], 2146, "val-doise-aisne");
-    elbow("marie-marguerite-davion", ["philippe-davion", "marie-marguerite-genevieve-maillot"], 2146, "val-doise-aisne");
-    elbow("jean-louis-petit", ["jean-petit", "marie-jeanne-allain"], 2146, "val-doise-aisne");
-    elbow("marie-jeanne-naftel", ["philippe-naftel", "marie-marthe-robert"], 2146, "val-doise-aisne");
-    elbow("nicolas-francois-delabre", ["pierre-delabre", "marie-francoise-donfour"], 2146, "belgique-hainaut");
-    elbow("elisabeth-lagneau", ["philippe-lagneau", "marie-anne-hanselin"], 2146, "belgique-hainaut");
-    elbow("jean-baptiste-cornil", ["jean-baptiste-cornil-pere", "marie-joseph-mansart"], 2146, "belgique-hainaut");
-    elbow("jeanne-catherine-carlier", ["alexis-carlier", "marie-francoise-homnoi"], 2146, "belgique-hainaut");
+    elbow("louis-moreau-1781", ["christophe-moreau", "marie-anne-crosnier"], 2320, "val-doise-aisne");
+    elbow("honorine-valleran", ["germain-valleran", "marie-jeanne-leroux"], 2320, "val-doise-aisne");
+    elbow("michel-mellon-pincebourde", ["charles-francois-mellon-pincebourde", "genevieve-simon"], 2320, "val-doise-aisne");
+    elbow("marie-therese-delaisse", ["louis-delaisse", "marie-louise-lastier"], 2320, "val-doise-aisne");
+    elbow("jean-francois-trou-1769", ["pierre-trou", "genevieve-mathiere"], 2320, "val-doise-aisne");
+    elbow("marie-marguerite-davion", ["philippe-davion", "marie-marguerite-genevieve-maillot"], 2320, "val-doise-aisne");
+    elbow("jean-louis-petit", ["jean-petit", "marie-jeanne-allain"], 2320, "val-doise-aisne");
+    elbow("marie-jeanne-naftel", ["philippe-naftel", "marie-marthe-robert"], 2320, "val-doise-aisne");
+    elbow("nicolas-francois-delabre", ["pierre-delabre", "marie-francoise-donfour"], 2320, "belgique-hainaut");
+    elbow("elisabeth-lagneau", ["philippe-lagneau", "marie-anne-hanselin"], 2320, "belgique-hainaut");
+    elbow("jean-baptiste-cornil", ["jean-baptiste-cornil-pere", "marie-joseph-mansart"], 2320, "belgique-hainaut");
+    elbow("jeanne-catherine-carlier", ["alexis-carlier", "marie-francoise-homnoi"], 2320, "belgique-hainaut");
 
     const nodesHost = $("#tree-nodes");
     nodesHost.innerHTML = "";
@@ -963,21 +1038,24 @@
         const ring = el("span", { class: "hero-portrait-ring" });
         ring.appendChild(buildNicolePortraitPicture({ lazy: true, className: "hero-portrait-img" }));
         body.appendChild(ring);
-        body.appendChild(el("span", { class: "hero-monogram-chip" }, "NM · 80\u00a0ANS"));
-        body.appendChild(el("span", { class: "hero-sosa-line" }, "Toi · Point de départ · Sosa 1"));
-        body.appendChild(el("span", { class: "tree-card-name" }, p.full_name));
-        body.appendChild(el("span", { class: "hero-divider", "aria-hidden": "true" }, "◆"));
-        body.appendChild(el("span", { class: "tree-card-dates" }, "Née le 31 décembre 1946"));
-        body.appendChild(el("span", { class: "tree-card-place" }, "Villers-Cotterêts (Aisne, 02)"));
-        body.appendChild(el("span", { class: "tree-card-occ" }, "Ouvrir l’acte de naissance →"));
+        body.appendChild(el("span", { class: "hero-sosa-line" }, "Sosa\u00a01 · Point de départ"));
+        body.appendChild(el("span", { class: "tree-card-name is-nicole-name" }, p.full_name));
+        body.appendChild(el("span", { class: "tree-card-dates" }, "31\u00a0décembre\u00a01946 · Villers\u2011Cotterêts"));
+        body.appendChild(el("span", { class: "tree-card-occ" }, "Ouvrir le dossier →"));
       } else {
         const folio = el("span", { class: "tree-card-folio" });
         folio.appendChild(el("span", { class: "kinship-label" }, p.relation_short || p.relation_to_nicole));
         folio.appendChild(el("span", { class: "sosa-badge" }, `Sosa ${p.sosa}`));
         body.appendChild(folio);
         body.appendChild(el("span", { class: "tree-card-name" }, p.full_name));
-        body.appendChild(el("span", { class: "tree-card-dates" }, cleanDisplayText(p.dates_compact)));
-        body.appendChild(el("span", { class: "tree-card-place" }, p.place_compact));
+        const birthClean = p.birth_date ? cleanDisplayText(p.birth_date) : "";
+        const deathClean = p.death_date ? cleanDisplayText(p.death_date) : "";
+        let unifiedDate = cleanDisplayText(p.dates_compact);
+        if (birthClean) {
+          unifiedDate = deathClean ? `${birthClean} – ${deathClean}` : birthClean;
+        }
+        body.appendChild(el("span", { class: "tree-card-dates" }, unifiedDate));
+        body.appendChild(el("span", { class: "tree-card-place" }, cleanDisplayText(p.place_compact)));
         const occ = p.occupation_short || p.occupation;
         if (occ) body.appendChild(el("span", { class: "tree-card-occ" }, occ.length > 34 ? occ.slice(0, 33) + "…" : occ));
       }
@@ -1101,8 +1179,11 @@
       rendered += members.length;
 
       const banner = el("div", { class: "explorer-gen-banner" });
-      banner.appendChild(el("h2", {}, `${g.label} — ${cleanDisplayText(g.role)}`));
-      banner.appendChild(el("span", {}, cleanDisplayText(g.period)));
+      const titleWrap = el("div", { class: "explorer-gen-title-wrap" });
+      titleWrap.appendChild(el("span", { class: "explorer-gen-kicker" }, cleanDisplayText(g.label)));
+      titleWrap.appendChild(el("h2", {}, cleanDisplayText(g.role)));
+      banner.appendChild(titleWrap);
+      banner.appendChild(el("span", { class: "explorer-gen-era" }, cleanDisplayText(g.period).replace(/\s*[–—-]\s*/g, "\u2013")));
       host.appendChild(banner);
 
       const grid = el("div", { class: "explorer-cards-grid" });
@@ -1136,7 +1217,7 @@
           card.appendChild(el("span", { class: "explorer-card-dates" }, cleanDisplayText(p.dates_compact)));
         }
 
-        card.appendChild(el("span", { class: "explorer-card-place" }, p.place_compact));
+        card.appendChild(el("span", { class: "explorer-card-place" }, cleanDisplayText(p.place_compact)));
         card.addEventListener("click", () => openPersonDialog(p.id));
         grid.appendChild(card);
       }
@@ -1169,9 +1250,9 @@
     const collateralCount = (DATA.collateral_persons || []).length;
 
     const kpis = [
-      { value: "250\u00a0ans", label: "1946 → vers 1695", sub: "Doyen né vers 1725 · 7 générations" },
+      { value: "250\u00a0ans", label: "1946 → vers\u00a01695", sub: "Doyen né vers 1725 · 7 générations" },
       { value: String(verifiedAncestors), label: "Ancêtres directs", sub: "Établis sur actes originaux" },
-      { value: "4 terres", label: "Berceaux familiaux", sub: "Val-d’Oise, Aisne, Hainaut, Oran" },
+      { value: "3\u00a0lignées", label: "Berceaux familiaux", sub: "Val\u2011d’Oise & Aisne · Hainaut · Oran & Nièvre" },
       { value: String(collateralCount), label: "Oncles attestés", sub: (DATA.collateral_persons || []).map((c) => c.short_name).join(" · ") },
     ];
 
@@ -1348,8 +1429,8 @@
     body.innerHTML = "";
 
     const banner = el("div", { class: "cert-banner" });
-    const stamp = el("span", {});
-    stamp.appendChild(el("span", { class: "cert-banner-check", "aria-hidden": "true" }, "✓ "));
+    const stamp = el("span", { class: "cert-banner-stamp" });
+    stamp.appendChild(el("span", { class: "cert-banner-seal", "aria-hidden": "true" }, "◆"));
     stamp.appendChild(document.createTextNode("Acte original consulté"));
     banner.appendChild(stamp);
     banner.appendChild(el("span", { class: "cert-banner-side" }, cleanDisplayText(p.lineage_side || b.short_label)));
@@ -1612,16 +1693,12 @@
 
   function setActiveNavLink(sectionId) {
     for (const link of $$(".nav-link")) {
-      const isCurrent = link.dataset.section === sectionId;
-      if (!supportsScrollTargetGroup) {
-        link.classList.toggle("target-current", isCurrent);
-      } else {
-        link.classList.remove("target-current");
-      }
+      const isCurrent = Boolean(sectionId) && link.dataset.section === sectionId;
+      link.classList.toggle("target-current", isCurrent);
       link.setAttribute("aria-current", isCurrent ? "true" : "false");
     }
     for (const item of $$(".drawer-nav-item")) {
-      item.classList.toggle("is-active", item.dataset.drawerSection === sectionId);
+      item.classList.toggle("is-active", Boolean(sectionId) && item.dataset.drawerSection === sectionId);
     }
   }
 
@@ -1652,40 +1729,50 @@
     }
   }
 
+  function detectVisibleSectionId() {
+    const ids = ["film", "carte", "histoires", "arbre", "imprimer", "finale"];
+    let bestId = "film";
+    let bestScore = -Infinity;
+    const anchorY = Math.min(220, window.innerHeight * 0.34);
+    for (const id of ids) {
+      const sec = document.getElementById(id);
+      if (!sec) continue;
+      const r = sec.getBoundingClientRect();
+      const visibleH = Math.max(0, Math.min(window.innerHeight, r.bottom) - Math.max(0, r.top));
+      if (visibleH <= 0) continue;
+      const score = (r.top <= anchorY && r.bottom >= anchorY ? 10000 : 0) + visibleH - Math.abs(r.top - anchorY) * 0.35;
+      if (score > bestScore) {
+        bestScore = score;
+        bestId = id;
+      }
+    }
+    return bestId === "finale" ? "" : bestId;
+  }
+
+  function syncActiveSectionFromScroll() {
+    setActiveNavLink(detectVisibleSectionId());
+  }
+
   function setupScrollspyAndCarteLifecycle() {
     const sections = ["film", "carte", "histoires", "arbre", "imprimer"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
-    if (supportsScrollTargetGroup) {
-      const syncNativeAria = () => {
-        const currentLink = document.querySelector("#site-nav a:target-current");
-        setActiveNavLink(currentLink?.dataset.section || "film");
-      };
-      syncNativeAria();
-      document.addEventListener("scrollend", syncNativeAria, { passive: true });
-    } else if (typeof IntersectionObserver !== "undefined" && sections.length) {
-      const spy = new IntersectionObserver(
-        () => {
-          let bestId = null;
-          let bestScore = -1;
-          const anchorY = Math.min(200, window.innerHeight * 0.28);
-          for (const sec of sections) {
-            const r = sec.getBoundingClientRect();
-            const visibleH = Math.max(0, Math.min(window.innerHeight, r.bottom) - Math.max(0, r.top));
-            if (visibleH <= 0) continue;
-            const score = (r.top <= anchorY && r.bottom >= anchorY ? 10000 : 0) + visibleH - Math.abs(r.top - anchorY) * 0.35;
-            if (score > bestScore) {
-              bestScore = score;
-              bestId = sec.id;
-            }
-          }
-          if (bestId) setActiveNavLink(bestId);
-        },
-        { threshold: [0, 0.1, 0.35, 0.65] }
-      );
+    // Always keep mobile drawer & aria-current synced with actual viewport position (even when #site-nav is display:none on mobile!)
+    let spyRaf = null;
+    const scheduleSync = () => {
+      if (spyRaf !== null) return;
+      spyRaf = requestAnimationFrame(() => {
+        spyRaf = null;
+        syncActiveSectionFromScroll();
+      });
+    };
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    if (typeof IntersectionObserver !== "undefined" && sections.length) {
+      const spy = new IntersectionObserver(scheduleSync, { threshold: [0, 0.15, 0.45, 0.75] });
       for (const sec of sections) spy.observe(sec);
     }
+    syncActiveSectionFromScroll();
 
     // Observe #carte-viewport directly:
     // Keep cold initial load at y=0 completely network-silent (offline heritage SVG preview),
@@ -1827,6 +1914,7 @@
     const navDrawer = $("#nav-drawer");
     const menuBtn = $("#btn-nav-drawer");
     menuBtn?.addEventListener("click", () => {
+      syncActiveSectionFromScroll();
       if (navDrawer && !navDrawer.open) {
         navDrawer.showModal();
         menuBtn.setAttribute("aria-expanded", "true");
@@ -1992,7 +2080,7 @@
 
     requestAnimationFrame(() => focusOnNicole());
     window.addEventListener("resize", () => {
-      if (window.innerWidth >= 900) focusOnNicole();
+      if (window.innerWidth >= 740) focusOnNicole();
     });
 
     // Deep-link compatibility (?vue=..., ?ancetre=..., ?planche=..., ?acte=...)

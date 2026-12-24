@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Nicole Moreau — De 1946 jusque vers 1695 · 80ᵉ anniversaire</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F1E7' stroke='%238C6936' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='700' fill='%231A1612'%3ENM%3C/text%3E%3C/svg%3E">
-  <meta name="description" content="Édition patrimoniale pour les 80 ans de Nicole Moreau : film documentaire Full HD, carte animée 2,5D, neuf histoires de famille, arbre généalogique interactif de 59 ancêtres sur 7 générations (1946 jusque vers 1695) et grand arbre A4 à imprimer.">
+  <meta name="description" content="Édition patrimoniale pour les 80 ans de Nicole Moreau : film documentaire Full HD, atlas animé des origines, neuf histoires de famille, arbre généalogique interactif de 59 ancêtres sur 7 générations (de 1695 à 1946) et grand arbre A4 à imprimer.">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -19,7 +19,7 @@
       <a href="#film" class="header-brand" id="brand-home-link" aria-label="Nicole Moreau · 80 ans — Retour en haut">
         <span class="brand-mark" aria-hidden="true">NM</span>
         <span class="header-title">Nicole Moreau</span>
-        <span class="header-era">1946 — vers&#160;1695</span>
+        <span class="header-era">Sept générations · de&#160;1695 à&#160;1946</span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Chapitres de l’édition">
@@ -68,8 +68,8 @@
                 <img
                   src="media/portrait-nicole-moreau.jpg"
                   alt="Portrait souriant de Nicole Moreau"
-                  width="640"
-                  height="640"
+                  width="800"
+                  height="800"
                   fetchpriority="high"
                   decoding="async"
                 >
@@ -77,14 +77,15 @@
             </button>
 
             <div class="hero-copy">
-              <p class="hero-dedication">Pour tes 80&#160;ans, Maman · 1946 — vers&#160;1695</p>
-              <h1 id="film-heading">Remonter le temps</h1>
-              <p class="hero-sub">250&#160;ans d’histoire familiale, 7&#160;générations et 59&#160;ancêtres établis sur actes originaux.</p>
+              <span class="section-eyebrow hero-eyebrow">Chapitre I · Le Film</span>
+              <p class="hero-dedication">Pour tes 80&#160;ans, Maman</p>
+              <h1 id="film-heading">Remonter le&#160;temps</h1>
+              <p class="hero-sub">250&#160;ans d’histoire familiale, 7&#160;générations et 59&#160;ancêtres établis sur actes&#160;originaux.</p>
 
               <div class="hero-cta-row">
                 <button type="button" class="btn-seal" id="btn-hero-play">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                  <span>Lancer le film (1&#160;min&#160;13)</span>
+                  <span>Lancer le film (1&#160;min&#160;13&#160;s)</span>
                 </button>
                 <a
                   class="btn-quiet btn-film-dl"
@@ -125,7 +126,7 @@
                   <polygon points="7 4 21 12 7 20 7 4"/>
                 </svg>
               </button>
-              <span class="film-duration-badge" id="film-duration-badge">Film documentaire · 1&#160;min&#160;13</span>
+              <span class="film-duration-badge" id="film-duration-badge">Film documentaire · 1&#160;min&#160;13&#160;s</span>
             </div>
 
             <div class="film-caption-bar">
@@ -154,18 +155,15 @@
           </div>
         </div>
 
-        <!-- Complete 9-chapter frieze visible without clipping on desktop; horizontal snap on mobile -->
+        <!-- Editorial graduated timeline frieze on desktop; horizontal snap strip on mobile -->
         <div class="film-rail-wrap" aria-label="Accès rapide aux chapitres du film">
           <div class="film-chapters-rail" id="film-chapters-rail"></div>
         </div>
 
-        <!-- Mobile-only editorial milestones strip (replaces hero-sub to avoid repetition) -->
-        <div class="hero-milestones" aria-label="Repères de l’édition patrimoniale">
-          <div class="milestone-item"><strong>250&#160;ans</strong><span>1946 — vers&#160;1695</span></div>
-          <div class="milestone-item"><strong>7</strong><span>Générations</span></div>
-          <div class="milestone-item"><strong>59</strong><span>Ancêtres directs</span></div>
-          <div class="milestone-item"><strong>3&#160;lignées</strong><span>France · Belgique · Algérie</span></div>
-        </div>
+        <!-- Mobile serif editorial colophon (replaces dashboard stat tiles) -->
+        <p class="hero-colophon-line" aria-label="Repères de l’édition patrimoniale">
+          250&#160;ans <span aria-hidden="true">·</span> 7&#160;générations <span aria-hidden="true">·</span> 59&#160;ancêtres <span aria-hidden="true">·</span> 3&#160;pays
+        </p>
       </div>
     </section>
 
@@ -195,17 +193,17 @@
 
         <!-- Unified 1-viewport frame: Map + Glued Controls (zero intervening text or lists) -->
         <div class="carte-unified-frame">
-          <div class="carte-viewport" id="carte-viewport" tabindex="0" aria-label="Carte cinématique 2,5D interactive des mouvements familiaux">
+          <div class="carte-viewport is-static-poster" id="carte-viewport" tabindex="0" aria-label="Atlas interactif animé des mouvements familiaux">
             <div id="carte-maplibre" class="carte-maplibre-host" aria-hidden="true"></div>
             <div class="carte-horizon-veil" aria-hidden="true"></div>
-            <svg id="carte-svg" class="carte-svg" aria-hidden="false" role="img" aria-label="Atlas cartographique 2,5D de la Belgique, la France, la Méditerranée et l’Algérie retraçant les ancêtres de Nicole Moreau"></svg>
+            <svg id="carte-svg" class="carte-svg" aria-hidden="false" role="img" aria-label="Atlas cartographique de la Belgique, la France, la Méditerranée et l’Algérie retraçant les ancêtres de Nicole Moreau"></svg>
 
             <div class="carte-odometer" aria-live="polite">
               <div class="carte-odo-top">
                 <span class="carte-odo-act" id="carte-odo-act">Acte I / VII</span>
                 <span class="carte-odo-dist" id="carte-odo-dist">env. 4&#160;km</span>
               </div>
-              <div class="carte-odo-year" id="carte-odo-year">1732</div>
+              <div class="carte-odo-year" id="carte-odo-year">1732 – 1810</div>
             </div>
 
             <div class="carte-map-tools" role="group" aria-label="Contrôles de la carte">
@@ -236,11 +234,6 @@
               </div>
             </div>
 
-            <div class="carte-event-banner" id="carte-event-banner" hidden aria-live="polite">
-              <span class="carte-event-date" id="carte-event-date"></span>
-              <strong class="carte-event-title" id="carte-event-title"></strong>
-            </div>
-
             <div class="carte-scale-bar" id="carte-scale-bar" aria-hidden="true">
               <span class="carte-scale-label" id="carte-scale-label">5&#160;km</span>
               <span class="carte-scale-track" id="carte-scale-track">
@@ -262,17 +255,22 @@
             </aside>
           </div>
 
-          <!-- Docked control console glued directly under the map -->
+          <!-- Docked control console glued directly under the map (event caption lives here, never covering the map!) -->
           <div class="carte-dock" role="region" aria-label="Contrôles et étape en cours">
             <div class="carte-dock-head">
               <div class="carte-dock-titles" aria-live="polite">
-                <strong id="carte-mobile-digest-title">Acte I · Les racines du Val&#8209;d’Oise</strong>
-                <span id="carte-mobile-digest-kinship">Tes ancêtres paternels · 1732 – 1810</span>
+                <div class="carte-dock-title-line">
+                  <strong id="carte-mobile-digest-title">Acte I · Les racines vigneronnes du Val&#8209;d’Oise</strong>
+                  <span class="carte-event-banner" id="carte-event-banner" hidden>
+                    <span class="carte-event-date" id="carte-event-date"></span>
+                    <span class="carte-event-title" id="carte-event-title"></span>
+                  </span>
+                </div>
+                <span class="carte-dock-sub" id="carte-mobile-digest-kinship">Tes plus anciens ancêtres paternels (16/16 en 7ᵉ génération, établis dès 1732 environ)</span>
               </div>
               <button type="button" class="btn-details-step" id="btn-carte-details">
                 <span class="carte-label-desktop">Détails de cette étape</span>
                 <span class="carte-label-mobile">Détails</span>
-                <span aria-hidden="true">↗</span>
               </button>
             </div>
 
@@ -305,6 +303,12 @@
                 </div>
               </div>
               <div class="carte-acts-strip" id="carte-acts-strip" role="group" aria-label="Choisir un des sept actes"></div>
+              <p class="carte-color-key" aria-label="Légende des couleurs d’actes">
+                <span><i class="swatch swatch-vda" aria-hidden="true"></i>Val&#8209;d’Oise &amp; Aisne</span>
+                <span><i class="swatch swatch-bel" aria-hidden="true"></i>Hainaut belge</span>
+                <span><i class="swatch swatch-ora" aria-hidden="true"></i>Oran &amp; Nièvre</span>
+                <span><i class="swatch swatch-conf" aria-hidden="true"></i>Rencontre des lignées</span>
+              </p>
             </div>
           </div>
         </div>
@@ -320,7 +324,7 @@
           <div class="section-header-copy">
             <span class="section-eyebrow">Chapitre III · Chroniques d’archives</span>
             <h2 id="histoires-heading">Neuf histoires de famille</h2>
-            <p class="section-lead-compact">Ouvre une chronique pour lire le récit complet et agrandir les fac&#8209;similés originaux.</p>
+            <p class="section-lead-compact">Traversées de la Méditerranée, mémoires de 1917, mystères judiciaires et signatures de&#160;1789 retrouvés au fil des&#160;registres.</p>
           </div>
           <div class="stories-carousel-controls" id="stories-carousel-controls" aria-label="Position dans les histoires">
             <span class="carousel-counter" id="stories-counter" aria-hidden="true">1 / 9</span>
@@ -349,19 +353,14 @@
           <div class="section-header-copy">
             <span class="section-eyebrow">Chapitre IV · 7&#160;générations · 59&#160;ancêtres</span>
             <h2 id="arbre-heading">L’Arbre généalogique</h2>
-            <p class="section-lead-compact">De ta naissance en 1946 jusque vers 1695 — clique sur un ancêtre pour ouvrir son dossier et ses actes.</p>
-          </div>
-          <div class="arbre-header-actions">
-            <button type="button" class="btn-quiet btn-registre-trigger" id="btn-open-registre">
-              <span>Registre &amp; sources (62)</span>
-            </button>
+            <p class="section-lead-compact">Sept générations reliées acte par acte, de Villers&#8209;Cotterêts en 1946 jusqu’au Hainaut et au Val&#8209;d’Oise de la fin du&#160;XVIIᵉ&#160;siècle.</p>
           </div>
         </header>
 
         <!-- DESKTOP INTERACTIVE TREE BOARD (>= 900px) — UNIFIED SINGLE-BAR MUSEUM VITRINE -->
         <div class="tree-desktop-shell" id="tree-desktop-shell">
           <div class="tree-frame" id="tree-frame">
-            <div class="tree-command-bar" role="region" aria-label="Recherche, terres et zoom de l’arbre">
+            <div class="tree-command-bar" role="region" aria-label="Recherche, lignées et zoom de l’arbre">
               <div class="search-field">
                 <label class="sr-only" for="tree-search">Rechercher un ancêtre par nom, village ou métier</label>
                 <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -372,13 +371,13 @@
                   type="search"
                   id="tree-search"
                   class="search-input"
-                  placeholder="Nom, village ou métier…"
+                  placeholder="Rechercher un ancêtre…"
                   autocomplete="off"
                 >
                 <span class="search-status" id="tree-search-status" aria-live="polite" hidden></span>
               </div>
 
-              <div class="branch-filters" role="group" aria-label="Filtrer par terre familiale">
+              <div class="branch-filters" role="group" aria-label="Filtrer par lignée familiale">
                 <button type="button" class="filter-pill is-active" data-branch="all">Toutes</button>
                 <button type="button" class="filter-pill" data-branch="val-doise-aisne">
                   <span class="swatch swatch-vda" aria-hidden="true"></span>Val&#8209;d’Oise &amp; Aisne
@@ -391,15 +390,20 @@
                 </button>
               </div>
 
-              <div class="zoom-group" id="zoom-controls" role="group" aria-label="Zoom et plein écran">
-                <button type="button" class="icon-btn" id="btn-zoom-out" aria-label="Dézoomer">−</button>
-                <span class="zoom-readout" id="zoom-readout" aria-live="polite">100&#160;%</span>
-                <button type="button" class="icon-btn" id="btn-zoom-in" aria-label="Zoomer">+</button>
-                <button type="button" class="text-btn" id="btn-zoom-nicole">Recentrer</button>
-                <button type="button" class="text-btn btn-tree-fs" id="btn-tree-fullscreen" aria-label="Afficher l’arbre en plein écran">
-                  <span id="tree-fs-label">Plein écran</span>
+              <div class="tree-cmd-right">
+                <button type="button" class="btn-quiet btn-registre-trigger" id="btn-open-registre" title="62 fiches : 59 ancêtres directs, Nicole et 2 oncles">
+                  <span>Registre (62&#160;fiches)</span>
                 </button>
-                <button type="button" class="text-btn tree-exit-fs-btn" id="btn-tree-exit-fs" hidden>Quitter</button>
+                <div class="zoom-group" id="zoom-controls" role="group" aria-label="Zoom et plein écran">
+                  <button type="button" class="icon-btn" id="btn-zoom-out" aria-label="Dézoomer">−</button>
+                  <span class="zoom-readout" id="zoom-readout" aria-live="polite">100&#160;%</span>
+                  <button type="button" class="icon-btn" id="btn-zoom-in" aria-label="Zoomer">+</button>
+                  <button type="button" class="text-btn" id="btn-zoom-nicole">Recentrer</button>
+                  <button type="button" class="text-btn btn-tree-fs" id="btn-tree-fullscreen" aria-label="Afficher l’arbre en plein écran">
+                    <span id="tree-fs-label">Plein écran</span>
+                  </button>
+                  <button type="button" class="text-btn tree-exit-fs-btn" id="btn-tree-exit-fs" hidden>Quitter</button>
+                </div>
               </div>
             </div>
 
@@ -437,43 +441,40 @@
             <div class="showcase-head-copy">
               <span class="showcase-tag">Sosa&#160;1 · Point de départ</span>
               <h3>Nicole Moreau</h3>
-              <p>7&#160;générations · 59&#160;ancêtres directs · 1946 — vers&#160;1695</p>
+              <p>7&#160;générations · 59&#160;ancêtres directs · de&#160;1695 à&#160;1946</p>
             </div>
           </div>
 
-          <!-- Clean readable miniature architectural pedigree preview -->
+          <!-- Fine-press serif architectural pedigree preview (3 consistent lineages) -->
           <div class="showcase-tree-preview" aria-hidden="true">
-            <svg viewBox="0 0 340 112" fill="none" class="showcase-tree-svg">
-              <path d="M84 56 H104 V28 H120 M104 56 V84 H120" stroke="#8C6936" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M214 28 H228 V16 H242 M228 28 V40 H242" stroke="#1F4158" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M214 84 H228 V72 H242 M228 84 V96 H242" stroke="#8A3F1D" stroke-width="1.6" stroke-linecap="round"/>
+            <svg viewBox="0 0 360 118" fill="none" class="showcase-tree-svg">
+              <path d="M88 59 H108 V31 H124 M108 59 V87 H124" stroke="#8C6936" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M222 31 H238 V19 H252 M238 31 V45 H252" stroke="#1F4158" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M222 87 H252" stroke="#8A3F1D" stroke-width="1.3" stroke-linecap="round"/>
 
-              <rect x="6" y="34" width="78" height="44" rx="6" fill="#FCF9F2" stroke="#8C6936" stroke-width="1.6"/>
-              <text x="45" y="53" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="12" font-weight="600" fill="#1A1612">Nicole</text>
-              <text x="45" y="68" text-anchor="middle" font-family="Geist,sans-serif" font-size="9.5" font-weight="600" fill="#634820">1946</text>
+              <rect x="6" y="36" width="82" height="46" rx="4" fill="#FFFDF9" stroke="#8C6936" stroke-width="1.4"/>
+              <text x="47" y="56" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="13" font-weight="600" fill="#1A1612">Nicole</text>
+              <text x="47" y="72" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="10" fill="#634820">1946</text>
 
-              <rect x="120" y="13" width="94" height="30" rx="5" fill="#F0F5F9" stroke="#1F4158" stroke-width="1.2"/>
-              <text x="167" y="32" text-anchor="middle" font-family="Geist,sans-serif" font-size="10.5" font-weight="600" fill="#1F4158">Jean Moreau</text>
+              <rect x="124" y="15" width="98" height="32" rx="4" fill="#F4F7FA" stroke="#82A0B6" stroke-width="1.1"/>
+              <text x="173" y="35" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="11" font-weight="600" fill="#1F4158">Jean Moreau</text>
 
-              <rect x="120" y="69" width="94" height="30" rx="5" fill="#FAF2EB" stroke="#8A3F1D" stroke-width="1.2"/>
-              <text x="167" y="88" text-anchor="middle" font-family="Geist,sans-serif" font-size="10.5" font-weight="600" fill="#8A3F1D">Louise Serfati</text>
+              <rect x="124" y="71" width="98" height="32" rx="4" fill="#FBF5EE" stroke="#C59373" stroke-width="1.1"/>
+              <text x="173" y="91" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="11" font-weight="600" fill="#8A3F1D">Louise Serfati</text>
 
-              <rect x="242" y="6" width="92" height="20" rx="4" fill="#F0F5F9" stroke="#82A0B6"/>
-              <text x="288" y="19.5" text-anchor="middle" font-family="Geist,sans-serif" font-size="9.5" font-weight="600" fill="#1F4158">Val‑d’Oise</text>
+              <rect x="252" y="8" width="102" height="22" rx="3" fill="#F4F7FA" stroke="#82A0B6" stroke-width="0.9"/>
+              <text x="303" y="22.5" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="10" font-weight="500" fill="#1F4158">Val&#8209;d’Oise &amp; Aisne</text>
 
-              <rect x="242" y="30" width="92" height="20" rx="4" fill="#EFF6F2" stroke="#80A993"/>
-              <text x="288" y="43.5" text-anchor="middle" font-family="Geist,sans-serif" font-size="9.5" font-weight="600" fill="#254F3A">Hainaut belge</text>
+              <rect x="252" y="34" width="102" height="22" rx="3" fill="#F1F7F3" stroke="#80A993" stroke-width="0.9"/>
+              <text x="303" y="48.5" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="10" font-weight="500" fill="#254F3A">Hainaut belge</text>
 
-              <rect x="242" y="62" width="92" height="20" rx="4" fill="#FAF2EB" stroke="#C59373"/>
-              <text x="288" y="75.5" text-anchor="middle" font-family="Geist,sans-serif" font-size="9.5" font-weight="600" fill="#8A3F1D">Oran</text>
-
-              <rect x="242" y="86" width="92" height="20" rx="4" fill="#FAF2EB" stroke="#C59373"/>
-              <text x="288" y="99.5" text-anchor="middle" font-family="Geist,sans-serif" font-size="9.5" font-weight="600" fill="#8A3F1D">Tlemcen</text>
+              <rect x="252" y="76" width="102" height="22" rx="3" fill="#FBF5EE" stroke="#C59373" stroke-width="0.9"/>
+              <text x="303" y="90.5" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="10" font-weight="500" fill="#8A3F1D">Oran &amp; Nièvre</text>
             </svg>
           </div>
 
           <!-- Consistent ancestor-count pills (32 + 20 + 7 = 59) -->
-          <div class="showcase-lands" role="group" aria-label="Explorer par terre familiale">
+          <div class="showcase-lands" role="group" aria-label="Explorer par lignée familiale">
             <button type="button" class="land-pill" data-open-branch="val-doise-aisne" style="--land-accent: var(--vda);">
               <span class="land-pill-count">32</span>
               <span class="land-pill-name">Val&#8209;d’Oise &amp; Aisne</span>
@@ -488,7 +489,7 @@
             </button>
             <button type="button" class="land-pill" data-open-branch="all" style="--land-accent: var(--confluence);">
               <span class="land-pill-count">59</span>
-              <span class="land-pill-name">3&#160;lignées réunies</span>
+              <span class="land-pill-name">Ancêtres directs</span>
             </button>
           </div>
 
@@ -498,8 +499,9 @@
               <span aria-hidden="true">→</span>
             </button>
             <button type="button" class="btn-quiet btn-mobile-registre" id="btn-open-registre-mobile">
-              <span>Registre des sources &amp; certitudes (62&#160;fiches)</span>
+              <span>Registre complet (62&#160;fiches)</span>
             </button>
+            <p class="showcase-registre-note">62&#160;fiches&#8239;: 59&#160;ancêtres directs, Nicole et 2&#160;oncles</p>
           </div>
         </article>
       </div>
@@ -515,13 +517,13 @@
             <span class="section-eyebrow">Chapitre V · Édition à imprimer</span>
             <h2 id="imprimer-heading">Imprimer le Grand Arbre</h2>
             <p class="imprimer-lead">
-              Un grand poster vectoriel de <strong>104 × 52&#160;cm</strong> découpé en <strong>12&#160;planches A4 paysage + 1&#160;page de&#160;garde</strong> (13&#160;feuilles sur fond clair économe en encre, aucune fiche coupée).
+              Une grande planche généalogique de 104 sur 52&#160;cm, préparée en douze feuilles A4 paysage et une page de&#160;garde, sur fond clair économe en encre et sans aucune fiche&#160;coupée.
             </p>
 
             <ol class="assembly-steps-compact" aria-label="Mode d’emploi en 3 étapes">
-              <li><span class="step-num">I</span><span><strong>Imprimer à 100&#160;%</strong> — Pages 2 à 13 en A4 paysage, taille réelle.</span></li>
+              <li><span class="step-num">I</span><span><strong>Imprimer à 100&#160;%</strong> — Pages 2 à 13 en A4 paysage, taille&#160;réelle.</span></li>
               <li><span class="step-num">II</span><span><strong>Découper aux repères</strong> — Suivre le filet gris (recouvrement 5&#160;mm).</span></li>
-              <li><span class="step-num">III</span><span><strong>Assembler bord à bord</strong> — Réunir les planches dans l’ordre des repères A1 à C4.</span></li>
+              <li><span class="step-num">III</span><span><strong>Assembler bord à bord</strong> — Réunir les planches dans l’ordre des repères A1&#160;à&#160;C4.</span></li>
             </ol>
 
             <div class="imprimer-buttons">
@@ -546,11 +548,13 @@
           </div>
 
           <button type="button" class="poster-preview-stage" id="btn-master-image" aria-label="Agrandir l’aperçu du grand arbre assemblé">
-            <img
-              src="previews/poster-assemble-complet.png"
-              alt="Aperçu du grand arbre généalogique de Nicole Moreau assemblé sur 12 feuilles A4"
-              loading="lazy"
-            >
+            <span class="poster-frame-mat">
+              <img
+                src="previews/poster-assemble-complet.png"
+                alt="Aperçu du grand arbre généalogique de Nicole Moreau assemblé sur 12 feuilles A4"
+                loading="lazy"
+              >
+            </span>
             <span class="poster-preview-pill">Agrandir l’aperçu (104 × 52&#160;cm)</span>
           </button>
         </div>
@@ -558,20 +562,25 @@
     </section>
 
     <!-- ================================================================ -->
-    <!-- FINALE ÉMOTIONNELLE — DÉDICACE DES 80 ANS                        -->
+    <!-- FINALE ÉMOTIONNELLE — DÉDICACE DES 80 ANS (ÉCRAN DÉDIÉ)          -->
     <!-- ================================================================ -->
-    <section class="chapter-finale" aria-label="Dédicace d’anniversaire pour Nicole Moreau">
+    <section id="finale" class="chapter-finale" aria-label="Dédicace d’anniversaire pour Nicole Moreau">
       <div class="finale-inner">
-        <div class="finale-medallion">
-          <picture>
-            <source srcset="media/portrait-nicole-moreau.webp" type="image/webp">
-            <img src="media/portrait-nicole-moreau.jpg" alt="Nicole Moreau souriante" width="640" height="640" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <span class="coda-ornament" aria-hidden="true">◆</span>
+        <figure class="finale-photo-frame">
+          <span class="finale-photo-mat">
+            <picture>
+              <source srcset="media/nicole-famille-finale.webp" type="image/webp">
+              <img src="media/nicole-famille-finale.jpg" alt="Nicole Moreau souriante entourée d’Aurore et de son petit-fils Gayann" width="1392" height="1092" loading="lazy" decoding="async">
+            </picture>
+          </span>
+        </figure>
+        <span class="coda-rule" aria-hidden="true"><span class="coda-ornament">◆</span></span>
         <h2 class="coda-title">Joyeux 80ᵉ&#160;anniversaire, Maman</h2>
-        <p class="coda-sub">Nicole Moreau · 31&#160;décembre 1946 — 31&#160;décembre 2026 · De Villers&#8209;Cotterêts jusque vers&#160;1695</p>
-        <p class="coda-signature">Avec tout notre amour — tes enfants et petits&#8209;enfants.</p>
+        <p class="coda-living-dates">
+          <span class="coda-date-part">Née le 31&#160;décembre&#160;1946 à Villers&#8209;Cotterêts</span><span class="coda-dot" aria-hidden="true"> · </span><span class="coda-date-part">Quatre&#8209;vingts&#160;ans le 31&#160;décembre&#160;2026</span>
+        </p>
+        <p class="coda-sub">Sept générations réunies, de&#160;1695 à&#160;1946</p>
+        <p class="coda-signature">Avec tout notre amour — Jean&#8209;Emmanuel, Aurore, Gayann, Kaliya, Soen et toute ta&#160;famille.</p>
       </div>
     </section>
   </main>
@@ -601,7 +610,7 @@
           <span class="brand-mark">NM</span>
           <div>
             <strong>Nicole Moreau</strong>
-            <small>80ᵉ&#160;anniversaire · 1946 — 1695</small>
+            <small>80ᵉ&#160;anniversaire · Sept générations</small>
           </div>
         </div>
         <form method="dialog">
@@ -616,17 +625,13 @@
         <a href="#imprimer" class="drawer-nav-item" data-drawer-section="imprimer"><span>05</span><strong>Imprimer le Grand Arbre</strong></a>
       </nav>
       <div class="nav-drawer-dedication">
-        <div class="drawer-mini-portrait">
-          <picture>
-            <source srcset="media/portrait-nicole-moreau.webp" type="image/webp">
-            <img src="media/portrait-nicole-moreau.jpg" alt="Portrait de Nicole Moreau" width="640" height="640" loading="lazy">
-          </picture>
-        </div>
-        <p><em>Pour tes 80ᵉ&#160;printemps, Maman</em><span>59&#160;ancêtres · 7&#160;générations</span></p>
+        <span class="drawer-seal-mark" aria-hidden="true"><span>NM</span><small>80</small></span>
+        <p><em>Pour ton 80ᵉ&#160;printemps, Maman</em><span>59&#160;ancêtres&#160;· 7&#160;générations&#160;· 3&#160;lignées</span></p>
       </div>
       <div class="nav-drawer-secondary">
         <button type="button" class="btn-seal" id="btn-drawer-explorer">Explorer les 59&#160;ancêtres</button>
-        <button type="button" class="btn-outline" id="btn-drawer-registre">Registre &amp; sources (62)</button>
+        <button type="button" class="btn-outline" id="btn-drawer-registre">Registre complet (62&#160;fiches)</button>
+        <span class="drawer-registre-note">62&#160;fiches&#8239;: 59&#160;ancêtres, Nicole et 2&#160;oncles</span>
       </div>
     </div>
   </dialog>
@@ -636,7 +641,7 @@
     <div class="sheet-shell">
       <div class="sheet-header">
         <div>
-          <span class="sheet-eyebrow">Film documentaire · 1&#160;min&#160;13</span>
+          <span class="sheet-eyebrow">Film documentaire · 1&#160;min&#160;13&#160;s</span>
           <h1 id="chapters-dialog-title" class="sheet-title" tabindex="-1" autofocus>Chapitres du film</h1>
         </div>
         <form method="dialog">
@@ -700,8 +705,8 @@
       <div class="story-reader-bar">
         <span class="story-reader-meta" id="story-dialog-meta"></span>
         <div class="story-reader-nav">
-          <button type="button" class="btn-outline btn-sm" id="btn-reader-prev" aria-label="Histoire précédente">← Préc.</button>
-          <button type="button" class="btn-outline btn-sm" id="btn-reader-next" aria-label="Histoire suivante">Suiv. →</button>
+          <button type="button" class="btn-outline btn-sm" id="btn-reader-prev" aria-label="Chronique précédente">← <span class="reader-nav-word">Précédente</span></button>
+          <button type="button" class="btn-outline btn-sm" id="btn-reader-next" aria-label="Chronique suivante"><span class="reader-nav-word">Suivante</span> →</button>
           <form method="dialog">
             <button type="submit" class="dialog-close-btn" aria-label="Fermer l’histoire" autofocus>× <span>Fermer</span></button>
           </form>
@@ -720,7 +725,7 @@
       <div class="explorer-top">
         <div class="explorer-head-row">
           <div>
-            <span class="sheet-eyebrow">7&#160;générations · 1946 — vers&#160;1695</span>
+            <span class="sheet-eyebrow">7&#160;générations · de&#160;1695 à&#160;1946</span>
             <h1 id="explorer-title" class="sheet-title" tabindex="-1">Toi et tes 59&#160;ancêtres</h1>
           </div>
           <form method="dialog">
@@ -739,7 +744,9 @@
           </div>
         </div>
 
-        <div class="explorer-gen-tabs" id="explorer-gen-tabs" role="tablist" aria-label="Choisir une génération"></div>
+        <div class="explorer-gen-tabs-wrap">
+          <div class="explorer-gen-tabs" id="explorer-gen-tabs" role="tablist" aria-label="Choisir une génération"></div>
+        </div>
 
         <div class="explorer-branch-bar" id="explorer-branch-bar" role="group" aria-label="Filtrer par terre">
           <button type="button" class="filter-pill is-active" data-exp-branch="all">Toutes</button>

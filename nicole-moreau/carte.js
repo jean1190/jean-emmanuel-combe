@@ -451,8 +451,8 @@
       branch: "val-doise-aisne",
       title: "Les racines vigneronnes du Val-d'Oise",
       kinship:
-        "Tes plus anciens ancêtres paternels (16/16 en 7ᵉ génération, dès vers 1732 sous Louis XV) : Moreau, Valleran, Pincebourde, Delaisse, Trou, Davion, Petit et Naftel.",
-      text: "Tout commence sur les coteaux de l'Oise, dès vers 1732 sous Louis XV avec Philippe Naftel (doyen du Val-d'Oise, vigneron à Glatigny) et Marie-Marthe Robert († 1794), ainsi que Jean Petit (vers 1742) et Marie-Jeanne Allain à Vincourt : leurs enfants Jean-Louis Petit (23 ans) et Marie-Jeanne Naftel (36 ans) se marient au Temple décadaire de Cergy le 27 août 1799. À Éragny et Neuville vivent Christophe Moreau (vers 1745), Germain Valleran (signataire du Cahier de 1789), Marie Jeanne Leroux (vers 1741–1788), Pierre Trou × Geneviève Mathière et Philippe Davion × Marie Marguerite Geneviève Maillot, dont les enfants célèbrent un double mariage en miroir le 11 octobre 1796. À Pontoise, le maître tailleur Louis Delaisse signe le 23 février 1789 le cahier de sa corporation ; sa fille orpheline Marie Thérèse, adoptée à Éragny, y épouse en 1810 Michel Mellon Pincebourde, venu de Cergy.",
+        "Tes seize ancêtres paternels du Val-d'Oise (7ᵉ génération complète, vers 1732 sous Louis XV) : Moreau, Valleran, Pincebourde, Delaisse, Trou, Davion, Petit et Naftel.",
+      text: "Tout commence sur les coteaux de l'Oise, vers 1732 sous Louis XV avec Philippe Naftel (doyen du Val-d'Oise, vigneron à Glatigny) et Marie-Marthe Robert († 1794), ainsi que Jean Petit (vers 1742) et Marie-Jeanne Allain à Vincourt : leurs enfants Jean-Louis Petit (23 ans) et Marie-Jeanne Naftel (36 ans) se marient au Temple décadaire de Cergy le 27 août 1799. À Éragny et Neuville vivent Christophe Moreau (vers 1745), Germain Valleran (signataire du Cahier de 1789), Marie Jeanne Leroux (vers 1741–1788), Pierre Trou × Geneviève Mathière et Philippe Davion × Marie Marguerite Geneviève Maillot, dont les enfants célèbrent un double mariage en miroir le 11 octobre 1796. À Pontoise, le maître tailleur Louis Delaisse signe le 23 février 1789 le cahier de sa corporation ; sa fille orpheline Marie Thérèse, adoptée à Éragny, y épouse en 1810 Michel Mellon Pincebourde, venu de Cergy.",
       note: null,
       bounds: { minLon: 1.985, maxLon: 2.165, minLat: 48.982, maxLat: 49.076 },
       primaryPlaces: ["eragny", "cergy", "pontoise", "jouy-le-moutier"],
@@ -512,15 +512,15 @@
     {
       index: 2,
       roman: "II",
-      yearStart: 1725,
+      yearStart: 1821,
       yearEnd: 1885,
-      eraLabel: "1695 environ – 1885",
-      shortYear: "1695–1885",
-      shortPlace: "Oran et Hainaut",
+      eraLabel: "1821 – 1885 (racines dès 1695)",
+      shortYear: "1821–1885",
+      shortPlace: "Hainaut et Oranie",
       distanceLabel: "env. 110 km · Double foyer",
       mobileDist: "110 km",
-      branch: "oran-tlemcen",
-      title: "Deux autres terres : l’Oranie et le Hainaut belge",
+      branch: "confluence",
+      title: "Deux autres lignées : le Hainaut belge et l’Oranie",
       kinship:
         "Au sud, tes ancêtres maternels d’Algérie (Serfati, Consani, Bentata et Cohen). Au nord, tes ancêtres belges d’Ellezelles et de Lahamaide établis jusque vers 1695–1725 (dont le doyen nonagénaire Jean-Baptiste Cornil et les fileurs de lin).",
       text: "De l’autre côté de la Méditerranée, Judas Bentata quitte Tlemcen pour s’établir comme commerçant à Oran, où naissent tes grands-parents maternels Élie Serfati (13 novembre 1884) et Djohar Bentata (21 novembre 1885).\n\nPendant ce temps, à 1 700 km au nord dans le Hainaut belge, tes ancêtres d’Ellezelles et de Lahamaide remontent jusqu’à la fin du XVIIᵉ siècle (vers 1695–1700) : au hameau de la Haissette vivent Nicolas François Delabre × Élisabeth Lagneau et le doyen daté de tout l’arbre, l’ouvrier de bois nonagénaire Jean-Baptiste Cornil (né vers 1725, † 1815 à 90 ans) ; puis Vénérand Delabre (1821–1893) épouse Adèle Hardy (trois générations de fileurs de lin à la Spilette) — parents de ta grand-mère Hortense (1871).",
@@ -841,7 +841,7 @@
       arrivalCard: {
         showFromU: 0.25,
         date: "31 décembre 1946 · Villers-Cotterêts",
-        title: "Naissance de Nicole Moreau ★ · 4 terres réunies",
+        title: "Naissance de Nicole Moreau ★ · 3 lignées réunies",
         accent: "#9c7228",
       },
       peopleIds: [
@@ -1165,10 +1165,10 @@
           type: "raster",
           source: "esri_relief",
           paint: {
-            "raster-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0.36, 8, 0.30, 12, 0.24, 14, 0.16],
-            "raster-saturation": -0.45,
-            "raster-contrast": 0.16,
-            "raster-brightness-min": 0.14,
+            "raster-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0.56, 8, 0.50, 12, 0.44, 14, 0.34],
+            "raster-saturation": -0.35,
+            "raster-contrast": 0.34,
+            "raster-brightness-min": 0.08,
           },
         },
         {
@@ -2831,6 +2831,7 @@
       const boxH = showSub ? (compactMode ? 32 : 36) : compactMode ? 22 : 25;
 
       let pref = pl.prefDir || "e";
+      if (compactMode && pl.id === "eragny") pref = "s";
       if (pl.cluster === "vdo" && vdoSpreadPx < 28) pref = "w";
       const orderedDirs = [pref, ...ALL_DIR_KEYS.filter((d) => d !== pref)];
       // Keep labels anchored close to their city dot (prevents orphaned 350px leader lines on mobile!)
@@ -3221,12 +3222,22 @@
       textHost.appendChild(sp);
     });
 
+    const MOBILE_ACT_DIGEST = {
+      1: "16 ancêtres paternels · Val\u2011d’Oise",
+      2: "Hainaut belge & Oranie (racines 1695)",
+      3: "Hortense Delabre rejoint l’Oise (1894)",
+      4: "Silly\u2011la\u2011Poterie et Filain (1896\u20131917)",
+      5: "D’Oran à la Nièvre (1920\u20131925)",
+      6: "Jean Moreau et Louise Serfati (1942)",
+      7: "Villers\u2011Cotterêts · 31 décembre 1946 ★",
+    };
     const mobTitle = $("#carte-mobile-digest-title");
     const mobKin = $("#carte-mobile-digest-kinship");
     if (mobTitle) mobTitle.textContent = fmtTypo(`Acte ${act.roman} · ${act.title}`);
     if (mobKin) {
-      const shortKin = fmtTypo(act.kinship);
-      mobKin.textContent = shortKin.length > 96 ? shortKin.split(":")[0].trim() : shortKin;
+      const fullKin = fmtTypo(act.kinship).split(":")[0].trim();
+      const shortMob = fmtTypo(MOBILE_ACT_DIGEST[act.index] || fullKin);
+      mobKin.innerHTML = `<span class="carte-label-desktop">${fullKin}</span><span class="carte-label-mobile">${shortMob}</span>`;
     }
 
     const noteEl = $("#carte-folio-note");
@@ -3611,7 +3622,10 @@
     const host = $("#carte-maplibre");
     const vp = $("#carte-viewport");
     if (host) host.hidden = true;
-    if (vp) vp.classList.remove("is-maplibre");
+    if (vp) {
+      vp.classList.remove("is-maplibre");
+      vp.classList.remove("is-static-poster");
+    }
     const act = ACTS[currentActIdx];
     const b = act.index === 7 && act7InFinale ? act.finaleBounds : act.bounds;
     svgCam = computeSvgCameraForBounds(b);
@@ -3657,6 +3671,10 @@
 
       map.on("load", () => {
         mapStyleReady = true;
+        if (vp) {
+          vp.classList.remove("is-static-poster");
+          vp.classList.add("is-maplibre-ready");
+        }
         syncMapScrollZoom();
         // Keep compact attribution collapsed so mobile scale bar & compass stay spacious
         const attrib = host.querySelector(".maplibregl-ctrl-attrib");
@@ -3969,11 +3987,11 @@
   function prepareStaticPreview() {
     if (!initialized || mapInitStarted) return;
     measureViewport();
+    const vp = $("#carte-viewport");
+    if (vp) vp.classList.add("is-static-poster");
     if (!hasAutoStartedOnce && !isPlaying && actProgress === 0) {
-      actProgress = 0.22;
-      svgCam = computeSvgCameraForBounds(ACTS[currentActIdx].bounds);
+      actProgress = 0.92;
       renderNarrativeFolio();
-      renderAllLayers(performance.now());
     }
   }
 
