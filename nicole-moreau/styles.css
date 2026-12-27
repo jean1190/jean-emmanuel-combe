@@ -932,12 +932,26 @@ dialog::backdrop {
   border: 1px solid var(--rule-strong);
   background: var(--surface-pure);
   box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+.carte-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.7rem;
+  padding: 0.48rem 0.78rem;
+  background: var(--surface-pure);
+  border-bottom: 1px solid var(--rule-strong);
+  flex-shrink: 0;
 }
 
 .carte-viewport {
   position: relative;
   width: 100%;
-  height: clamp(445px, 56dvh, 520px);
+  height: clamp(415px, 52dvh, 490px);
   background: #e9e3d5;
   overflow: hidden;
   user-select: none;
@@ -994,7 +1008,8 @@ dialog::backdrop {
   pointer-events: none;
 }
 .carte-viewport.is-maplibre .carte-city-node,
-.carte-viewport.is-maplibre .carte-city-label-group {
+.carte-viewport.is-maplibre .carte-city-label-group,
+.carte-viewport.is-maplibre .carte-person-label-group {
   pointer-events: auto;
   cursor: pointer;
 }
@@ -1016,40 +1031,51 @@ dialog::backdrop {
 .carte-arc-ghost { fill: none; stroke-linecap: round; opacity: 0.2; pointer-events: none; }
 .carte-arc-ink { fill: none; stroke-linecap: round; pointer-events: none; }
 .carte-arc-maritime-wake { fill: none; stroke-linecap: round; stroke-dasharray: 6 7; opacity: 0.55; pointer-events: none; }
-.carte-leader-line { stroke: #6b563c; stroke-width: 1.25; opacity: 0.88; pointer-events: none; }
+.carte-leader-line { stroke: #6b563c; stroke-width: 1.2; stroke-dasharray: 2.5 2.5; opacity: 0.72; pointer-events: none; }
 .carte-city-node { cursor: pointer; }
 .carte-city-dot { transition: r 150ms ease; }
-.carte-city-label-bg { fill: rgba(252, 249, 242, 0.96); stroke: #cbb692; stroke-width: 1; rx: 4px; ry: 4px; }
-.carte-city-label-bg.is-nicole { fill: #fff8e6; stroke: #b88424; stroke-width: 1.5; }
+.carte-city-label-bg { fill: rgba(252, 249, 242, 0.96); stroke: #cbb692; stroke-width: 1.1; rx: 5px; ry: 5px; }
+.carte-city-label-bg.is-nicole { fill: #fff8e6; stroke: #b88424; stroke-width: 1.6; }
+.carte-city-label-bg.is-father { fill: rgba(244, 248, 253, 0.97); stroke: #5e89bc; stroke-width: 1.3; }
+.carte-city-label-bg.is-mother { fill: rgba(253, 245, 246, 0.97); stroke: #c96c74; stroke-width: 1.3; }
+.carte-city-label-bg.is-both { fill: rgba(252, 249, 242, 0.97); stroke: #9d7f51; stroke-width: 1.3; }
 .carte-city-label-text { font-family: var(--font-sans); font-size: 13px; font-weight: 700; fill: var(--ink); pointer-events: none; }
 .carte-city-label-text.is-nicole { font-family: var(--font-serif); font-size: 14px; font-weight: 700; fill: #4f3816; }
+.carte-city-label-sub { font-family: var(--font-sans); font-size: 10.6px; font-weight: 600; fill: #554a3e; pointer-events: none; }
+.carte-city-label-sub.is-father { fill: #173f6e; }
+.carte-city-label-sub.is-mother { fill: #841d26; }
+.carte-city-label-sub.is-nicole { fill: #785418; }
+.carte-person-label-bg { fill: rgba(255, 253, 249, 0.96); stroke-width: 1.35; rx: 6px; ry: 6px; }
+.carte-person-label-bg.is-father { fill: #f1f6fc; stroke: #1e4f8a; }
+.carte-person-label-bg.is-mother { fill: #fdf2f3; stroke: #a82832; }
+.carte-person-label-bg.is-both { fill: #fbf8f1; stroke: #8d7248; }
+.carte-person-label-text { font-family: var(--font-sans); font-weight: 700; pointer-events: none; }
+.carte-person-label-text.is-father { fill: #143963; }
+.carte-person-label-text.is-mother { fill: #7c1922; }
 .carte-arrival-wave { fill: none; pointer-events: none; }
 .carte-branch-tip { pointer-events: none; }
 
 .carte-odometer {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 6;
-  padding: 0.44rem 0.72rem;
-  border-radius: var(--radius-sm);
-  background: rgba(252, 249, 242, 0.95);
-  border: 1px solid var(--brass-light);
-  box-shadow: 0 4px 16px rgba(26, 22, 18, 0.12);
-  pointer-events: none;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.16rem 0.55rem;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 .carte-odo-top {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.7rem;
+  gap: 0.42rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--brass-dark);
+  white-space: nowrap;
 }
 .carte-odo-dist {
-  padding: 0.06rem 0.36rem;
+  padding: 0.06rem 0.38rem;
   border-radius: 3px;
   background: var(--vda-tint);
   color: var(--vda);
@@ -1061,38 +1087,38 @@ dialog::backdrop {
 .carte-odo-year {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.24rem;
-  line-height: 1.12;
+  font-size: 1.06rem;
+  line-height: 1.15;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .carte-map-tools {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 6;
   display: flex;
-  align-items: flex-start;
-  gap: 0.35rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.32rem;
+  flex-shrink: 0;
 }
 
 .carte-tool-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.34rem;
-  height: 34px;
-  padding: 0 0.7rem;
+  gap: 0.32rem;
+  height: 32px;
+  padding: 0 0.66rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule-strong);
-  background: rgba(252, 249, 242, 0.95);
+  background: var(--surface);
   color: var(--ink);
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  box-shadow: 0 3px 10px rgba(26, 22, 18, 0.12);
+  white-space: nowrap;
 }
 .carte-tool-btn:hover {
   border-color: var(--brass);
-  background: var(--surface-pure);
+  background: var(--paper-warm);
 }
 .carte-tool-btn.is-active {
   background: var(--seal);
@@ -1104,13 +1130,17 @@ dialog::backdrop {
 }
 
 .carte-zoom-stack {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 1px solid var(--rule-strong);
   background: rgba(252, 249, 242, 0.95);
-  box-shadow: 0 3px 10px rgba(26, 22, 18, 0.12);
+  box-shadow: 0 3px 10px rgba(26, 22, 18, 0.14);
 }
 .carte-zoom-btn {
   width: 32px;
@@ -1423,8 +1453,8 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 
 .carte-acts-strip {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.4rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.42rem;
 }
 
 .carte-act-pill {
@@ -4144,6 +4174,9 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
     align-items: flex-start;
     gap: 0.65rem;
   }
+  .carte-odo-dist {
+    display: none;
+  }
   .hero-editorial-grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
@@ -4309,40 +4342,50 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
     padding: 0.24rem 0.62rem;
     font-size: 0.74rem;
   }
+  .carte-topbar {
+    padding: 0.38rem 0.54rem;
+    gap: 0.32rem 0.45rem;
+  }
   .carte-viewport {
-    height: clamp(365px, 47dvh, 420px);
+    height: clamp(330px, 43dvh, 385px);
   }
   .carte-odometer {
-    top: 8px;
-    left: 8px;
-    padding: 0.26rem 0.48rem;
-    max-width: 132px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.04rem;
   }
   .carte-odo-top {
-    font-size: 0.61rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
   }
   .carte-odo-dist {
     display: none;
   }
   .carte-odo-year {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     white-space: nowrap;
   }
   .carte-map-tools {
-    top: 8px;
-    right: 8px;
-    gap: 0.25rem;
+    gap: 0.24rem;
   }
   .carte-tool-btn {
-    height: 30px;
-    padding: 0 0.5rem;
-    font-size: 0.73rem;
+    height: 29px;
+    padding: 0 0.48rem;
+    font-size: 0.72rem;
+  }
+  .carte-tool-btn .carte-tool-ico {
+    width: 12px;
+    height: 12px;
   }
   .carte-label-desktop {
     display: none;
   }
   .carte-label-mobile {
     display: inline;
+  }
+  .carte-zoom-stack {
+    top: 8px;
+    right: 8px;
   }
   .carte-zoom-btn {
     width: 28px;

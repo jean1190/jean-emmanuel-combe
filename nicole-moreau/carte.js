@@ -1,9 +1,10 @@
 /* Atlas Généalogique Progressif — « La Carte des origines » (G1 -> G5–G7)
  * MapLibre GL JS vector+relief cartography (local vendor/maplibre-gl.js, free keyless OpenFreeMap + Esri Shaded Relief)
  * with seamless offline Natural Earth SVG vector fallback (data/carte-geo.js).
- * 5 continuous zoom-out steps starting from Nicole Moreau at Villers-Cotterêts (1946),
- * branching Father (blue) / Mother (carmine red) generation by generation back to c. 1695.
- * Single source of truth: data/arbre-nicole.json — zero invented facts, zero blinking, fixed stable city labels.
+ * 4 continuous zoom-out sequences with a 3-beat choreography (slow emergence -> brisk travel -> slow arrival reading),
+ * showing ONLY the active sequence's arrival city labels (zero cross-generation label clutter)
+ * and deterministic 2D anti-collision placement across all family viewports.
+ * Single source of truth: data/arbre-nicole.json — zero invented facts, zero blinking.
  */
 
 (function () {
@@ -48,7 +49,7 @@
     },
   };
 
-  // Verified ancestral places with fixed deterministic label anchor directions (zero jumping or flipping)
+  // Verified ancestral places (strictly from data/arbre-nicole.json)
   const PLACES = [
     {
       id: "villers-cotterets",
@@ -59,7 +60,7 @@
       lat: 49.2533,
       role: "nicole",
       cluster: "valois",
-      anchorDir: "e",
+      anchorDir: "n",
       isNicole: true,
       summary:
         "Point de départ de la carte : tu y nais le 31 décembre 1946 à 12 h 45, 32 rue du 18 Juillet, fille de Jean André Louis Moreau et de Louise Serfati.",
@@ -74,7 +75,7 @@
       lat: 49.1964,
       role: "father",
       cluster: "valois",
-      anchorDir: "se",
+      anchorDir: "n",
       summary:
         "Commune de l’Aisne où naît ton père Jean André Louis Moreau le 26 août 1913, fils de Louis Désiré Moreau et d’Hortense Delabre.",
       personIds: [
@@ -107,7 +108,7 @@
       lat: 49.0178,
       role: "father",
       cluster: "vdo",
-      anchorDir: "w",
+      anchorDir: "sw",
       summary:
         "Ville natale de ton grand-père paternel Louis Désiré Moreau (1862) et de tes arrière-grands-parents Louis Moreau (1835) et Marie Zoé Trou (1838, Neuville). Berceau des vignerons Moreau, Valleran, Trou, Davion, Mathière et Maillot dès le XVIIIᵉ siècle.",
       personIds: [
@@ -139,7 +140,7 @@
       lat: 50.7347,
       role: "mother",
       cluster: "hainaut",
-      anchorDir: "nw",
+      anchorDir: "n",
       summary:
         "Village belge du Hainaut où naissent ta grand-mère paternelle Hortense Delabre (1871) et tes arrière-grands-parents Vénérand Delabre (1821) et Adèle Hardy (1834). Les actes originaux AGATHA y attestent les familles Delabre, Cornil (dès vers 1695), Lagneau, Carlier, Hardy et Taverne.",
       personIds: [
@@ -281,15 +282,15 @@
     },
   ];
 
-  // Outward genealogical branches: every split goes Father (blue) / Mother (carmine red) from Nicole back to G7
+  // Outward genealogical branches: every split goes Father (blue) / Mother (carmine red) back to G7
   const BRANCHES = [
-    // Step 2 (G2): Villers-Cotterêts -> Father (Silly-la-Poterie, blue) & Mother (Varennes-lès-Nevers, red)
+    // Sequence 1 (G1 -> G2): Villers-Cotterêts -> Father (Silly-la-Poterie, blue) & Mother (Varennes-lès-Nevers, red)
     {
       id: "g2-father-silly",
       from: "villers-cotterets",
       to: "silly-la-poterie",
       role: "father",
-      step: 2,
+      step: 1,
       waypoints: [
         [3.0906, 49.2533],
         [3.21, 49.26],
@@ -302,7 +303,7 @@
       from: "villers-cotterets",
       to: "varennes-les-nevers",
       role: "mother",
-      step: 2,
+      step: 1,
       waypoints: [
         [3.0906, 49.2533],
         [2.94, 48.62],
@@ -311,13 +312,13 @@
         [3.1478, 47.0128],
       ],
     },
-    // Step 3 (G3): Silly -> Éragny (blue) & Ellezelles (red); Varennes -> Oran (twin blue & red across the Mediterranean)
+    // Sequence 2 (G2 -> G3): Silly -> Éragny (blue) & Ellezelles (red); Varennes -> Oran (twin blue & red across Mediterranean)
     {
       id: "g3-pat-father-eragny",
       from: "silly-la-poterie",
       to: "eragny",
       role: "father",
-      step: 3,
+      step: 2,
       waypoints: [
         [3.1497, 49.1964],
         [2.82, 49.21],
@@ -330,7 +331,7 @@
       from: "silly-la-poterie",
       to: "ellezelles",
       role: "mother",
-      step: 3,
+      step: 2,
       waypoints: [
         [3.1497, 49.1964],
         [3.34, 49.68],
@@ -343,7 +344,7 @@
       from: "varennes-les-nevers",
       to: "oran",
       role: "father",
-      step: 3,
+      step: 2,
       maritime: true,
       waypoints: [
         [3.1478, 47.0128],
@@ -361,7 +362,7 @@
       from: "varennes-les-nevers",
       to: "oran",
       role: "mother",
-      step: 3,
+      step: 2,
       maritime: true,
       waypoints: [
         [3.1478, 47.0128],
@@ -374,13 +375,13 @@
         [-0.6331, 35.6969],
       ],
     },
-    // Step 4 (G4): Oran -> Tlemcen (blue, Judas Bentata) + calm bi-color hearths at Oran, Ellezelles, Éragny
+    // Sequence 3 (G3 -> G4): Oran -> Tlemcen (blue, Judas Bentata) + calm bi-color hearths at Oran, Ellezelles, Éragny
     {
       id: "g4-oran-tlemcen",
       from: "oran",
       to: "tlemcen",
       role: "father",
-      step: 4,
+      step: 3,
       waypoints: [
         [-0.6331, 35.6969],
         [-0.86, 35.47],
@@ -388,13 +389,13 @@
         [-1.315, 34.8783],
       ],
     },
-    // Step 5 (G5–G7): Deep roots in the Oise loop (Cergy, Pontoise, Jouy-le-Moutier) & Hainaut (Lahamaide)
+    // Sequence 4 (G4 -> G5–G7): Deep roots in the Oise loop (Cergy, Pontoise, Jouy-le-Moutier) & Hainaut (Lahamaide)
     {
       id: "g5-eragny-cergy",
       from: "eragny",
       to: "cergy",
       role: "father",
-      step: 5,
+      step: 4,
       localRoot: true,
       curve: 0.22,
     },
@@ -403,7 +404,7 @@
       from: "eragny",
       to: "pontoise",
       role: "mother",
-      step: 5,
+      step: 4,
       localRoot: true,
       curve: -0.22,
     },
@@ -412,7 +413,7 @@
       from: "eragny",
       to: "jouy-le-moutier",
       role: "mother",
-      step: 5,
+      step: 4,
       localRoot: true,
       curve: 0.18,
     },
@@ -421,83 +422,112 @@
       from: "ellezelles",
       to: "lahamaide",
       role: "father",
-      step: 5,
+      step: 4,
       localRoot: true,
       curve: 0.2,
     },
   ];
 
-  // 5 Continuous Zoom-Out Steps: G1 -> G2 -> G3 -> G4 -> G5–G7
+  // 4 Continuous Zoom-Out Sequences with 3-beat choreography:
+  // Beat 1 (slow): origin / emerging red (mother) & blue (father) dots with names
+  // Beat 2 (brisk): dots move to their birthplaces while camera smoothly zooms out
+  // Beat 3 (slow): ONLY this sequence's arrival city names appear for comfortable reading
   const STEPS = [
     {
       index: 1,
-      code: "G1",
-      eraLabel: "31 décembre 1946",
-      odoYear: "1946",
-      odoPlace: "Villers-Cotterêts",
-      pillDesktopSub: "1946",
-      pillMobileSub: "1946",
-      accentRole: "nicole",
-      title: "G1 · Nicole Moreau — Villers-Cotterêts (1946)",
-      folioTitle: "Villers-Cotterêts : le point de départ",
-      kinship: "Toi, Nicole Moreau — née le 31 décembre 1946 à Villers-Cotterêts (Aisne), au point d’origine de ce voyage à travers sept générations.",
-      text: "La carte part de toi, à Villers-Cotterêts, le 31 décembre 1946 — dans le même sens que le film.\n\nÀ chaque étape, le regard prend de la hauteur et chaque point se divise en deux : en bleu vers la ville natale du père, en rouge vers la ville natale de la mère.",
-      roster: [
-        { role: "nicole", label: "Nicole Moreau", place: "Villers-Cotterêts · 1946", personId: "nicole-moreau" },
-      ],
-      visiblePlaces: ["villers-cotterets"],
-      labeledPlaces: ["villers-cotterets"],
-      pastBranches: [],
-      activeLegs: [],
-      hearthPlaces: [],
-      deepRootPlaces: [],
-      bounds: { minLon: 2.98, maxLon: 3.22, minLat: 49.18, maxLat: 49.33 },
-      peopleIds: ["nicole-moreau"],
-      durationMs: 3600,
-    },
-    {
-      index: 2,
-      code: "G2",
-      eraLabel: "1913 & 1925",
+      code: "G1 → G2",
+      eraLabel: "1946 → 1913 & 1925",
       odoYear: "1913 & 1925",
-      odoPlace: "Aisne · Nièvre",
+      odoYearIntro: "1946",
+      odoPlace: "Villers-Cotterêts → Aisne · Nièvre",
+      odoPlaceIntro: "Villers-Cotterêts",
       pillDesktopSub: "Parents",
       pillMobileSub: "Parents",
-      accentRole: "father",
-      title: "G2 · Tes parents (1913 & 1925)",
-      folioTitle: "Tes parents : Aisne et Nièvre",
-      kinship: "Depuis Villers-Cotterêts, deux branches s’ouvrent : en bleu vers ton père Jean Moreau (Silly-la-Poterie, 1913) et en rouge vers ta mère Louise Serfati (Varennes-lès-Nevers, 1925).",
-      text: "En prenant une première hauteur sur la France, ton point de naissance à Villers-Cotterêts se divise en deux lignées.\n\nEn bleu, tout près dans le Valois, Silly-la-Poterie où naît ton père Jean André Louis Moreau le 26 août 1913. En rouge, à 245 km au sud dans la Nièvre, Varennes-lès-Nevers où naît ta mère Louise Serfati le 10 avril 1925.",
+      accentRole: "nicole",
+      title: "G1 → G2 · De toi à tes parents (1946 → 1913–1925)",
+      folioTitle: "De Villers-Cotterêts à tes parents : Aisne et Nièvre",
+      kinship:
+        "Tu nais le 31 décembre 1946 à Villers-Cotterêts ; deux points s’en détachent : en rouge ta mère Louise Serfati (Varennes-lès-Nevers, 1925) et en bleu ton père Jean Moreau (Silly-la-Poterie, 1913).",
+      text: "La carte part de toi, Nicole Moreau, à Villers-Cotterêts, le 31 décembre 1946.\n\nDe ton point doré naissent deux branches : en rouge ta mère Louise Serfati, qui rejoint sa ville natale de Varennes-lès-Nevers (1925), et en bleu ton père Jean André Louis Moreau, qui rejoint Silly-la-Poterie tout près dans le Valois (1913).",
       roster: [
+        { role: "nicole", label: "Nicole Moreau", place: "Villers-Cotterêts · 1946", personId: "nicole-moreau", desktopOnly: true },
         { role: "father", label: "Jean Moreau", place: "Silly-la-Poterie · 1913", personId: "jean-andre-louis-moreau" },
         { role: "mother", label: "Louise Serfati", place: "Varennes-lès-Nevers · 1925", personId: "louise-serfati" },
       ],
       visiblePlaces: ["villers-cotterets", "silly-la-poterie", "varennes-les-nevers"],
-      labeledPlaces: ["villers-cotterets", "silly-la-poterie", "varennes-les-nevers"],
       pastBranches: [],
-      activeLegs: [
-        { branchId: "g2-father-silly", startU: 0.08, endU: 0.44 },
-        { branchId: "g2-mother-varennes", startU: 0.14, endU: 0.78 },
+      phases: { nicoleEnd: 0.16, introEnd: 0.44, moveStart: 0.44, moveEnd: 0.68, arriveStart: 0.68 },
+      actors: [
+        {
+          id: "g2-mother",
+          role: "mother",
+          name: "Louise Serfati",
+          shortName: "Louise Serfati",
+          personId: "louise-serfati",
+          fromPlace: "villers-cotterets",
+          toPlace: "varennes-les-nevers",
+          branchId: "g2-mother-varennes",
+          emergeOffset: [26, 26],
+          emergeDir: "e",
+          moveDir: "e",
+          emergeStart: 0.16,
+          emergeEnd: 0.22,
+        },
+        {
+          id: "g2-father",
+          role: "father",
+          name: "Jean Moreau",
+          shortName: "Jean Moreau",
+          personId: "jean-andre-louis-moreau",
+          fromPlace: "villers-cotterets",
+          toPlace: "silly-la-poterie",
+          branchId: "g2-father-silly",
+          emergeOffset: [-26, 26],
+          emergeDir: "w",
+          moveDir: "w",
+          emergeStart: 0.22,
+          emergeEnd: 0.28,
+        },
+      ],
+      foyerPairs: [],
+      arrivalCities: [
+        {
+          placeId: "silly-la-poterie",
+          title: "Silly-la-Poterie",
+          sub: "Jean Moreau",
+          role: "father",
+          dir: "n",
+          mobileDir: "n",
+        },
+        {
+          placeId: "varennes-les-nevers",
+          title: "Varennes-lès-Nevers",
+          sub: "Louise Serfati",
+          role: "mother",
+          dir: "e",
+          mobileDir: "s",
+        },
       ],
       hearthPlaces: [],
       deepRootPlaces: [],
       bounds: { minLon: 1.4, maxLon: 4.9, minLat: 46.55, maxLat: 49.75 },
-      peopleIds: ["jean-andre-louis-moreau", "louise-serfati", "nicole-moreau"],
-      durationMs: 6200,
+      peopleIds: ["nicole-moreau", "jean-andre-louis-moreau", "louise-serfati"],
+      durationMs: 11800,
     },
     {
-      index: 3,
-      code: "G3",
+      index: 2,
+      code: "G2 → G3",
       eraLabel: "1862 – 1885",
       odoYear: "1862 – 1885",
-      odoPlace: "Belgique · France · Oran",
+      odoPlace: "Belgique · Oise · Oran",
       pillDesktopSub: "Grands-parents",
       pillMobileSub: "G.-parents",
       accentRole: "mother",
-      title: "G3 · Tes quatre grands-parents (1862–1885)",
+      title: "G2 → G3 · Tes quatre grands-parents (1862–1885)",
       folioTitle: "Tes quatre grands-parents : du Hainaut belge à Oran",
-      kinship: "Silly-la-Poterie se divise vers Éragny-sur-Oise (bleu) et Ellezelles en Belgique (rouge) ; Varennes-lès-Nevers traverse la Méditerranée en bleu et rouge vers Oran.",
-      text: "Le dézoom s’ouvre de la Belgique jusqu’à la rive algérienne. Chaque parent se divise à son tour en deux branches.\n\nDepuis Silly-la-Poterie : en bleu vers Éragny-sur-Oise où naît ton grand-père paternel Louis Désiré Moreau (1862), et en rouge vers Ellezelles dans le Hainaut belge où naît ta grand-mère Hortense Delabre (1871).\n\nDepuis Varennes-lès-Nevers : deux courbes jumelles bleu et rouge traversent la Méditerranée jusqu’à Oran, où naissent tes grands-parents maternels Élie Serfati (1884) et Djohar Bentata (1885).",
+      kinship:
+        "Depuis Silly-la-Poterie, Louis Désiré Moreau (bleu) rejoint Éragny-sur-Oise et Hortense Delabre (rouge) rejoint Ellezelles ; depuis Varennes-lès-Nevers, Élie Serfati (bleu) et Djohar Bentata (rouge) traversent la Méditerranée vers Oran.",
+      text: "Le regard prend de la hauteur, de la Belgique jusqu’à la rive algérienne. Chaque parent se divise à son tour en deux branches.\n\nDepuis Silly-la-Poterie : en bleu vers Éragny-sur-Oise où naît ton grand-père paternel Louis Désiré Moreau (1862), et en rouge vers Ellezelles dans le Hainaut belge où naît ta grand-mère Hortense Delabre (1871).\n\nDepuis Varennes-lès-Nevers : deux courbes jumelles bleu et rouge traversent la Méditerranée jusqu’à Oran, où naissent tes grands-parents maternels Élie Serfati (1884) et Djohar Bentata (1885).",
       roster: [
         { role: "father", label: "Louis Désiré Moreau", place: "Éragny", personId: "louis-desire-moreau" },
         { role: "mother", label: "Hortense Delabre", place: "Ellezelles", personId: "hortense-delabre" },
@@ -505,41 +535,126 @@
         { role: "mother", label: "Djohar Bentata", place: "Oran", personId: "djohar-bentata" },
       ],
       visiblePlaces: ["villers-cotterets", "silly-la-poterie", "varennes-les-nevers", "eragny", "ellezelles", "oran"],
-      labeledPlaces: ["villers-cotterets", "varennes-les-nevers", "eragny", "ellezelles", "oran"],
       pastBranches: ["g2-father-silly", "g2-mother-varennes"],
-      activeLegs: [
-        { branchId: "g3-pat-father-eragny", startU: 0.10, endU: 0.56 },
-        { branchId: "g3-pat-mother-ellezelles", startU: 0.14, endU: 0.64 },
-        { branchId: "g3-mat-father-oran", startU: 0.16, endU: 0.78 },
-        { branchId: "g3-mat-mother-oran", startU: 0.16, endU: 0.78 },
+      phases: { introEnd: 0.40, moveStart: 0.40, moveEnd: 0.66, arriveStart: 0.66 },
+      actors: [
+        {
+          id: "g3-pat-mother",
+          role: "mother",
+          name: "Hortense Delabre",
+          shortName: "Hortense Delabre",
+          personId: "hortense-delabre",
+          fromPlace: "silly-la-poterie",
+          toPlace: "ellezelles",
+          branchId: "g3-pat-mother-ellezelles",
+          emergeOffset: [20, -14],
+          emergeDir: "e",
+          moveDir: "ne",
+          emergeStart: 0.04,
+          emergeEnd: 0.11,
+        },
+        {
+          id: "g3-pat-father",
+          role: "father",
+          name: "Louis Désiré Moreau",
+          shortName: "Louis D. Moreau",
+          personId: "louis-desire-moreau",
+          fromPlace: "silly-la-poterie",
+          toPlace: "eragny",
+          branchId: "g3-pat-father-eragny",
+          emergeOffset: [-20, -14],
+          emergeDir: "w",
+          moveDir: "w",
+          emergeStart: 0.09,
+          emergeEnd: 0.16,
+        },
+        {
+          id: "g3-mat-mother",
+          role: "mother",
+          name: "Djohar Bentata",
+          shortName: "Djohar Bentata",
+          personId: "djohar-bentata",
+          fromPlace: "varennes-les-nevers",
+          toPlace: "oran",
+          branchId: "g3-mat-mother-oran",
+          emergeOffset: [20, 14],
+          emergeDir: "e",
+          moveDir: "e",
+          emergeStart: 0.14,
+          emergeEnd: 0.21,
+        },
+        {
+          id: "g3-mat-father",
+          role: "father",
+          name: "Élie Serfati",
+          shortName: "Élie Serfati",
+          personId: "elie-serfati",
+          fromPlace: "varennes-les-nevers",
+          toPlace: "oran",
+          branchId: "g3-mat-father-oran",
+          emergeOffset: [-20, 14],
+          emergeDir: "w",
+          moveDir: "w",
+          emergeStart: 0.19,
+          emergeEnd: 0.26,
+        },
+      ],
+      foyerPairs: [],
+      arrivalCities: [
+        {
+          placeId: "ellezelles",
+          title: "Ellezelles",
+          sub: "Hortense Delabre",
+          role: "mother",
+          dir: "n",
+          mobileDir: "n",
+        },
+        {
+          placeId: "eragny",
+          title: "Éragny-sur-Oise",
+          sub: "Louis Désiré Moreau",
+          mobileSub: "Louis D. Moreau",
+          role: "father",
+          dir: "sw",
+          mobileDir: "sw",
+        },
+        {
+          placeId: "oran",
+          title: "Oran",
+          sub: "Élie Serfati & Djohar Bentata",
+          mobileSub: "É. Serfati & D. Bentata",
+          role: "both",
+          dir: "e",
+          mobileDir: "e",
+        },
       ],
       hearthPlaces: [],
       deepRootPlaces: [],
       bounds: { minLon: -2.6, maxLon: 6.2, minLat: 34.4, maxLat: 51.8 },
       peopleIds: ["louis-desire-moreau", "hortense-delabre", "elie-serfati", "djohar-bentata"],
-      durationMs: 7200,
+      durationMs: 11800,
     },
     {
-      index: 4,
-      code: "G4",
+      index: 3,
+      code: "G3 → G4",
       eraLabel: "1821 – 1862",
       odoYear: "1821 – 1862",
       odoPlace: "Tlemcen · Oran · Hainaut · Oise",
       pillDesktopSub: "Arrière-G.-P.",
       pillMobileSub: "Arr.-G.-P.",
       accentRole: "father",
-      title: "G4 · Tes huit arrière-grands-parents (1821–1862)",
+      title: "G3 → G4 · Tes huit arrière-grands-parents (1821–1862)",
       folioTitle: "Tes huit arrière-grands-parents",
-      kinship: "D’Oran la branche bleue rejoint Tlemcen (Judas Bentata), tandis que les foyers d’Oran, d’Ellezelles et d’Éragny se dédoublent en père (bleu) et mère (rouge).",
+      kinship:
+        "D’Oran, Judas Bentata (bleu) rejoint Tlemcen, tandis que les foyers d’Oran, d’Ellezelles et d’Éragny se dédoublent chacun en père (bleu) et mère (rouge).",
       text: "À la quatrième génération, trois grands foyers se déploient sans quitter l’horizon des trois pays.\n\nEn Oranie, la branche paternelle de Djohar Bentata rejoint Tlemcen où naît Judas Bentata (vers 1857, bleu), tandis que Ricca Cohen (rouge) ainsi qu’Abraham Serfati (bleu) et Messaouda Consani (rouge) vivent à Oran.\n\nDans le Hainaut, Vénérand Delabre (1821, bleu) et Adèle Hardy (1834, rouge) sont établis à Ellezelles. Dans le Val-d’Oise, Louis Moreau (1835, bleu) et Marie Zoé Trou (1838, rouge) s’unissent entre Éragny et Neuville.",
       roster: [
         { role: "father", label: "Judas Bentata", place: "Tlemcen", personId: "judas-bentata" },
-        { role: "mother", label: "Ricca Cohen · Serfati · Consani", place: "Oran", personId: "abraham-serfati" },
+        { role: "mother", label: "Serfati · Consani · Cohen", place: "Oran", personId: "abraham-serfati" },
         { role: "father", label: "Vénérand Delabre & Adèle Hardy", place: "Ellezelles", personId: "venerand-delabre", desktopOnly: true },
         { role: "mother", label: "Louis Moreau & Marie Zoé Trou", place: "Éragny", personId: "louis-moreau-1835", desktopOnly: true },
       ],
       visiblePlaces: ["villers-cotterets", "silly-la-poterie", "varennes-les-nevers", "eragny", "ellezelles", "oran", "tlemcen"],
-      labeledPlaces: ["villers-cotterets", "varennes-les-nevers", "eragny", "ellezelles", "oran", "tlemcen"],
       pastBranches: [
         "g2-father-silly",
         "g2-mother-varennes",
@@ -548,8 +663,92 @@
         "g3-mat-father-oran",
         "g3-mat-mother-oran",
       ],
-      activeLegs: [
-        { branchId: "g4-oran-tlemcen", startU: 0.14, endU: 0.68 },
+      phases: { introEnd: 0.40, moveStart: 0.40, moveEnd: 0.66, arriveStart: 0.66 },
+      actors: [
+        {
+          id: "g4-judas-bentata",
+          role: "father",
+          name: "Judas Bentata",
+          shortName: "Judas Bentata",
+          personId: "judas-bentata",
+          fromPlace: "oran",
+          toPlace: "tlemcen",
+          branchId: "g4-oran-tlemcen",
+          emergeOffset: [-16, 12],
+          emergeDir: "w",
+          moveDir: "w",
+          emergeStart: 0.05,
+          emergeEnd: 0.13,
+        },
+      ],
+      foyerPairs: [
+        {
+          id: "g4-foyer-ellezelles",
+          placeId: "ellezelles",
+          father: "Vénérand Delabre",
+          mother: "Adèle Hardy",
+          dir: "n",
+          mobileDir: "n",
+          emergeStart: 0.10,
+          emergeEnd: 0.18,
+        },
+        {
+          id: "g4-foyer-eragny",
+          placeId: "eragny",
+          father: "Louis Moreau",
+          mother: "Marie Zoé Trou",
+          dir: "sw",
+          mobileDir: "sw",
+          emergeStart: 0.15,
+          emergeEnd: 0.23,
+        },
+        {
+          id: "g4-foyer-oran",
+          placeId: "oran",
+          father: "Abraham Serfati",
+          mother: "Messaouda Consani · Ricca Cohen",
+          mobileMother: "M. Consani · R. Cohen",
+          dir: "e",
+          mobileDir: "e",
+          emergeStart: 0.20,
+          emergeEnd: 0.28,
+        },
+      ],
+      arrivalCities: [
+        {
+          placeId: "ellezelles",
+          title: "Ellezelles",
+          sub: "Vénérand Delabre & Adèle Hardy",
+          mobileSub: "V. Delabre & A. Hardy",
+          role: "both",
+          dir: "n",
+          mobileDir: "n",
+        },
+        {
+          placeId: "eragny",
+          title: "Éragny-sur-Oise",
+          sub: "Louis Moreau & Marie Zoé Trou",
+          mobileSub: "L. Moreau & M.-Z. Trou",
+          role: "both",
+          dir: "sw",
+          mobileDir: "sw",
+        },
+        {
+          placeId: "oran",
+          title: "Oran",
+          sub: "Serfati · Consani · Cohen",
+          role: "both",
+          dir: "e",
+          mobileDir: "e",
+        },
+        {
+          placeId: "tlemcen",
+          title: "Tlemcen",
+          sub: "Judas Bentata",
+          role: "father",
+          dir: "w",
+          mobileDir: "w",
+        },
       ],
       hearthPlaces: ["oran", "ellezelles", "eragny"],
       deepRootPlaces: [],
@@ -564,23 +763,24 @@
         "judas-bentata",
         "ricca-cohen",
       ],
-      durationMs: 6400,
+      durationMs: 11800,
     },
     {
-      index: 5,
-      code: "G5–G7",
+      index: 4,
+      code: "G4 → G5–G7",
       eraLabel: "jusque vers 1695",
       odoYear: "jusque vers 1695",
-      odoPlace: "3 pays · 7 générations",
+      odoPlace: "Boucle de l’Oise · Hainaut belge",
       pillDesktopSub: "Racines ~1695",
       pillMobileSub: "~1695",
       accentRole: "nicole",
-      title: "G5–G7 · Les racines profondes (jusque vers 1695)",
+      title: "G4 → G5–G7 · Les racines profondes (jusque vers 1695)",
       folioTitle: "Les racines profondes : boucle de l’Oise et Hainaut belge",
-      kinship: "Déploiement dans la boucle de l’Oise (Éragny, Cergy, Pontoise, Jouy-le-Moutier) et le Hainaut (Ellezelles, Lahamaide), puis vue panoramique reliant Villers-Cotterêts aux trois pays.",
+      kinship:
+        "Les lignées rayonnent dans la boucle de l’Oise (Cergy, Pontoise, Jouy-le-Moutier, Éragny) et le Hainaut belge (Ellezelles, Lahamaide), reliant sept générations et trois pays.",
       text: "Des cinquième à septième générations, l’arbre s’enracine profondément dans deux terroirs documentés sur actes originaux.\n\nDans la boucle de l’Oise (16 ancêtres sur 16 en 7ᵉ génération, dès vers 1732), les branches rayonnent depuis Éragny vers Cergy (Pincebourde, bleu), Pontoise (Delaisse, rouge) et Jouy-le-Moutier (Petit et Naftel).\n\nDans le Hainaut belge, les actes AGATHA remontent d’Ellezelles jusqu’à Lahamaide (Delabre dès vers 1705, bleu) et au doyen Jean-Baptiste Cornil (vers 1695–1700). La vue panoramique relie enfin Villers-Cotterêts aux trois pays : Belgique, France et Algérie.",
       roster: [
-        { role: "father", label: "Boucle de l’Oise", place: "Éragny, Cergy, Pontoise, Jouy", placeId: "eragny" },
+        { role: "father", label: "Boucle de l’Oise", place: "Cergy, Pontoise, Jouy, Éragny", placeId: "eragny" },
         { role: "mother", label: "Hainaut belge", place: "Ellezelles, Lahamaide", placeId: "ellezelles" },
         { role: "nicole", label: "3 pays reliés à Villers-Cotterêts", place: "Belgique · France · Algérie", placeId: "villers-cotterets", desktopOnly: true },
       ],
@@ -597,7 +797,6 @@
         "oran",
         "tlemcen",
       ],
-      labeledPlaces: ["villers-cotterets", "varennes-les-nevers", "eragny", "ellezelles", "oran", "tlemcen"],
       pastBranches: [
         "g2-father-silly",
         "g2-mother-varennes",
@@ -607,11 +806,59 @@
         "g3-mat-mother-oran",
         "g4-oran-tlemcen",
       ],
-      activeLegs: [
-        { branchId: "g5-eragny-cergy", startU: 0.10, endU: 0.56 },
-        { branchId: "g5-eragny-pontoise", startU: 0.14, endU: 0.60 },
-        { branchId: "g5-eragny-jouy", startU: 0.18, endU: 0.64 },
-        { branchId: "g5-ellezelles-lahamaide", startU: 0.14, endU: 0.62 },
+      phases: { introEnd: 0.40, moveStart: 0.40, moveEnd: 0.66, arriveStart: 0.66 },
+      actors: [],
+      deepRootBranches: [
+        "g5-eragny-cergy",
+        "g5-eragny-pontoise",
+        "g5-eragny-jouy",
+        "g5-ellezelles-lahamaide",
+      ],
+      foyerPairs: [
+        {
+          id: "g5-foyer-ellezelles",
+          placeId: "ellezelles",
+          father: "Nicolas Delabre · J.-B. Cornil",
+          mother: "Élisabeth Lagneau · Donfour",
+          mobileFather: "N. Delabre · J.-B. Cornil",
+          mobileMother: "É. Lagneau · Donfour",
+          dir: "n",
+          mobileDir: "n",
+          emergeStart: 0.06,
+          emergeEnd: 0.16,
+        },
+        {
+          id: "g5-foyer-eragny",
+          placeId: "eragny",
+          father: "Michel Pincebourde · Moreau",
+          mother: "M.-T. Delaisse · M.-J. Petit",
+          mobileFather: "M. Pincebourde · Moreau",
+          mobileMother: "M.-T. Delaisse · Petit",
+          dir: "sw",
+          mobileDir: "sw",
+          emergeStart: 0.14,
+          emergeEnd: 0.24,
+        },
+      ],
+      arrivalCities: [
+        {
+          placeId: "ellezelles",
+          clusterKey: "hainaut",
+          title: "Ellezelles · Lahamaide",
+          sub: "Delabre · Cornil · Lagneau",
+          role: "both",
+          dir: "n",
+          mobileDir: "n",
+        },
+        {
+          placeId: "eragny",
+          clusterKey: "vdo",
+          titleLines: ["Cergy · Pontoise", "Jouy-le-Moutier · Éragny"],
+          sub: "Pincebourde · Delaisse · Petit",
+          role: "both",
+          dir: "sw",
+          mobileDir: "sw",
+        },
       ],
       hearthPlaces: ["oran", "ellezelles", "eragny"],
       deepRootPlaces: ["eragny", "ellezelles"],
@@ -630,7 +877,7 @@
         "jean-baptiste-cornil",
         "jean-baptiste-cornil-pere",
       ],
-      durationMs: 6200,
+      durationMs: 11800,
     },
   ];
 
@@ -653,22 +900,21 @@
   let mapStyleReady = false;
   let mapInitStarted = false;
 
-  let currentStepIdx = 0; // 0..4 (G1..G5-G7)
+  let currentStepIdx = 0; // 0..3 (4 sequences)
   let isPlaying = false;
   let isFreeExplore = false;
   let isCinemaMode = false;
-  let isFolioHiddenInCinema = false;
   let selectedCityId = null;
 
   // Timeline & camera animation state
   let viewW = 900;
-  let viewH = 500;
-  let stepProgress = 1; // 0..1 within active step
+  let viewH = 480;
+  let stepProgress = 1; // 0..1 within active sequence
   let lastFrameTs = 0;
   let rafId = null;
 
   // MapLibre camera state
-  let mlPose = { lon: 3.0906, lat: 49.2533, zoom: 10.8, pitch: 22, bearing: 0 };
+  let mlPose = { lon: 3.0906, lat: 49.2533, zoom: 10.6, pitch: 18, bearing: 0 };
   let crossStepTransition = null; // { fromPose, startTs, durMs }
 
   // Offline SVG Mercator fallback camera state
@@ -699,6 +945,11 @@
     return 1 - Math.pow(1 - x, 3);
   }
 
+  function easeInOutCubic(t) {
+    const x = clamp(t, 0, 1);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  }
+
   function svgEl(tag, attrs = {}) {
     const node = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -706,6 +957,17 @@
       node.setAttribute(k, String(v));
     }
     return node;
+  }
+
+  function getCurrentPhase(step = STEPS[currentStepIdx], u = stepProgress) {
+    const ph = step.phases;
+    if (prefersReducedMotion()) return "arrive";
+    if (u < ph.introEnd) {
+      if (step.index === 1 && u < ph.nicoleEnd) return "intro-nicole";
+      return "intro-parents";
+    }
+    if (u < ph.moveEnd) return "move";
+    return "arrive";
   }
 
   // ==================== SPLINE & GEOMETRY ENGINE ====================
@@ -860,7 +1122,7 @@
     return mercToScreen(m.x, m.y);
   }
 
-  // ==================== MAPLIBRE HERITAGE STYLE (CLEAN, CALM, ZERO BLINKING) ====================
+  // ==================== MAPLIBRE HERITAGE STYLE ====================
 
   function buildHeritageStyle() {
     const excludedBasemapNames = [
@@ -1146,7 +1408,7 @@
           },
           paint: {
             "text-color": "#7c6f60",
-            "text-opacity": 0.38,
+            "text-opacity": 0.36,
             "text-halo-color": "rgba(248, 243, 233, 0.88)",
             "text-halo-width": 1.4,
           },
@@ -1191,120 +1453,94 @@
   }
 
   // ==================== CONTINUOUS MONOTONIC ZOOM-OUT CAMERA TRACKS ====================
+  // Poses indexed 0..4:
+  // 0 = Villers-Cotterêts close-up (start of Seq 1)
+  // 1 = Aisne–Nièvre frame (end of Seq 1 / start of Seq 2)
+  // 2 = Belgium–France–Oran frame (end of Seq 2 / start of Seq 3)
+  // 3 = Belgium–France–Oran–Tlemcen frame (end of Seq 3 / start of Seq 4)
+  // 4 = Grand panoramic 3-country frame (end of Seq 4)
 
-  function getStepRestPose(stepIdx) {
+  function getAnchorPose(anchorIdx) {
     const isMobile = viewW < 520;
-    const isShort = viewH < 465;
+    const isShort = viewH < 430;
     const zShort = isShort ? -0.22 : 0;
 
-    if (stepIdx === 0) {
-      // G1 (1946): serene close-up on Villers-Cotterêts
+    if (anchorIdx === 0) {
       return {
         lon: 3.0906,
         lat: 49.2533,
-        zoom: (isMobile ? 10.2 : 10.9) + zShort,
-        pitch: 18,
+        zoom: (isMobile ? 10.1 : 10.7) + zShort,
+        pitch: 16,
         bearing: 0,
       };
     }
-    if (stepIdx === 1) {
-      // G2 (1913 & 1925): soft zoom-out framing Aisne (Villers-Cotterêts & Silly) -> Nièvre (Varennes-lès-Nevers)
-      // Shifted slightly north/east on mobile so Villers-Cotterêts sits well below the top HUD and left of the zoom stack
+    if (anchorIdx === 1) {
       return {
-        lon: isMobile ? 3.55 : 3.05,
-        lat: isMobile ? 48.35 : 48.20,
-        zoom: (isMobile ? 5.75 : 6.18) + zShort,
-        pitch: 14,
+        lon: isMobile ? 3.15 : 3.08,
+        lat: isMobile ? 48.16 : 48.14,
+        zoom: (isMobile ? 5.80 : 6.18) + zShort,
+        pitch: 12,
         bearing: 0,
       };
     }
-    if (stepIdx === 2) {
-      // G3 (1862–1885): grand continuous zoom-out framing Belgium (Ellezelles) -> France -> Oran
+    if (anchorIdx === 2) {
       return {
-        lon: isMobile ? 2.15 : 1.85,
-        lat: isMobile ? 44.55 : 43.95,
+        lon: isMobile ? 1.85 : 1.75,
+        lat: isMobile ? 43.95 : 43.80,
         zoom: (isMobile ? 3.30 : 3.74) + zShort,
         pitch: 10,
         bearing: 0,
       };
     }
-    if (stepIdx === 3) {
-      // G4 (1821–1862): subtle widening westwards to frame Tlemcen alongside Oran, Éragny & Ellezelles
+    if (anchorIdx === 3) {
       return {
-        lon: isMobile ? 1.85 : 1.50,
-        lat: isMobile ? 44.25 : 43.65,
-        zoom: (isMobile ? 3.22 : 3.64) + zShort,
+        lon: isMobile ? 1.45 : 1.40,
+        lat: isMobile ? 43.65 : 43.55,
+        zoom: (isMobile ? 3.20 : 3.64) + zShort,
         pitch: 8,
         bearing: 0,
       };
     }
-    // G5–G7 (jusque vers 1695): calm stabilized panoramic view across all 3 countries
     return {
-      lon: isMobile ? 1.80 : 1.45,
-      lat: isMobile ? 44.20 : 43.65,
-      zoom: (isMobile ? 3.18 : 3.58) + zShort,
+      lon: isMobile ? 1.42 : 1.38,
+      lat: isMobile ? 43.65 : 43.55,
+      zoom: (isMobile ? 3.16 : 3.58) + zShort,
       pitch: 8,
       bearing: 0,
     };
   }
 
   function evaluateStepCamera(stepIdx, u) {
-    const rest = getStepRestPose(stepIdx);
-    if (stepIdx === 0) {
-      // Gentle calm zoom-out breath within G1
-      const e = easeInOutSine(u);
-      return {
-        lon: rest.lon,
-        lat: rest.lat,
-        zoom: lerp(rest.zoom + 0.35, rest.zoom, e),
-        pitch: lerp(22, rest.pitch, e),
-        bearing: 0,
-      };
+    const step = STEPS[stepIdx];
+    const startPose = getAnchorPose(stepIdx);
+    const endPose = getAnchorPose(stepIdx + 1);
+    const ph = step.phases;
+
+    if (prefersReducedMotion() || u >= ph.moveEnd) {
+      return { ...endPose };
     }
-    if (stepIdx === 1) {
-      // Continuous zoom-out from Valois close-up (where blue split to Silly is crystal clear) down to Aisne-Nièvre!
-      const p0 = getStepRestPose(0);
-      const t = easeInOutSine(clamp(u / 0.72, 0, 1));
-      return {
-        lon: lerp(p0.lon, rest.lon, t),
-        lat: lerp(p0.lat, rest.lat, t),
-        zoom: lerp(p0.zoom - 1.2, rest.zoom, t),
-        pitch: lerp(p0.pitch, rest.pitch, t),
-        bearing: 0,
-      };
+    if (u <= ph.moveStart) {
+      // Calm, rock-steady reading frame during Beat 1 (slow emergence)
+      return { ...startPose };
     }
-    if (stepIdx === 2) {
-      // Continuous smooth zoom-out from Aisne-Nièvre to Belgium -> Oran (zero jump!)
-      const p1 = getStepRestPose(1);
-      const t = easeInOutSine(clamp(u / 0.74, 0, 1));
-      return {
-        lon: lerp(p1.lon, rest.lon, t),
-        lat: lerp(p1.lat, rest.lat, t),
-        zoom: lerp(p1.zoom, rest.zoom, t),
-        pitch: lerp(p1.pitch, rest.pitch, t),
-        bearing: 0,
-      };
-    }
-    if (stepIdx === 3) {
-      const p2 = getStepRestPose(2);
-      const t = easeInOutSine(clamp(u / 0.62, 0, 1));
-      return {
-        lon: lerp(p2.lon, rest.lon, t),
-        lat: lerp(p2.lat, rest.lat, t),
-        zoom: lerp(p2.zoom, rest.zoom, t),
-        pitch: lerp(p2.pitch, rest.pitch, t),
-        bearing: 0,
-      };
-    }
-    const p3 = getStepRestPose(3);
-    const t = easeInOutSine(clamp(u / 0.58, 0, 1));
+    // Smooth zoom-out leads dot flight slightly (easeOutQuart) so departing dots stay 100% inside the frame throughout Beat 2
+    const rawT = clamp((u - ph.moveStart) / Math.max(0.01, ph.moveEnd - ph.moveStart), 0, 1);
+    const camT = 1 - Math.pow(1 - rawT, 3.2);
     return {
-      lon: lerp(p3.lon, rest.lon, t),
-      lat: lerp(p3.lat, rest.lat, t),
-      zoom: lerp(p3.zoom, rest.zoom, t),
-      pitch: lerp(p3.pitch, rest.pitch, t),
+      lon: lerp(startPose.lon, endPose.lon, camT),
+      lat: lerp(startPose.lat, endPose.lat, camT),
+      zoom: lerp(startPose.zoom, endPose.zoom, camT),
+      pitch: lerp(startPose.pitch, endPose.pitch, camT),
       bearing: 0,
     };
+  }
+
+  function getMoveT(step, u) {
+    if (prefersReducedMotion()) return 1;
+    const ph = step.phases;
+    if (u <= ph.moveStart) return 0;
+    if (u >= ph.moveEnd) return 1;
+    return easeInOutCubic((u - ph.moveStart) / Math.max(0.01, ph.moveEnd - ph.moveStart));
   }
 
   // ==================== UPDATE MAPLIBRE GEOJSON SOURCES ====================
@@ -1313,7 +1549,7 @@
     if (!useMapLibre || !map || !mapStyleReady) return;
 
     const step = STEPS[currentStepIdx];
-    const reduced = prefersReducedMotion();
+    const moveT = getMoveT(step, stepProgress);
 
     const pastFeatures = [];
     const activeWake = [];
@@ -1328,44 +1564,44 @@
         type: "Feature",
         properties: {
           color: col.color,
-          width: br.localRoot ? 2.6 : 3.2,
-          opacity: 0.86,
+          width: br.localRoot ? 2.5 : 3.0,
+          opacity: 0.78,
         },
         geometry: { type: "LineString", coordinates: br.coords },
       });
     }
 
-    const activeLegs = isFreeExplore ? [] : step.activeLegs || [];
-    for (const leg of activeLegs) {
-      const br = branchesById.get(leg.branchId);
-      if (!br || !br.coords || br.coords.length < 2) continue;
-      const col = ROLE_COLORS[br.role] || ROLE_COLORS.father;
-      const rawT = reduced ? 1 : clamp((stepProgress - leg.startU) / Math.max(0.01, leg.endU - leg.startU), 0, 1);
-      const legT = reduced ? 1 : easeInOutSine(rawT);
-      if (legT <= 0.005) continue;
+    if (!isFreeExplore && moveT > 0.005) {
+      const activeBranchIds = [
+        ...(step.actors || []).map((a) => a.branchId).filter(Boolean),
+        ...(step.deepRootBranches || []),
+      ];
+      for (const bid of activeBranchIds) {
+        const br = branchesById.get(bid);
+        if (!br || !br.coords || br.coords.length < 2) continue;
+        const col = ROLE_COLORS[br.role] || ROLE_COLORS.father;
+        const sliced = sliceBranchCoords(br, 0, moveT);
+        if (sliced.length < 2) continue;
 
-      const sliced = sliceBranchCoords(br, 0, legT);
-      if (sliced.length < 2) continue;
-
-      activeWake.push({
-        type: "Feature",
-        properties: {
-          color: col.glow,
-          width: br.localRoot ? 7.5 : 9.5,
-          opacity: 0.30,
-        },
-        geometry: { type: "LineString", coordinates: sliced },
-      });
-
-      activeFeatures.push({
-        type: "Feature",
-        properties: {
-          color: col.color,
-          width: br.localRoot ? 3.0 : 3.8,
-          opacity: 0.96,
-        },
-        geometry: { type: "LineString", coordinates: sliced },
-      });
+        activeWake.push({
+          type: "Feature",
+          properties: {
+            color: col.glow,
+            width: br.localRoot ? 7.5 : 9.5,
+            opacity: 0.30,
+          },
+          geometry: { type: "LineString", coordinates: sliced },
+        });
+        activeFeatures.push({
+          type: "Feature",
+          properties: {
+            color: col.color,
+            width: br.localRoot ? 3.0 : 3.8,
+            opacity: 0.96,
+          },
+          geometry: { type: "LineString", coordinates: sliced },
+        });
+      }
     }
 
     const setSrc = (id, features) => {
@@ -1393,7 +1629,6 @@
 
     svg.appendChild(defs);
 
-    // Offline fallback vector basemap (hidden when MapLibre WebGL is active)
     const fallbackRoot = svgEl("g", { id: "carte-fallback-root" });
     fallbackRoot.appendChild(
       svgEl("rect", { id: "carte-sea-rect", class: "carte-sea", x: "0", y: "0", width: "100%", height: "100%" })
@@ -1460,10 +1695,11 @@
     fallbackRoot.appendChild(svgEl("g", { id: "carte-arcs-layer" }));
     svg.appendChild(fallbackRoot);
 
-    // Unified crisp 1:1 screen-space overlay layers (active in BOTH MapLibre & offline SVG modes)
+    // Unified crisp 1:1 screen-space overlay layers
     svg.appendChild(svgEl("g", { id: "carte-waves-layer" }));
     svg.appendChild(svgEl("g", { id: "carte-cities-layer" }));
     svg.appendChild(svgEl("g", { id: "carte-tips-layer" }));
+    svg.appendChild(svgEl("g", { id: "carte-labels-layer" }));
   }
 
   function computeSvgCameraForBounds(bounds) {
@@ -1473,10 +1709,10 @@
     const bh = Math.max(1.2, Math.abs(se.y - nw.y));
 
     const isMobile = viewW < 520;
-    const padLeft = isMobile ? 28 : 56;
-    const padRight = isMobile ? 28 : 56;
-    const padTop = isMobile ? 74 : 68;
-    const padBottom = isMobile ? 42 : 48;
+    const padLeft = isMobile ? 24 : 52;
+    const padRight = isMobile ? 42 : 56;
+    const padTop = isMobile ? 30 : 42;
+    const padBottom = isMobile ? 30 : 42;
 
     const availW = Math.max(120, viewW - padLeft - padRight);
     const availH = Math.max(120, viewH - padTop - padBottom);
@@ -1535,7 +1771,7 @@
     arcsHost.innerHTML = "";
 
     const step = STEPS[currentStepIdx];
-    const reduced = prefersReducedMotion();
+    const moveT = getMoveT(step, stepProgress);
 
     const coordsToPathD = (coords) => {
       if (!coords || coords.length < 2) return "";
@@ -1558,212 +1794,37 @@
           class: "carte-arc-ink",
           d,
           stroke: col.color,
-          "stroke-width": br.localRoot ? "2.4" : "3.1",
-          opacity: "0.86",
+          "stroke-width": br.localRoot ? "2.4" : "3.0",
+          opacity: "0.78",
         })
       );
     }
 
-    for (const leg of isFreeExplore ? [] : step.activeLegs || []) {
-      const br = branchesById.get(leg.branchId);
-      if (!br) continue;
-      const col = ROLE_COLORS[br.role] || ROLE_COLORS.father;
-      const rawT = reduced ? 1 : clamp((stepProgress - leg.startU) / Math.max(0.01, leg.endU - leg.startU), 0, 1);
-      const legT = reduced ? 1 : easeInOutSine(rawT);
-      if (legT <= 0.005) continue;
-      const d = coordsToPathD(sliceBranchCoords(br, 0, legT));
-      if (!d) continue;
-      arcsHost.appendChild(
-        svgEl("path", {
-          class: "carte-arc-ink",
-          d,
-          stroke: col.color,
-          "stroke-width": br.localRoot ? "2.8" : "3.6",
-          opacity: "0.96",
-        })
-      );
-    }
-  }
-
-  // ==================== DISCREET ONE-SHOT ARRIVAL WAVE & QUIET LEADING TIPS (ZERO BLINKING, ZERO FLOATING TEXT) ====================
-
-  function renderWavesAndLeadingTips() {
-    const wavesHost = $("#carte-waves-layer");
-    const tipsHost = $("#carte-tips-layer");
-    if (!wavesHost || !tipsHost) return;
-    wavesHost.innerHTML = "";
-    tipsHost.innerHTML = "";
-
-    const step = STEPS[currentStepIdx];
-    const reduced = prefersReducedMotion();
-    if (isFreeExplore) return;
-
-    // 1. Calm bi-color (blue/red) local hearth rings for Step 4 & Step 5 (static, zero pulsing)
-    const hearthProgress =
-      step.index === 4 ? (reduced ? 1 : easeOutCubic(clamp((stepProgress - 0.20) / 0.45, 0, 1))) : step.index === 5 ? 1 : 0;
-    if (hearthProgress > 0.02 && step.hearthPlaces && step.hearthPlaces.length) {
-      for (const pid of step.hearthPlaces) {
-        const pl = placesById.get(pid);
-        if (!pl) continue;
-        const sp = projectGeoToScreen(pl.lon, pl.lat);
-        if (sp.x < -25 || sp.x > viewW + 25 || sp.y < -25 || sp.y > viewH + 25) continue;
-        const r = lerp(8, 13.5, hearthProgress);
-        const op = (0.82 * hearthProgress).toFixed(2);
-        // Left semicircle: Father (blue)
-        wavesHost.appendChild(
+    if (!isFreeExplore && moveT > 0.005) {
+      const activeBranchIds = [
+        ...(step.actors || []).map((a) => a.branchId).filter(Boolean),
+        ...(step.deepRootBranches || []),
+      ];
+      for (const bid of activeBranchIds) {
+        const br = branchesById.get(bid);
+        if (!br) continue;
+        const col = ROLE_COLORS[br.role] || ROLE_COLORS.father;
+        const d = coordsToPathD(sliceBranchCoords(br, 0, moveT));
+        if (!d) continue;
+        arcsHost.appendChild(
           svgEl("path", {
-            d: `M ${sp.x.toFixed(1)},${(sp.y - r).toFixed(1)} A ${r.toFixed(1)},${r.toFixed(1)} 0 0 0 ${sp.x.toFixed(1)},${(sp.y + r).toFixed(1)}`,
-            fill: "none",
-            stroke: ROLE_COLORS.father.color,
-            "stroke-width": "2.4",
-            "stroke-linecap": "round",
-            opacity: op,
-          })
-        );
-        // Right semicircle: Mother (red)
-        wavesHost.appendChild(
-          svgEl("path", {
-            d: `M ${sp.x.toFixed(1)},${(sp.y - r).toFixed(1)} A ${r.toFixed(1)},${r.toFixed(1)} 0 0 1 ${sp.x.toFixed(1)},${(sp.y + r).toFixed(1)}`,
-            fill: "none",
-            stroke: ROLE_COLORS.mother.color,
-            "stroke-width": "2.4",
-            "stroke-linecap": "round",
-            opacity: op,
+            class: "carte-arc-ink",
+            d,
+            stroke: col.color,
+            "stroke-width": br.localRoot ? "2.8" : "3.6",
+            opacity: "0.96",
           })
         );
       }
     }
-
-    // 2. Subtle calm deep-root fan around Éragny (Oise loop) & Ellezelles (Hainaut) in Step 5
-    if (step.index === 5 && step.deepRootPlaces && step.deepRootPlaces.length) {
-      const rootT = reduced ? 1 : easeOutCubic(clamp((stepProgress - 0.14) / 0.50, 0, 1));
-      if (rootT > 0.02) {
-        const eragnyPt = projectGeoToScreen(placesById.get("eragny").lon, placesById.get("eragny").lat);
-        const cergyPt = projectGeoToScreen(placesById.get("cergy").lon, placesById.get("cergy").lat);
-        const vdoSpread = Math.hypot(eragnyPt.x - cergyPt.x, eragnyPt.y - cergyPt.y);
-
-        // At panoramic zoom, draw crisp miniature root rays extending cleanly outside the hearth ring
-        if (vdoSpread < 16) {
-          const er = placesById.get("eragny");
-          const esp = projectGeoToScreen(er.lon, er.lat);
-          const rays = [
-            { dx: -21, dy: -14, col: ROLE_COLORS.father.color }, // Cergy (bleu)
-            { dx: 12, dy: -21, col: ROLE_COLORS.mother.color }, // Pontoise (rouge)
-            { dx: -20, dy: 15, col: ROLE_COLORS.mother.color }, // Jouy-le-Moutier (rouge)
-          ];
-          for (const ray of rays) {
-            const tx = esp.x + ray.dx * rootT;
-            const ty = esp.y + ray.dy * rootT;
-            wavesHost.appendChild(
-              svgEl("line", {
-                x1: esp.x.toFixed(1),
-                y1: esp.y.toFixed(1),
-                x2: tx.toFixed(1),
-                y2: ty.toFixed(1),
-                stroke: ray.col,
-                "stroke-width": "2.2",
-                "stroke-linecap": "round",
-                opacity: (0.92 * rootT).toFixed(2),
-              })
-            );
-            wavesHost.appendChild(
-              svgEl("circle", {
-                cx: tx.toFixed(1),
-                cy: ty.toFixed(1),
-                r: "3.2",
-                fill: ray.col,
-                stroke: "#fffdf9",
-                "stroke-width": "1.3",
-                opacity: rootT.toFixed(2),
-              })
-            );
-          }
-
-          const el = placesById.get("ellezelles");
-          const elsp = projectGeoToScreen(el.lon, el.lat);
-          const htx = elsp.x + 20 * rootT;
-          const hty = elsp.y + 13 * rootT;
-          wavesHost.appendChild(
-            svgEl("line", {
-              x1: elsp.x.toFixed(1),
-              y1: elsp.y.toFixed(1),
-              x2: htx.toFixed(1),
-              y2: hty.toFixed(1),
-              stroke: ROLE_COLORS.father.color,
-              "stroke-width": "2.2",
-              "stroke-linecap": "round",
-              opacity: (0.92 * rootT).toFixed(2),
-            })
-          );
-          wavesHost.appendChild(
-            svgEl("circle", {
-              cx: htx.toFixed(1),
-              cy: hty.toFixed(1),
-              r: "3.2",
-              fill: ROLE_COLORS.father.color,
-              stroke: "#fffdf9",
-              "stroke-width": "1.3",
-              opacity: rootT.toFixed(2),
-            })
-          );
-        }
-      }
-    }
-
-    if (reduced) return;
-
-    // 3. Quiet leading tip while a branch is actively drawing + AT MOST ONE single discreet arrival wave upon reaching destination
-    const arrivedTargets = new Set();
-    for (const leg of step.activeLegs || []) {
-      const br = branchesById.get(leg.branchId);
-      if (!br || !br.coords) continue;
-      const col = ROLE_COLORS[br.role] || ROLE_COLORS.father;
-
-      const rawT = (stepProgress - leg.startU) / Math.max(0.01, leg.endU - leg.startU);
-      if (rawT > 0 && rawT < 1) {
-        const pt = sampleBranchAtT(br, easeInOutSine(rawT));
-        const sp = projectGeoToScreen(pt.lon, pt.lat);
-        if (sp.x >= -16 && sp.x <= viewW + 16 && sp.y >= -16 && sp.y <= viewH + 16) {
-          tipsHost.appendChild(
-            svgEl("circle", {
-              class: "carte-branch-tip",
-              cx: sp.x.toFixed(1),
-              cy: sp.y.toFixed(1),
-              r: "5.2",
-              fill: col.color,
-              stroke: "#fffdf9",
-              "stroke-width": "2.2",
-            })
-          );
-        }
-      } else if (isPlaying && rawT >= 1) {
-        // Single one-shot discreet wave over 0.14 of timeline, then completely gone (never loops!)
-        const waveT = (stepProgress - leg.endU) / 0.14;
-        if (waveT >= 0 && waveT <= 1 && !arrivedTargets.has(br.to)) {
-          arrivedTargets.add(br.to);
-          const toPl = placesById.get(br.to);
-          if (toPl) {
-            const sp = projectGeoToScreen(toPl.lon, toPl.lat);
-            const r = lerp(7, 22, easeOutCubic(waveT));
-            const op = Math.max(0, (1 - waveT) * 0.55);
-            wavesHost.appendChild(
-              svgEl("circle", {
-                class: "carte-arrival-wave",
-                cx: sp.x.toFixed(1),
-                cy: sp.y.toFixed(1),
-                r: r.toFixed(1),
-                stroke: col.color,
-                "stroke-width": "2.0",
-                opacity: op.toFixed(2),
-              })
-            );
-          }
-        }
-      }
-    }
   }
 
-  // ==================== FIXED, STABLE, NON-OVERLAPPING CITIES & LABELS ====================
+  // ==================== 2D ANTI-COLLISION PLACEMENT ENGINE ====================
 
   function starPath(cx, cy, outerR, innerR) {
     const pts = [];
@@ -1785,81 +1846,163 @@
   }
 
   function getHudExclusionZones() {
+    // Topbar holds odometer & toolbar outside the map! Inside the map we only guard the tiny zoom stack & attribution/scale.
     const isMobile = viewW < 520;
-    return isMobile
-      ? [
-          { x1: 4, y1: 4, x2: 168, y2: 64 },
-          { x1: viewW - 188, y1: 4, x2: viewW - 4, y2: 76 },
-        ]
-      : [
-          { x1: 4, y1: 4, x2: 224, y2: 78 },
-          { x1: viewW - 310, y1: 4, x2: viewW - 4, y2: 84 },
-          { x1: 4, y1: viewH - 46, x2: 132, y2: viewH - 4 },
-        ];
+    const zones = [
+      { x1: viewW - 44, y1: 4, x2: viewW - 4, y2: 74 }, // + / - zoom stack
+      { x1: viewW - 114, y1: viewH - 26, x2: viewW - 4, y2: viewH - 2 }, // MapLibre attribution
+    ];
+    if (!isMobile) {
+      zones.push({ x1: 4, y1: viewH - 44, x2: 132, y2: viewH - 4 }); // Scale bar
+    }
+    return zones;
   }
 
-  function computeFixedLabelRect(sx, sy, boxW, boxH, dir, offset) {
+  function rectForDirection(ax, ay, boxW, boxH, dir, offset) {
     let x1;
     let y1;
-    if (dir === "ne") {
-      x1 = sx + offset;
-      y1 = sy - offset - boxH + 4;
-    } else if (dir === "nw") {
-      x1 = sx - offset - boxW;
-      y1 = sy - offset - boxH + 4;
-    } else if (dir === "se") {
-      x1 = sx + offset;
-      y1 = sy + offset - 4;
-    } else if (dir === "sw") {
-      x1 = sx - offset - boxW;
-      y1 = sy + offset - 4;
+    if (dir === "n") {
+      x1 = ax - boxW / 2;
+      y1 = ay - offset - boxH;
+    } else if (dir === "s") {
+      x1 = ax - boxW / 2;
+      y1 = ay + offset;
     } else if (dir === "e") {
-      x1 = sx + offset;
-      y1 = sy - boxH / 2;
+      x1 = ax + offset;
+      y1 = ay - boxH / 2;
     } else if (dir === "w") {
-      x1 = sx - offset - boxW;
-      y1 = sy - boxH / 2;
-    } else if (dir === "n") {
-      x1 = sx - boxW / 2;
-      y1 = sy - offset - boxH;
+      x1 = ax - offset - boxW;
+      y1 = ay - boxH / 2;
+    } else if (dir === "ne") {
+      x1 = ax + offset;
+      y1 = ay - offset - boxH + 4;
+    } else if (dir === "nw") {
+      x1 = ax - offset - boxW;
+      y1 = ay - offset - boxH + 4;
+    } else if (dir === "se") {
+      x1 = ax + offset;
+      y1 = ay + offset - 4;
     } else {
-      x1 = sx - boxW / 2;
-      y1 = sy + offset;
+      // "sw"
+      x1 = ax - offset - boxW;
+      y1 = ay + offset - 4;
     }
-    // Gentle clamp strictly inside map frame (never flips side!)
     x1 = clamp(x1, 8, Math.max(8, viewW - boxW - 8));
     y1 = clamp(y1, 8, Math.max(8, viewH - boxH - 8));
-    return { x1, y1, x2: x1 + boxW, y2: y1 + boxH };
+    return { x1, y1, x2: x1 + boxW, y2: y1 + boxH, dir };
   }
 
-  function renderCities() {
-    const host = $("#carte-cities-layer");
-    if (!host) return;
-    host.innerHTML = "";
+  const DIR_FALLBACKS = {
+    n: ["n", "nw", "ne", "w", "e", "s", "sw", "se"],
+    s: ["s", "sw", "se", "w", "e", "n", "nw", "ne"],
+    e: ["e", "ne", "se", "n", "s", "w", "nw", "sw"],
+    w: ["w", "nw", "sw", "n", "s", "e", "ne", "se"],
+    ne: ["ne", "n", "e", "nw", "se", "s", "w", "sw"],
+    nw: ["nw", "n", "w", "ne", "sw", "s", "e", "se"],
+    se: ["se", "s", "e", "ne", "sw", "n", "w", "nw"],
+    sw: ["sw", "s", "w", "nw", "se", "n", "e", "ne"],
+  };
+
+  function placeNonOverlappingBox(ax, ay, boxW, boxH, preferredDir, baseOffset, placedBoxes, activeDots) {
+    const dirs = DIR_FALLBACKS[preferredDir] || DIR_FALLBACKS.e;
+    const offsets = [baseOffset, baseOffset + 12, baseOffset + 24];
+
+    const dotPenalty = (rect) => {
+      let score = 0;
+      for (const d of activeDots || []) {
+        if (d.x >= rect.x1 - 5 && d.x <= rect.x2 + 5 && d.y >= rect.y1 - 5 && d.y <= rect.y2 + 5) {
+          score += 1;
+        }
+      }
+      return score;
+    };
+
+    let bestNoOverlap = null;
+    let bestNoOverlapPenalty = Infinity;
+
+    for (const dist of offsets) {
+      for (const dir of dirs) {
+        const rect = rectForDirection(ax, ay, boxW, boxH, dir, dist);
+        if (placedBoxes.some((b) => boxesOverlap(rect, b, 5))) continue;
+        const pen = dotPenalty(rect);
+        if (pen === 0) return rect;
+        if (pen < bestNoOverlapPenalty) {
+          bestNoOverlapPenalty = pen;
+          bestNoOverlap = rect;
+        }
+      }
+      if (bestNoOverlap) return bestNoOverlap;
+    }
+
+    // Fallback vertical/horizontal search around anchor to guarantee zero overlap even on dense narrow screens
+    const base = rectForDirection(ax, ay, boxW, boxH, preferredDir, baseOffset);
+    for (let step = 12; step <= 140; step += 12) {
+      for (const [dx, dy] of [
+        [0, -step],
+        [0, step],
+        [-step, 0],
+        [step, 0],
+        [-step, -step],
+        [step, -step],
+        [-step, step],
+        [step, step],
+      ]) {
+        const x1 = clamp(base.x1 + dx, 8, Math.max(8, viewW - boxW - 8));
+        const y1 = clamp(base.y1 + dy, 8, Math.max(8, viewH - boxH - 8));
+        const cand = { x1, y1, x2: x1 + boxW, y2: y1 + boxH, dir: preferredDir };
+        if (!placedBoxes.some((b) => boxesOverlap(cand, b, 4))) {
+          return cand;
+        }
+      }
+    }
+    return base;
+  }
+
+  function appendLeaderIfFar(host, ax, ay, rect, color, opacity = 0.72) {
+    const cx = clamp(ax, rect.x1, rect.x2);
+    const cy = clamp(ay, rect.y1, rect.y2);
+    const dist = Math.hypot(cx - ax, cy - ay);
+    if (dist < 14) return;
+    host.appendChild(
+      svgEl("line", {
+        class: "carte-leader-line",
+        x1: ax.toFixed(1),
+        y1: ay.toFixed(1),
+        x2: cx.toFixed(1),
+        y2: cy.toFixed(1),
+        stroke: color || "#6b563c",
+        opacity: opacity.toFixed(2),
+      })
+    );
+  }
+
+  function measureTextWidth(text, fontSize, isBold = true) {
+    const factor = isBold ? 0.56 : 0.52;
+    return Math.ceil(String(text || "").length * fontSize * factor);
+  }
+
+  // ==================== 3-BEAT CHOREOGRAPHY: WAVES, HEARTHS, DOTS & LABELS ====================
+
+  function renderWavesHearthsAndActors() {
+    const wavesHost = $("#carte-waves-layer");
+    const citiesHost = $("#carte-cities-layer");
+    const tipsHost = $("#carte-tips-layer");
+    const labelsHost = $("#carte-labels-layer");
+    if (!wavesHost || !citiesHost || !tipsHost || !labelsHost) return;
+
+    wavesHost.innerHTML = "";
+    citiesHost.innerHTML = "";
+    tipsHost.innerHTML = "";
+    labelsHost.innerHTML = "";
 
     const step = STEPS[currentStepIdx];
     const reduced = prefersReducedMotion();
     const compactMode = viewW < 520;
+    const ph = step.phases;
+    const moveT = getMoveT(step, stepProgress);
+    const arrived = reduced || stepProgress >= ph.arriveStart;
 
-    // Determine which destination cities have arrived during the current step
-    const arrivedByStep = new Set();
-    for (const leg of step.activeLegs || []) {
-      const br = branchesById.get(leg.branchId);
-      if (!br) continue;
-      if (reduced || stepProgress >= leg.endU - 0.04) {
-        arrivedByStep.add(br.to);
-      }
-    }
-    const activeTargetSet = new Set((step.activeLegs || []).map((l) => branchesById.get(l.branchId)?.to).filter(Boolean));
-
-    const visibleIds = new Set(isFreeExplore ? PLACES.map((p) => p.id) : step.visiblePlaces || []);
-    const labeledIds = new Set(isFreeExplore ? PLACES.map((p) => p.id) : step.labeledPlaces || []);
-
-    // Measure local cluster pixel spreads (used only to reveal dense cluster villages when zoomed in)
-    const villersPt = projectGeoToScreen(placesById.get("villers-cotterets").lon, placesById.get("villers-cotterets").lat);
-    const sillyPt = projectGeoToScreen(placesById.get("silly-la-poterie").lon, placesById.get("silly-la-poterie").lat);
-    const valoisSpreadPx = Math.hypot(villersPt.x - sillyPt.x, villersPt.y - sillyPt.y);
-
+    // Measure local cluster spreads
     const eragnyPt = projectGeoToScreen(placesById.get("eragny").lon, placesById.get("eragny").lat);
     const pontoisePt = projectGeoToScreen(placesById.get("pontoise").lon, placesById.get("pontoise").lat);
     const vdoSpreadPx = Math.hypot(eragnyPt.x - pontoisePt.x, eragnyPt.y - pontoisePt.y);
@@ -1868,25 +2011,134 @@
     const lahaPt = projectGeoToScreen(placesById.get("lahamaide").lon, placesById.get("lahamaide").lat);
     const hainautSpreadPx = Math.hypot(ellezPt.x - lahaPt.x, ellezPt.y - lahaPt.y);
 
+    // 1. Calm bi-color (blue/red) local hearth rings for Seq 3 & Seq 4
+    if (!isFreeExplore && step.hearthPlaces && step.hearthPlaces.length) {
+      const hearthProgress =
+        step.index === 3 ? (reduced ? 1 : moveT) : step.index === 4 ? 1 : 0;
+      if (hearthProgress > 0.02) {
+        for (const pid of step.hearthPlaces) {
+          const pl = placesById.get(pid);
+          if (!pl) continue;
+          const sp = projectGeoToScreen(pl.lon, pl.lat);
+          if (sp.x < -25 || sp.x > viewW + 25 || sp.y < -25 || sp.y > viewH + 25) continue;
+          const r = lerp(8, 13.5, hearthProgress);
+          const op = (0.82 * hearthProgress).toFixed(2);
+          wavesHost.appendChild(
+            svgEl("path", {
+              d: `M ${sp.x.toFixed(1)},${(sp.y - r).toFixed(1)} A ${r.toFixed(1)},${r.toFixed(1)} 0 0 0 ${sp.x.toFixed(1)},${(sp.y + r).toFixed(1)}`,
+              fill: "none",
+              stroke: ROLE_COLORS.father.color,
+              "stroke-width": "2.4",
+              "stroke-linecap": "round",
+              opacity: op,
+            })
+          );
+          wavesHost.appendChild(
+            svgEl("path", {
+              d: `M ${sp.x.toFixed(1)},${(sp.y - r).toFixed(1)} A ${r.toFixed(1)},${r.toFixed(1)} 0 0 1 ${sp.x.toFixed(1)},${(sp.y + r).toFixed(1)}`,
+              fill: "none",
+              stroke: ROLE_COLORS.mother.color,
+              "stroke-width": "2.4",
+              "stroke-linecap": "round",
+              opacity: op,
+            })
+          );
+        }
+      }
+    }
+
+    // 2. Seq 4 panoramic deep-root fan around Éragny (Cergy, Pontoise, Jouy) & Ellezelles (Lahamaide)
+    if (!isFreeExplore && step.index === 4 && moveT > 0.01 && vdoSpreadPx < 16) {
+      const er = placesById.get("eragny");
+      const esp = projectGeoToScreen(er.lon, er.lat);
+      const rays = [
+        { dx: -24, dy: -16, col: ROLE_COLORS.father.color }, // Cergy (bleu)
+        { dx: 14, dy: -24, col: ROLE_COLORS.mother.color }, // Pontoise (rouge)
+        { dx: -23, dy: 17, col: ROLE_COLORS.mother.color }, // Jouy-le-Moutier (rouge)
+      ];
+      for (const ray of rays) {
+        const tx = esp.x + ray.dx * moveT;
+        const ty = esp.y + ray.dy * moveT;
+        wavesHost.appendChild(
+          svgEl("line", {
+            x1: esp.x.toFixed(1),
+            y1: esp.y.toFixed(1),
+            x2: tx.toFixed(1),
+            y2: ty.toFixed(1),
+            stroke: ray.col,
+            "stroke-width": "2.4",
+            "stroke-linecap": "round",
+            opacity: (0.94 * moveT).toFixed(2),
+          })
+        );
+        tipsHost.appendChild(
+          svgEl("circle", {
+            cx: tx.toFixed(1),
+            cy: ty.toFixed(1),
+            r: moveT < 1 ? "4.6" : "3.6",
+            fill: ray.col,
+            stroke: "#fffdf9",
+            "stroke-width": "1.6",
+            opacity: moveT.toFixed(2),
+          })
+        );
+      }
+
+      const el = placesById.get("ellezelles");
+      const elsp = projectGeoToScreen(el.lon, el.lat);
+      const htx = elsp.x + 23 * moveT;
+      const hty = elsp.y + 15 * moveT;
+      wavesHost.appendChild(
+        svgEl("line", {
+          x1: elsp.x.toFixed(1),
+          y1: elsp.y.toFixed(1),
+          x2: htx.toFixed(1),
+          y2: hty.toFixed(1),
+          stroke: ROLE_COLORS.father.color,
+          "stroke-width": "2.4",
+          "stroke-linecap": "round",
+          opacity: (0.94 * moveT).toFixed(2),
+        })
+      );
+      tipsHost.appendChild(
+        svgEl("circle", {
+          cx: htx.toFixed(1),
+          cy: hty.toFixed(1),
+          r: moveT < 1 ? "4.6" : "3.6",
+          fill: ROLE_COLORS.father.color,
+          stroke: "#fffdf9",
+          "stroke-width": "1.6",
+          opacity: moveT.toFixed(2),
+        })
+      );
+    }
+
+    // 3. Render clickable city dots / Nicole gold star
+    const activeTargetSet = new Set([
+      ...(step.actors || []).map((a) => a.toPlace),
+      ...(step.deepRootBranches || []).map((bid) => branchesById.get(bid)?.to).filter(Boolean),
+    ]);
+    const visibleIds = new Set(isFreeExplore ? PLACES.map((p) => p.id) : step.visiblePlaces || []);
+
     const visibleItems = [];
+    const activeDots = [];
+
     for (const pl of PLACES) {
       if (!visibleIds.has(pl.id)) continue;
-      if (!isFreeExplore && activeTargetSet.has(pl.id) && !arrivedByStep.has(pl.id)) continue;
+      if (!isFreeExplore && activeTargetSet.has(pl.id) && !arrived) continue;
       const sp = projectGeoToScreen(pl.lon, pl.lat);
       if (sp.x < -14 || sp.x > viewW + 14 || sp.y < -14 || sp.y > viewH + 14) continue;
       visibleItems.push({ pl, sx: sp.x, sy: sp.y });
+      activeDots.push({ x: sp.x, y: sp.y });
     }
 
-    // 1. Render clickable city dots / Nicole gold star
     for (const { pl, sx, sy } of visibleItems) {
-      // Hide sub-cluster dots when they are stacked within < 6px of their hub at panoramic zoom
       if (!isFreeExplore) {
         if ((pl.id === "cergy" || pl.id === "pontoise" || pl.id === "jouy-le-moutier") && vdoSpreadPx < 16) continue;
         if (pl.id === "lahamaide" && hainautSpreadPx < 14) continue;
       }
 
       const roleCol = ROLE_COLORS[pl.role] || ROLE_COLORS.father;
-
       const g = svgEl("g", {
         class: "carte-city-node",
         role: "button",
@@ -1906,7 +2158,6 @@
       );
 
       if (pl.isNicole) {
-        // Calm golden medallion star for Nicole (1946) — ZERO pulsing!
         g.appendChild(
           svgEl("circle", {
             cx: sx.toFixed(1),
@@ -1924,16 +2175,8 @@
           })
         );
       } else if (pl.id === "oran") {
-        // Bi-color blue/red split dot for Oran (Élie Serfati + Djohar Bentata)
         const r = 6.2;
-        g.appendChild(
-          svgEl("circle", {
-            cx: sx.toFixed(1),
-            cy: sy.toFixed(1),
-            r: String(r + 1.8),
-            fill: "#fffdf9",
-          })
-        );
+        g.appendChild(svgEl("circle", { cx: sx.toFixed(1), cy: sy.toFixed(1), r: String(r + 1.8), fill: "#fffdf9" }));
         g.appendChild(
           svgEl("path", {
             d: `M ${sx.toFixed(1)},${(sy - r).toFixed(1)} A ${r},${r} 0 0 0 ${sx.toFixed(1)},${(sy + r).toFixed(1)} Z`,
@@ -1972,13 +2215,574 @@
         }
       });
 
-      host.appendChild(g);
+      citiesHost.appendChild(g);
     }
 
-    // 2. Render clean, FIXED, non-overlapping city name labels (ZERO date ranges, ZERO dynamic side-flipping)
+    // 4. One-shot discreet arrival wave when points reach their birthplaces (Beat 3 start)
+    if (!isFreeExplore && !reduced && isPlaying && stepProgress >= ph.arriveStart) {
+      const waveT = (stepProgress - ph.arriveStart) / 0.12;
+      if (waveT >= 0 && waveT <= 1) {
+        const waved = new Set();
+        for (const ac of step.arrivalCities || []) {
+          if (waved.has(ac.placeId)) continue;
+          waved.add(ac.placeId);
+          const pl = placesById.get(ac.placeId);
+          if (!pl) continue;
+          const sp = projectGeoToScreen(pl.lon, pl.lat);
+          const col = ROLE_COLORS[ac.role] || ROLE_COLORS.both;
+          wavesHost.appendChild(
+            svgEl("circle", {
+              class: "carte-arrival-wave",
+              cx: sp.x.toFixed(1),
+              cy: sp.y.toFixed(1),
+              r: lerp(7, 23, easeOutCubic(waveT)).toFixed(1),
+              stroke: col.color,
+              "stroke-width": "2.2",
+              opacity: Math.max(0, (1 - waveT) * 0.6).toFixed(2),
+            })
+          );
+        }
+      }
+    }
+
+    // 5. Render labels according to Free Explore OR the 3-beat choreography!
     const placedBoxes = [...getHudExclusionZones()];
 
-    // Priority order: Nicole first, then key landmarks
+    if (isFreeExplore) {
+      renderFreeExploreLabels(labelsHost, visibleItems, placedBoxes, activeDots, vdoSpreadPx, hainautSpreadPx, compactMode);
+      return;
+    }
+
+    const phase = getCurrentPhase(step, stepProgress);
+
+    // ----- BEAT 1 (SLOW) & BEAT 2 (BRISK): EMERGING / MOVING BLUE & RED POINTS + NAMES -----
+    if (!reduced && (phase === "intro-nicole" || phase === "intro-parents" || phase === "move")) {
+      // Sequence 1 Beat 1: Villers-Cotterêts + Nicole Moreau stays clearly displayed during Beat 1, fading out cleanly at Beat 2 start
+      if (step.index === 1) {
+        const nicoleFade =
+          phase === "move"
+            ? 1 - clamp((stepProgress - ph.moveStart) / 0.06, 0, 1)
+            : 1;
+        if (nicoleFade > 0.02) {
+          const vPl = placesById.get("villers-cotterets");
+          const vsp = projectGeoToScreen(vPl.lon, vPl.lat);
+          renderCityCardLabel(
+            labelsHost,
+            {
+              placeId: "villers-cotterets",
+              titleLines: ["Villers-Cotterêts"],
+              sub: "Nicole Moreau",
+              role: "nicole",
+              isNicole: true,
+              preferredDir: "n",
+              ax: vsp.x,
+              ay: vsp.y,
+              offset: 18,
+              opacity: nicoleFade,
+              clickable: true,
+            },
+            placedBoxes,
+            activeDots,
+            compactMode
+          );
+        }
+      }
+
+      // Active moving actors (blue father & red mother points with names)
+      const actorRenderQueue = [];
+      for (const actor of step.actors || []) {
+        const emergeT = clamp(
+          (stepProgress - actor.emergeStart) / Math.max(0.01, actor.emergeEnd - actor.emergeStart),
+          0,
+          1
+        );
+        if (emergeT <= 0.01) continue;
+
+        const br = branchesById.get(actor.branchId);
+        const fromPl = placesById.get(actor.fromPlace);
+        if (!br || !fromPl) continue;
+
+        const fromSp = projectGeoToScreen(fromPl.lon, fromPl.lat);
+        let ax;
+        let ay;
+        let dotScale = easeOutCubic(emergeT);
+
+        if (moveT <= 0.001) {
+          // Beat 1 (slow): point emerges gently from origin dot with subtle connecting stem
+          const e = easeOutCubic(emergeT);
+          const ox = actor.emergeOffset[0] * (compactMode ? 0.88 : 1.05);
+          const oy = actor.emergeOffset[1] * (compactMode ? 0.88 : 1.05);
+          ax = fromSp.x + ox * e;
+          ay = fromSp.y + oy * e;
+
+          const col = ROLE_COLORS[actor.role] || ROLE_COLORS.father;
+          wavesHost.appendChild(
+            svgEl("line", {
+              x1: fromSp.x.toFixed(1),
+              y1: fromSp.y.toFixed(1),
+              x2: ax.toFixed(1),
+              y2: ay.toFixed(1),
+              stroke: col.color,
+              "stroke-width": "2.0",
+              "stroke-linecap": "round",
+              opacity: (0.7 * e).toFixed(2),
+            })
+          );
+        } else {
+          // Beat 2 (brisk): smoothly blend out emergence offset into exact branch curve position
+          const branchPt = sampleBranchAtT(br, moveT);
+          const bsp = projectGeoToScreen(branchPt.lon, branchPt.lat);
+          const blendOut = 1 - easeOutCubic(clamp(moveT / 0.18, 0, 1));
+          const ox = actor.emergeOffset[0] * (compactMode ? 0.88 : 1.05) * blendOut;
+          const oy = actor.emergeOffset[1] * (compactMode ? 0.88 : 1.05) * blendOut;
+          ax = bsp.x + ox;
+          ay = bsp.y + oy;
+        }
+
+        const col = ROLE_COLORS[actor.role] || ROLE_COLORS.father;
+        const r = (compactMode ? 5.6 : 6.2) * dotScale;
+        tipsHost.appendChild(
+          svgEl("circle", {
+            class: "carte-branch-tip",
+            "data-actor-id": actor.id,
+            cx: ax.toFixed(1),
+            cy: ay.toFixed(1),
+            r: r.toFixed(1),
+            fill: col.color,
+            stroke: "#fffdf9",
+            "stroke-width": "2.3",
+            opacity: emergeT.toFixed(2),
+          })
+        );
+        activeDots.push({ x: ax, y: ay });
+
+        // Softly fade person moving pill right at the very end of Beat 2 so Beat 3 arrival city card takes over seamlessly
+        const labelFade =
+          phase === "move" && moveT > 0.86
+            ? 1 - clamp((moveT - 0.86) / 0.14, 0, 1)
+            : emergeT;
+
+        if (labelFade > 0.04) {
+          actorRenderQueue.push({
+            actor,
+            ax,
+            ay,
+            opacity: labelFade,
+            dir: phase === "move" ? actor.moveDir || actor.emergeDir : actor.emergeDir,
+          });
+        }
+      }
+
+      for (const item of actorRenderQueue) {
+        const text = compactMode ? item.actor.shortName || item.actor.name : item.actor.name;
+        renderPersonPillLabel(
+          labelsHost,
+          {
+            id: item.actor.id,
+            role: item.actor.role,
+            text,
+            ax: item.ax,
+            ay: item.ay,
+            preferredDir: item.dir,
+            opacity: item.opacity,
+            personId: item.actor.personId,
+          },
+          placedBoxes,
+          activeDots,
+          compactMode
+        );
+      }
+
+      // Local foyer bi-color pairs (Seq 3 & Seq 4: emerging blue father + red mother dots around shared hubs)
+      for (const fp of step.foyerPairs || []) {
+        const emergeT = clamp(
+          (stepProgress - fp.emergeStart) / Math.max(0.01, fp.emergeEnd - fp.emergeStart),
+          0,
+          1
+        );
+        if (emergeT <= 0.01) continue;
+        const pl = placesById.get(fp.placeId);
+        if (!pl) continue;
+        const sp = projectGeoToScreen(pl.lon, pl.lat);
+        const e = easeOutCubic(emergeT);
+
+        // Draw emerging blue (left) & red (right) dots beside the hub during Beat 1
+        if (phase !== "move") {
+          const sep = 10 * e;
+          tipsHost.appendChild(
+            svgEl("circle", {
+              class: "carte-branch-tip",
+              cx: (sp.x - sep).toFixed(1),
+              cy: sp.y.toFixed(1),
+              r: (4.6 * e).toFixed(1),
+              fill: ROLE_COLORS.father.color,
+              stroke: "#fffdf9",
+              "stroke-width": "1.8",
+              opacity: e.toFixed(2),
+            })
+          );
+          tipsHost.appendChild(
+            svgEl("circle", {
+              class: "carte-branch-tip",
+              cx: (sp.x + sep).toFixed(1),
+              cy: sp.y.toFixed(1),
+              r: (4.6 * e).toFixed(1),
+              fill: ROLE_COLORS.mother.color,
+              stroke: "#fffdf9",
+              "stroke-width": "1.8",
+              opacity: e.toFixed(2),
+            })
+          );
+        }
+
+        const labelFade =
+          phase === "move" && moveT > 0.78
+            ? 1 - clamp((moveT - 0.78) / 0.22, 0, 1)
+            : e;
+        if (labelFade <= 0.04) continue;
+
+        renderFoyerDuoLabel(
+          labelsHost,
+          {
+            id: fp.id,
+            placeId: fp.placeId,
+            fatherText: compactMode && fp.mobileFather ? fp.mobileFather : fp.father,
+            motherText: compactMode && fp.mobileMother ? fp.mobileMother : fp.mother,
+            ax: sp.x,
+            ay: sp.y,
+            preferredDir: compactMode ? fp.mobileDir || fp.dir : fp.dir,
+            opacity: labelFade,
+          },
+          placedBoxes,
+          activeDots,
+          compactMode
+        );
+      }
+
+      return;
+    }
+
+    // ----- BEAT 3 (SLOW — ARRIVAL READING): ONLY THIS SEQUENCE'S ARRIVAL CITY LABELS -----
+    const arriveFade = reduced
+      ? 1
+      : easeOutCubic(clamp((stepProgress - ph.arriveStart) / 0.09, 0, 1));
+
+    // In Seq 4, if zoomed in closely, reveal individual village arrival labels instead of grouped cluster cards
+    if (step.index === 4 && (vdoSpreadPx >= 36 || hainautSpreadPx >= 34)) {
+      const zoomedArrivals = [];
+      if (hainautSpreadPx >= 34) {
+        zoomedArrivals.push(
+          { placeId: "ellezelles", title: "Ellezelles", sub: "Cornil · Lagneau", role: "mother", dir: "nw", mobileDir: "nw" },
+          { placeId: "lahamaide", title: "Lahamaide", sub: "Delabre", role: "father", dir: "se", mobileDir: "se" }
+        );
+      } else {
+        zoomedArrivals.push(step.arrivalCities[0]);
+      }
+      if (vdoSpreadPx >= 36) {
+        zoomedArrivals.push(
+          { placeId: "eragny", title: "Éragny-sur-Oise", sub: "Moreau · Trou", role: "father", dir: "se", mobileDir: "se" },
+          { placeId: "cergy", title: "Cergy", sub: "Pincebourde", role: "father", dir: "nw", mobileDir: "nw" },
+          { placeId: "pontoise", title: "Pontoise", sub: "Delaisse", role: "mother", dir: "ne", mobileDir: "ne" },
+          { placeId: "jouy-le-moutier", title: "Jouy-le-Moutier", sub: "Petit · Naftel", role: "both", dir: "sw", mobileDir: "sw" }
+        );
+      } else {
+        zoomedArrivals.push(step.arrivalCities[1]);
+      }
+      for (const ac of zoomedArrivals) {
+        const pl = placesById.get(ac.placeId);
+        if (!pl) continue;
+        const sp = projectGeoToScreen(pl.lon, pl.lat);
+        renderCityCardLabel(
+          labelsHost,
+          {
+            placeId: ac.placeId,
+            titleLines: ac.titleLines || [ac.title],
+            sub: compactMode && ac.mobileSub ? ac.mobileSub : ac.sub,
+            role: ac.role,
+            preferredDir: compactMode ? ac.mobileDir || ac.dir : ac.dir,
+            ax: sp.x,
+            ay: sp.y,
+            offset: 13,
+            opacity: arriveFade,
+            clickable: true,
+          },
+          placedBoxes,
+          activeDots,
+          compactMode
+        );
+      }
+      return;
+    }
+
+    for (const ac of step.arrivalCities || []) {
+      const pl = placesById.get(ac.placeId);
+      if (!pl) continue;
+      const sp = projectGeoToScreen(pl.lon, pl.lat);
+      if (sp.x < -14 || sp.x > viewW + 14 || sp.y < -14 || sp.y > viewH + 14) continue;
+      renderCityCardLabel(
+        labelsHost,
+        {
+          placeId: ac.placeId,
+          titleLines: ac.titleLines || [ac.title],
+          sub: compactMode && ac.mobileSub ? ac.mobileSub : ac.sub,
+          role: ac.role,
+          preferredDir: compactMode ? ac.mobileDir || ac.dir : ac.dir,
+          ax: sp.x,
+          ay: sp.y,
+          offset: 13,
+          opacity: arriveFade,
+          clickable: true,
+        },
+        placedBoxes,
+        activeDots,
+        compactMode
+      );
+    }
+  }
+
+  function renderPersonPillLabel(host, cfg, placedBoxes, activeDots, compactMode) {
+    const fontSize = compactMode ? 11.2 : 12.2;
+    const textW = measureTextWidth(cfg.text, fontSize, true);
+    const boxW = Math.min(compactMode ? 156 : 210, textW + 24);
+    const boxH = compactMode ? 23 : 25;
+
+    const rect = placeNonOverlappingBox(
+      cfg.ax,
+      cfg.ay,
+      boxW,
+      boxH,
+      cfg.preferredDir || "e",
+      11,
+      placedBoxes,
+      activeDots
+    );
+    placedBoxes.push(rect);
+
+    const col = ROLE_COLORS[cfg.role] || ROLE_COLORS.father;
+    appendLeaderIfFar(host, cfg.ax, cfg.ay, rect, col.color, cfg.opacity * 0.65);
+
+    const g = svgEl("g", {
+      class: "carte-person-label-group",
+      "data-actor-label": cfg.id,
+      opacity: cfg.opacity.toFixed(2),
+      style: cfg.personId ? "cursor:pointer;" : "",
+    });
+
+    g.appendChild(
+      svgEl("rect", {
+        class: `carte-person-label-bg is-${cfg.role}`,
+        x: rect.x1.toFixed(1),
+        y: rect.y1.toFixed(1),
+        width: boxW.toFixed(1),
+        height: boxH.toFixed(1),
+      })
+    );
+
+    g.appendChild(
+      svgEl("circle", {
+        cx: (rect.x1 + 9.5).toFixed(1),
+        cy: (rect.y1 + boxH / 2).toFixed(1),
+        r: "3.4",
+        fill: col.color,
+      })
+    );
+
+    const tNode = svgEl("text", {
+      class: `carte-person-label-text is-${cfg.role}`,
+      x: (rect.x1 + 17).toFixed(1),
+      y: (rect.y1 + (compactMode ? 15.2 : 16.6)).toFixed(1),
+      "font-size": String(fontSize),
+    });
+    tNode.textContent = cfg.text;
+    g.appendChild(tNode);
+
+    if (cfg.personId) {
+      g.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (openPersonDialogFn) openPersonDialogFn(cfg.personId);
+      });
+    }
+
+    host.appendChild(g);
+  }
+
+  function renderFoyerDuoLabel(host, cfg, placedBoxes, activeDots, compactMode) {
+    const fontSize = compactMode ? 10.6 : 11.6;
+    const wF = measureTextWidth(cfg.fatherText, fontSize, true);
+    const wM = measureTextWidth(cfg.motherText, fontSize, true);
+    const boxW = Math.min(compactMode ? 176 : 238, Math.max(wF, wM) + 25);
+    const lineH = compactMode ? 14 : 16;
+    const boxH = lineH * 2 + 10;
+
+    const rect = placeNonOverlappingBox(
+      cfg.ax,
+      cfg.ay,
+      boxW,
+      boxH,
+      cfg.preferredDir || "n",
+      15,
+      placedBoxes,
+      activeDots
+    );
+    placedBoxes.push(rect);
+
+    appendLeaderIfFar(host, cfg.ax, cfg.ay, rect, "#8d7248", cfg.opacity * 0.65);
+
+    const g = svgEl("g", {
+      class: "carte-person-label-group carte-foyer-label-group",
+      "data-foyer-label": cfg.id,
+      opacity: cfg.opacity.toFixed(2),
+      style: "cursor:pointer;",
+    });
+
+    g.appendChild(
+      svgEl("rect", {
+        class: "carte-person-label-bg is-both",
+        x: rect.x1.toFixed(1),
+        y: rect.y1.toFixed(1),
+        width: boxW.toFixed(1),
+        height: boxH.toFixed(1),
+      })
+    );
+
+    // Line 1: Father (blue)
+    const y1 = rect.y1 + 5 + lineH * 0.74;
+    g.appendChild(
+      svgEl("circle", {
+        cx: (rect.x1 + 9.5).toFixed(1),
+        cy: (y1 - 3.3).toFixed(1),
+        r: "3.1",
+        fill: ROLE_COLORS.father.color,
+      })
+    );
+    const tF = svgEl("text", {
+      class: "carte-person-label-text is-father",
+      x: (rect.x1 + 17).toFixed(1),
+      y: y1.toFixed(1),
+      "font-size": String(fontSize),
+    });
+    tF.textContent = cfg.fatherText;
+    g.appendChild(tF);
+
+    // Line 2: Mother (red)
+    const y2 = y1 + lineH;
+    g.appendChild(
+      svgEl("circle", {
+        cx: (rect.x1 + 9.5).toFixed(1),
+        cy: (y2 - 3.3).toFixed(1),
+        r: "3.1",
+        fill: ROLE_COLORS.mother.color,
+      })
+    );
+    const tM = svgEl("text", {
+      class: "carte-person-label-text is-mother",
+      x: (rect.x1 + 17).toFixed(1),
+      y: y2.toFixed(1),
+      "font-size": String(fontSize),
+    });
+    tM.textContent = cfg.motherText;
+    g.appendChild(tM);
+
+    g.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openCityCard(cfg.placeId);
+    });
+
+    host.appendChild(g);
+  }
+
+  function renderCityCardLabel(host, cfg, placedBoxes, activeDots, compactMode) {
+    const titleLines = cfg.titleLines || [];
+    const titleSize = cfg.isNicole ? (compactMode ? 12.6 : 13.8) : compactMode ? 11.8 : 12.8;
+    const subSize = compactMode ? 10.0 : 10.8;
+
+    let maxLineW = 0;
+    for (const line of titleLines) {
+      maxLineW = Math.max(maxLineW, measureTextWidth(line, titleSize, true));
+    }
+    if (cfg.sub) {
+      maxLineW = Math.max(maxLineW, measureTextWidth(cfg.sub, subSize, false));
+    }
+    const boxW = Math.min(compactMode ? 186 : 246, maxLineW + 18);
+    const titleLineH = compactMode ? 14.5 : 16;
+    const subH = cfg.sub ? (compactMode ? 13 : 14.5) : 0;
+    const boxH = Math.ceil(titleLines.length * titleLineH + subH + 10);
+
+    const rect = placeNonOverlappingBox(
+      cfg.ax,
+      cfg.ay,
+      boxW,
+      boxH,
+      cfg.preferredDir || "e",
+      cfg.offset || 13,
+      placedBoxes,
+      activeDots
+    );
+    placedBoxes.push(rect);
+
+    const col = ROLE_COLORS[cfg.role] || ROLE_COLORS.both;
+    appendLeaderIfFar(host, cfg.ax, cfg.ay, rect, col.color, (cfg.opacity ?? 1) * 0.72);
+
+    const g = svgEl("g", {
+      class: "carte-city-label-group",
+      "data-label-place": cfg.placeId,
+      "data-anchor-dir": rect.dir || cfg.preferredDir || "e",
+      opacity: (cfg.opacity ?? 1).toFixed(2),
+      style: cfg.clickable ? "cursor:pointer;" : "",
+    });
+
+    const roleCls = cfg.isNicole ? "is-nicole" : cfg.role ? `is-${cfg.role}` : "";
+    g.appendChild(
+      svgEl("rect", {
+        class: `carte-city-label-bg ${roleCls}`.trim(),
+        x: rect.x1.toFixed(1),
+        y: rect.y1.toFixed(1),
+        width: boxW.toFixed(1),
+        height: boxH.toFixed(1),
+      })
+    );
+
+    let curY = rect.y1 + 5;
+    for (const line of titleLines) {
+      curY += titleLineH * 0.8;
+      const tNode = svgEl("text", {
+        class: `carte-city-label-text${cfg.isNicole ? " is-nicole" : ""}`,
+        x: (rect.x1 + 9).toFixed(1),
+        y: curY.toFixed(1),
+        "font-size": String(titleSize),
+      });
+      tNode.textContent = line;
+      g.appendChild(tNode);
+      curY += titleLineH * 0.2;
+    }
+
+    if (cfg.sub) {
+      curY += subH * 0.78;
+      const sNode = svgEl("text", {
+        class: `carte-city-label-sub ${roleCls}`.trim(),
+        x: (rect.x1 + 9).toFixed(1),
+        y: curY.toFixed(1),
+        "font-size": String(subSize),
+      });
+      sNode.textContent = cfg.sub;
+      g.appendChild(sNode);
+    }
+
+    if (cfg.clickable) {
+      g.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openCityCard(cfg.placeId);
+      });
+    }
+
+    host.appendChild(g);
+  }
+
+  function renderFreeExploreLabels(host, visibleItems, placedBoxes, activeDots, vdoSpreadPx, hainautSpreadPx, compactMode) {
+    const villersPt = projectGeoToScreen(placesById.get("villers-cotterets").lon, placesById.get("villers-cotterets").lat);
+    const sillyPt = projectGeoToScreen(placesById.get("silly-la-poterie").lon, placesById.get("silly-la-poterie").lat);
+    const valoisSpreadPx = Math.hypot(villersPt.x - sillyPt.x, villersPt.y - sillyPt.y);
+
     const orderedItems = [...visibleItems].sort((a, b) => {
       if (a.pl.isNicole !== b.pl.isNicole) return a.pl.isNicole ? -1 : 1;
       const prio = ["villers-cotterets", "oran", "ellezelles", "eragny", "varennes-les-nevers", "tlemcen", "silly-la-poterie"];
@@ -1988,70 +2792,29 @@
     });
 
     for (const { pl, sx, sy } of orderedItems) {
-      let shouldLabel = labeledIds.has(pl.id);
-      if (isFreeExplore) {
-        if ((pl.id === "cergy" || pl.id === "pontoise" || pl.id === "jouy-le-moutier") && vdoSpreadPx < 30) {
-          shouldLabel = false;
-        }
-        if (pl.id === "lahamaide" && hainautSpreadPx < 28) shouldLabel = false;
-        if (pl.id === "silly-la-poterie" && valoisSpreadPx < 24) shouldLabel = false;
-      } else {
-        // In Step 5, reveal local cluster village names only if the user zoomed in enough
-        if ((pl.id === "cergy" || pl.id === "pontoise" || pl.id === "jouy-le-moutier") && vdoSpreadPx >= 36) {
-          shouldLabel = true;
-        }
-        if (pl.id === "lahamaide" && hainautSpreadPx >= 34) shouldLabel = true;
-      }
-      if (!shouldLabel) continue;
+      if ((pl.id === "cergy" || pl.id === "pontoise" || pl.id === "jouy-le-moutier") && vdoSpreadPx < 30) continue;
+      if (pl.id === "lahamaide" && hainautSpreadPx < 28) continue;
+      if (pl.id === "silly-la-poterie" && valoisSpreadPx < 26) continue;
 
-      const title = pl.shortName;
-      const fontSize = pl.isNicole ? (compactMode ? 12.2 : 13.5) : compactMode ? 11.4 : 12.6;
-      const charW = fontSize * 0.60;
-      const boxW = Math.ceil(title.length * charW + 15);
-      const boxH = compactMode ? 22 : 24;
-      const offset = pl.isNicole ? 15 : 11;
-
-      const rect = computeFixedLabelRect(sx, sy, boxW, boxH, pl.anchorDir || "e", offset);
-      if (placedBoxes.some((b) => boxesOverlap(rect, b, 3))) {
-        // Skip only non-primary secondary label if strictly impossible; never flip side or overlap!
-        if (!pl.isNicole && pl.id !== "oran" && pl.id !== "ellezelles" && pl.id !== "eragny" && pl.id !== "varennes-les-nevers" && pl.id !== "tlemcen" && pl.id !== "silly-la-poterie") {
-          continue;
-        }
-      }
-      placedBoxes.push(rect);
-
-      const labelG = svgEl("g", {
-        class: "carte-city-label-group",
-        "data-label-place": pl.id,
-        "data-anchor-dir": pl.anchorDir || "e",
-        style: "cursor:pointer;",
-      });
-
-      labelG.appendChild(
-        svgEl("rect", {
-          class: `carte-city-label-bg${pl.isNicole ? " is-nicole" : ""}`,
-          x: rect.x1.toFixed(1),
-          y: rect.y1.toFixed(1),
-          width: boxW.toFixed(1),
-          height: boxH.toFixed(1),
-        })
+      renderCityCardLabel(
+        host,
+        {
+          placeId: pl.id,
+          titleLines: [pl.shortName],
+          sub: null,
+          role: pl.role,
+          isNicole: Boolean(pl.isNicole),
+          preferredDir: pl.anchorDir || "e",
+          ax: sx,
+          ay: sy,
+          offset: pl.isNicole ? 15 : 11,
+          opacity: 1,
+          clickable: true,
+        },
+        placedBoxes,
+        activeDots,
+        compactMode
       );
-
-      const tNode = svgEl("text", {
-        class: `carte-city-label-text${pl.isNicole ? " is-nicole" : ""}`,
-        x: (rect.x1 + 7.5).toFixed(1),
-        y: (rect.y1 + (compactMode ? 14.8 : 16.2)).toFixed(1),
-        "font-size": String(fontSize),
-      });
-      tNode.textContent = title;
-      labelG.appendChild(tNode);
-
-      labelG.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openCityCard(pl.id);
-      });
-
-      host.appendChild(labelG);
     }
   }
 
@@ -2065,9 +2828,14 @@
     if (!yearEl || !actEl || !distEl) return;
 
     const isCompact = viewW < 520;
-    actEl.textContent = isCompact ? `${step.code} · ${step.index} / 5` : `${step.code} · Étape ${step.index} / 5`;
-    distEl.textContent = step.odoPlace;
-    yearEl.textContent = step.odoYear;
+    const phase = getCurrentPhase(step, stepProgress);
+    const isSeq1Intro = step.index === 1 && (phase === "intro-nicole" || phase === "intro-parents");
+
+    actEl.textContent = isCompact
+      ? `${step.code} · ${step.index}/4`
+      : `${step.code} · Séquence ${step.index} / 4`;
+    distEl.textContent = isSeq1Intro && step.odoPlaceIntro ? step.odoPlaceIntro : step.odoPlace;
+    yearEl.textContent = isSeq1Intro && step.odoYearIntro ? step.odoYearIntro : step.odoYear;
   }
 
   function updateScaleBar() {
@@ -2121,10 +2889,10 @@
       updateMapLibreGeoSources();
     }
     renderFallbackGeoAndBranches();
-    renderWavesAndLeadingTips();
-    renderCities();
+    renderWavesHearthsAndActors();
     updateScaleBar();
     updateOdometer();
+    syncSlider();
   }
 
   function tickFrame(nowTs) {
@@ -2139,19 +2907,17 @@
     const step = STEPS[currentStepIdx];
     const reduced = prefersReducedMotion();
 
-    // 1. Advance continuous zoom-out timeline when playing
     if (!isFreeExplore && !reduced) {
       if (isPlaying) {
         if (crossStepTransition) {
           const transT = clamp((nowTs - crossStepTransition.startTs) / crossStepTransition.durMs, 0, 1);
           if (transT >= 1) crossStepTransition = null;
         } else {
-          stepProgress = Math.min(1, stepProgress + dt / (step.durationMs || 6000));
+          stepProgress = Math.min(1, stepProgress + dt / (step.durationMs || 11800));
           if (stepProgress >= 1) {
             if (currentStepIdx < STEPS.length - 1) {
               goToStep(currentStepIdx + 2, { instant: false, fromAutoAdvance: true });
             } else {
-              // Stabilize calmly on panoramic view linking Villers-Cotterêts to the 3 countries
               setPlaying(false);
             }
           }
@@ -2162,7 +2928,6 @@
       }
     }
 
-    // 2. Drive MapLibre or offline SVG camera smoothly (strict monotonic glide, zero whiplash)
     if (!isFreeExplore) {
       if (useMapLibre && map) {
         const targetPose = evaluateStepCamera(currentStepIdx, stepProgress);
@@ -2225,11 +2990,21 @@
     const slider = $("#carte-scrubber");
     if (!slider) return;
     const step = STEPS[currentStepIdx];
-    slider.value = String(step.index);
-    slider.style.setProperty("--attr-min", slider.min || "1");
-    slider.style.setProperty("--attr-max", slider.max || "5");
+    const totalVal = Math.round((currentStepIdx + clamp(stepProgress, 0, 1)) * 100);
+    slider.value = String(clamp(totalVal, 0, STEPS.length * 100));
+    slider.style.setProperty("--attr-min", slider.min || "0");
+    slider.style.setProperty("--attr-max", slider.max || String(STEPS.length * 100));
     slider.style.setProperty("--control-value", slider.value);
-    slider.setAttribute("aria-valuetext", `Étape ${step.index} sur 5 (${step.code}) : ${step.title}`);
+    const phase = getCurrentPhase(step, stepProgress);
+    const phaseLabel =
+      phase === "intro-nicole"
+        ? "Villers-Cotterêts"
+        : phase === "intro-parents"
+        ? "Apparition des parents"
+        : phase === "move"
+        ? "Déplacement vers les lieux de naissance"
+        : "Villes de naissance";
+    slider.setAttribute("aria-valuetext", `Séquence ${step.index} sur 4 (${step.code}) · ${phaseLabel}`);
   }
 
   function fmtTypo(s) {
@@ -2249,7 +3024,7 @@
     const accentEl = $("#carte-folio-accent");
     if (accentEl) accentEl.style.background = accent;
     const actEl = $("#carte-folio-act");
-    if (actEl) actEl.textContent = `ÉTAPE ${step.index} / 5 · ${step.code}`;
+    if (actEl) actEl.textContent = `SÉQUENCE ${step.index} / 4 · ${step.code}`;
     const eraEl = $("#carte-folio-era");
     if (eraEl) eraEl.textContent = fmtTypo(step.eraLabel);
     const titleEl = $("#carte-folio-title");
@@ -2272,7 +3047,6 @@
     const noteEl = $("#carte-folio-note");
     if (noteEl) noteEl.hidden = true;
 
-    // Dedicated calm step cartouche below the map (all active step names/kinship live here, NEVER floating on the map!)
     const dockTitle = $("#carte-mobile-digest-title");
     if (dockTitle) dockTitle.textContent = fmtTypo(step.title);
 
@@ -2310,7 +3084,6 @@
       }
     }
 
-    // People chips inside Details modal
     const peopleHost = $("#carte-people-chips");
     if (peopleHost) {
       peopleHost.innerHTML = "";
@@ -2341,7 +3114,6 @@
       }
     }
 
-    // Places chips inside Details modal
     const placesHost = $("#carte-places-chips");
     if (placesHost) {
       placesHost.innerHTML = "";
@@ -2403,7 +3175,7 @@
       btn.addEventListener("click", () => {
         isVisible = true;
         initMapLibreIfPossible();
-        goToStep(step.index, { instant: false, autoplay: false });
+        goToStep(step.index, { instant: false, autoplay: !prefersReducedMotion() });
       });
       strip.appendChild(btn);
     }
@@ -2455,7 +3227,7 @@
       if (currentStepIdx === STEPS.length - 1 && stepProgress >= 0.99) {
         goToStep(1, { instant: false, autoplay: true });
       } else {
-        if (stepProgress >= 0.95) stepProgress = 0;
+        if (stepProgress >= 0.96) stepProgress = 0;
         ensureLoop();
       }
     }
@@ -2517,7 +3289,6 @@
     } else if (autoplay || fromAutoAdvance) {
       stepProgress = 0;
     } else {
-      // Manual click on a step pill: show that generation cleanly with smooth camera glide!
       stepProgress = 1;
     }
 
@@ -2545,7 +3316,7 @@
         crossStepTransition = null;
         applyMapLibreCameraPose(targetPose);
       } else {
-        const durMs = clamp(Math.round(850 + dZoom * 180 + distDeg * 55), 900, 1800);
+        const durMs = clamp(Math.round(700 + dZoom * 140 + distDeg * 45), 700, 1300);
         crossStepTransition = {
           fromPose: prevPose,
           startTs: performance.now(),
@@ -2562,7 +3333,7 @@
           from: { ...svgCam },
           to: { ...targetCam },
           startTs: performance.now(),
-          durMs: 950,
+          durMs: 850,
         };
       }
     }
@@ -2740,7 +3511,12 @@
       });
 
       map.on("click", (e) => {
-        if (e.originalEvent && e.originalEvent.target.closest(".carte-city-node, .carte-city-label-group")) return;
+        if (
+          e.originalEvent &&
+          e.originalEvent.target.closest(".carte-city-node, .carte-city-label-group, .carte-person-label-group")
+        ) {
+          return;
+        }
         if (selectedCityId) {
           closeCityCard();
           renderAllLayers();
@@ -2778,7 +3554,7 @@
 
     vp.addEventListener("pointerdown", (e) => {
       if (useMapLibre) return;
-      if (e.target.closest("button, aside, .carte-city-node, .carte-city-label-group")) return;
+      if (e.target.closest("button, aside, .carte-city-node, .carte-city-label-group, .carte-person-label-group")) return;
       dragging = true;
       dragMoved = false;
       startX = e.clientX;
@@ -2814,7 +3590,7 @@
 
     vp.addEventListener("click", (e) => {
       if (useMapLibre) return;
-      if (!dragMoved && !e.target.closest(".carte-city-card, .carte-city-node, .carte-city-label-group, button")) {
+      if (!dragMoved && !e.target.closest(".carte-city-card, .carte-city-node, .carte-city-label-group, .carte-person-label-group, button")) {
         closeCityCard();
         renderAllLayers();
       }
@@ -2853,8 +3629,8 @@
       } else {
         enterFreeExplore();
         if (useMapLibre && map) {
-          if (map.getZoom() > 9.5) {
-            map.easeTo({ center: [2.2, 46.8], zoom: 5.2, pitch: 12, bearing: 0, duration: 800 });
+          if (map.getZoom() > 9.0) {
+            map.easeTo({ center: [2.2, 46.8], zoom: 5.2, pitch: 12, bearing: 0, duration: 750 });
           } else {
             renderAllLayers();
           }
@@ -2882,13 +3658,17 @@
     $("#carte-btn-prev")?.addEventListener("click", () => {
       isVisible = true;
       initMapLibreIfPossible();
-      if (currentStepIdx > 0) goToStep(currentStepIdx, { instant: false, autoplay: false });
+      if (currentStepIdx > 0) {
+        goToStep(currentStepIdx, { instant: false, autoplay: !prefersReducedMotion() });
+      }
     });
 
     $("#carte-btn-next")?.addEventListener("click", () => {
       isVisible = true;
       initMapLibreIfPossible();
-      if (currentStepIdx < STEPS.length - 1) goToStep(currentStepIdx + 2, { instant: false, autoplay: false });
+      if (currentStepIdx < STEPS.length - 1) {
+        goToStep(currentStepIdx + 2, { instant: false, autoplay: !prefersReducedMotion() });
+      }
     });
 
     const slider = $("#carte-scrubber");
@@ -2896,7 +3676,10 @@
       isVisible = true;
       initMapLibreIfPossible();
       setPlaying(false, { userAction: true });
-      goToStep(Number(slider.value), { instant: true });
+      const raw = clamp(Number(slider.value) || 0, 0, STEPS.length * 100);
+      const stepNum = raw >= STEPS.length * 100 ? STEPS.length : Math.floor(raw / 100) + 1;
+      const localU = raw >= STEPS.length * 100 ? 1 : (raw % 100) / 100;
+      goToStep(stepNum, { instant: true, progress: localU });
     });
 
     if (typeof ResizeObserver !== "undefined") {
@@ -2978,7 +3761,7 @@
     const vp = $("#carte-viewport");
     if (vp) vp.classList.add("is-static-poster");
     if (!hasAutoStartedOnce && !isPlaying) {
-      stepProgress = 1;
+      stepProgress = 0.08;
       renderNarrativeFolio();
     }
   }
@@ -3019,7 +3802,7 @@
       initMapLibreIfPossible();
       if (useMapLibre && map) map.resize();
 
-      const targetStep = initialFinale ? 5 : initialStep || currentStepIdx + 1;
+      const targetStep = initialFinale ? STEPS.length : initialStep || currentStepIdx + 1;
       const hasProgress = typeof opts.progress === "number" && Number.isFinite(opts.progress);
       const explicitInspect = Boolean(opts.explicitAct || initialFinale || hasProgress || opts.instant);
       const shouldAutoPlay = !explicitInspect && !prefersReducedMotion() && !userPausedManually;
@@ -3060,6 +3843,7 @@
       currentStep: currentStepIdx + 1,
       currentAct: currentStepIdx + 1,
       stepCode: STEPS[currentStepIdx].code,
+      phase: getCurrentPhase(),
       stepProgress,
       totalSteps: STEPS.length,
       isPlaying,
