@@ -18,7 +18,7 @@
     2: "Ton oncle Louis Moreau, frère aîné de ton père, tombe à vingt ans dans l’Aisne le 25 mai 1917 et reste gravé dans la mémoire familiale.",
     3: "Dans les collines du Hainaut belge, les familles Hardy, Delabre et Cornil se transmettent le travail du lin sur plusieurs générations, jusqu’à ta grand-mère Hortense.",
     4: "En octobre 1810, son fils Michel doit déclarer sa disparition sous serment à la mairie d’Éragny pour obtenir le droit de se marier.",
-    5: "En plein hiver 1805, le village d’Éragny célèbre deux mariages dans la même matinée et unit tes aïeux Louis Moreau et Honorine Valleran.",
+    5: "Le 28 janvier 1805 à Éragny, le vigneron Germain Valleran marie ses deux enfants dans la même matinée, unissant sa fille Honorine à ton aïeul Louis Moreau.",
     6: "Le 27 août 1799 à midi, Jean\u2011Louis Petit et Marie\u2011Jeanne Naftel s’unissent lors d’une cérémonie civile collective imposée par le calendrier républicain.",
     7: "À une heure d’intervalle, le 11 octobre 1796, les familles Trou et Davion échangent leurs alliances lors de deux mariages célébrés en miroir.",
     8: "Devenue orpheline à Pontoise, la jeune fille est recueillie de l’autre côté de l’Oise par un couple de vignerons qui l’élève comme sa propre enfant.",

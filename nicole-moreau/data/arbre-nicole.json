@@ -3687,10 +3687,11 @@
       "era": "28 janvier 1805",
       "branch": "val-doise-aisne",
       "title": "Le double mariage du 28 janvier 1805",
-      "poster_summary": "Le 8 pluviôse an XIII à Éragny, le vigneron Louis Moreau (né en 1781) épouse Honorine Valleran (née en 1776) lors d'un double mariage célébré le même matin que le frère d'Honorine.",
-      "body": "Le 28 janvier 1805, en plein hiver, le village d’Éragny célèbre deux noces d’affilée dans la même matinée. Les registres portent encore la date du calendrier républicain : « 8 pluviôse an XIII ».\nCe jour-là, ton aïeul le vigneron Louis Moreau (né en 1781) épouse Honorine Valleran (née en 1776). Le même matin, le frère d’Honorine se marie à son tour. Deux familles de vignerons d’Éragny scellent ainsi leurs alliances en une seule fête.",
-      "archive_ref": "AD Val-d'Oise, 3 E 64 16, acte n° 27, vues 97–98/111",
+      "poster_summary": "Le 28 janvier 1805 (8 pluviôse an XIII) à Éragny, le vigneron Germain Valleran marie ses deux enfants dans la même matinée : son fils Germain à 11 h, puis sa fille Honorine avec le vigneron Louis Moreau à 11 h 30.",
+      "body": "Le 28 janvier 1805, en plein hiver, le village d’Éragny célèbre deux noces d’affilée dans la même matinée. Les registres portent encore la date du calendrier républicain : « 8 pluviôse an XIII ».\nCe matin-là, le vigneron Germain Valleran marie ses deux enfants à une demi-heure d’intervalle, sur la même double page du registre. À 11 heures, son fils Germain (né en 1779) épouse Cécile Élisabeth Crosnier. À 11 heures et demie, sa fille Honorine Valleran (née en 1776) épouse ton aïeul Louis Moreau (né en 1781), vigneron lui aussi.\nLes familles vigneronnes d’Éragny scellent ainsi leurs alliances en une seule fête.",
+      "archive_ref": "AD Val-d'Oise, 3 E 64 16, actes n° 26 & 27, vues 97–98/111",
       "person_ids": [
+        "germain-valleran",
         "louis-moreau-1781",
         "honorine-valleran"
       ],
