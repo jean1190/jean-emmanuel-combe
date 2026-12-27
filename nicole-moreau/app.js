@@ -12,17 +12,185 @@
   const ROMAN_GEN = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII" };
   const ROMAN_STORY = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX" };
 
-  // Crisp editorial hooks (15-22 words each, never repeating titles) for the visual gallery
+  // Complete, natural editorial summaries (each with a conjugated verb, never repeating titles)
   const STORY_HOOKS = {
-    1: "En juin 1920, Élie Serfati et Djohar Bentata traversent la Méditerranée vers la Nièvre\u202f: cinq ans plus tard y naît ta mère Louise.",
-    2: "Tombé à vingt ans dans l’Aisne le 25 mai 1917, le jeune sergent Louis Moreau demeure une figure lumineuse de la famille.",
-    3: "Neuf actes des Archives de Belgique dévoilent tes aïeux fileurs de lin et le doyen Jean\u2011Baptiste Cornil, nonagénaire né vers 1725.",
-    4: "À la veille d’un mariage à Éragny en 1810, le mystère judiciaire entourant la disparition de Charles François Mellon Pincebourde.",
-    5: "Le 8 pluviôse an XIII, en plein hiver 1805, le village d’Éragny célèbre deux noces Moreau\u2013Valleran coup sur coup.",
-    6: "Sous le Directoire, un mariage civil collectif célébré au Temple décadaire de Cergy selon le calendrier républicain.",
-    7: "Neuf ans avant 1805, les registres d’Éragny révèlent déjà une surprenante noce croisée en miroir le 11 octobre 1796.",
-    8: "Orpheline de père et de mère à Pontoise, la jeune Marie Thérèse Delaisse trouve refuge et famille avant son mariage en 1810.",
-    9: "À quarante\u2011huit heures d’intervalle en février 1789, deux de tes aïeux prennent la plume pour signer les Cahiers de doléances.",
+    1: "Mariés à Oran en juin 1920, Élie Serfati et Djohar Bentata traversent la Méditerranée pour s’installer dans la Nièvre, où naît ta mère Louise cinq ans plus tard.",
+    2: "Ton oncle Louis Moreau, frère aîné de ton père, tombe à vingt ans dans l’Aisne le 25 mai 1917 et reste gravé dans la mémoire familiale.",
+    3: "Dans les collines du Hainaut belge, tes aïeux se transmettent le filage du lin sur plusieurs générations jusqu’au départ d’Hortense vers la France.",
+    4: "En octobre 1810, son fils Michel doit déclarer sa disparition sous serment à la mairie d’Éragny pour obtenir le droit de se marier.",
+    5: "En plein hiver 1805, le village d’Éragny célèbre deux mariages dans la même matinée et unit tes aïeux Louis Moreau et Honorine Valleran.",
+    6: "Le 27 août 1799 à midi, Jean\u2011Louis Petit et Marie\u2011Jeanne Naftel s’unissent lors d’une cérémonie civile collective imposée par le calendrier républicain.",
+    7: "À une heure d’intervalle, le 11 octobre 1796, les familles Trou et Davion échangent leurs alliances lors de deux mariages célébrés en miroir.",
+    8: "Devenue orpheline à Pontoise, la jeune fille est recueillie de l’autre côté de l’Oise par un couple de vignerons qui l’élève comme sa propre enfant.",
+    9: "À quarante\u2011huit heures d’intervalle, le tailleur Louis Delaisse à Pontoise et le vigneron Germain Valleran à Éragny portent leurs revendications aux États généraux.",
+  };
+
+  // Sober inline SVG situation maps per chronicle (built from Natural Earth 10m paths in CARTE_GEO_DATA)
+  const STORY_LOCATOR_MAPS = {
+    "elie-djohar-oran-nievre": {
+      region: "Algérie & France · Méditerranée",
+      aria: "Carte de situation : d’Oran et Tlemcen en Algérie vers Varennes-lès-Nevers dans la Nièvre et Oigny-en-Valois dans l’Aisne",
+      viewBox: [40, 185, 1320, 1630],
+      focusIsos: ["FRA", "DZA"],
+      contextIsos: ["ESP", "MAR", "TUN", "ITA", "BEL", "LUX", "CHE", "DEU", "GBR", "PRT"],
+      countryLabels: [
+        { text: "FRANCE", x: 645, y: 775 },
+        { text: "ALGÉRIE", x: 875, y: 1745 },
+        { text: "Méditerranée", x: 905, y: 1355, kind: "sea" },
+      ],
+      routes: [
+        { from: [-0.6331, 35.6969], to: [3.1478, 47.0128], cx: 810, cy: 1140, color: "#6e2424" },
+        { from: [3.1478, 47.0128], to: [3.1369, 49.2189], cx: 830, cy: 512, color: "#1e4f8a" },
+      ],
+      points: [
+        { label: "Oran", lon: -0.6331, lat: 35.6969, color: "#6e2424", primary: true, dx: 10, dy: 4, anchor: "start" },
+        { label: "Tlemcen", lon: -1.315, lat: 34.8783, color: "#8a3f1d", dx: -10, dy: 8, anchor: "end" },
+        { label: "Varennes-lès-Nevers", lon: 3.1478, lat: 47.0128, color: "#6e2424", primary: true, dx: -11, dy: 4, anchor: "end" },
+        { label: "Oigny-en-Valois", lon: 3.1369, lat: 49.2189, color: "#1e4f8a", dx: -11, dy: -4, anchor: "end" },
+      ],
+      places: [
+        { name: "Oran & Tlemcen", note: "Algérie · naissances (1884–1885) et mariage (1920)", color: "#6e2424" },
+        { name: "Varennes\u2011lès\u2011Nevers", note: "Nièvre · Cité ouvrière (1923–1925)", color: "#6e2424" },
+        { name: "Oigny\u2011en\u2011Valois", note: "Aisne · mariages de Louise et Léon (1942–1943)", color: "#1e4f8a" },
+      ],
+    },
+    "sergent-louis-moreau": {
+      region: "France · Aisne & Val\u2011d’Oise",
+      aria: "Carte de situation en France : Jouy-le-Moutier, Silly-la-Poterie et Filain dans l’Aisne",
+      viewBox: [220, 175, 1050, 995],
+      focusIsos: ["FRA"],
+      contextIsos: ["BEL", "LUX", "DEU", "CHE", "ITA", "ESP", "GBR"],
+      countryLabels: [{ text: "FRANCE", x: 675, y: 745 }],
+      routes: [
+        { from: [2.038, 49.011], to: [3.1497, 49.1964], cx: 775, cy: 405, color: "#1e4f8a" },
+        { from: [3.1497, 49.1964], to: [3.5567, 49.4586], cx: 825, cy: 386, color: "#6e2424" },
+      ],
+      points: [
+        { label: "Paris", lon: 2.3522, lat: 48.8566, ref: true, dx: 0, dy: 15, anchor: "middle" },
+        { label: "Jouy-le-Moutier", lon: 2.038, lat: 49.011, color: "#1e4f8a", dx: -11, dy: 3, anchor: "end" },
+        { label: "Silly-la-Poterie", lon: 3.1497, lat: 49.1964, color: "#1e4f8a", dx: 12, dy: 13, anchor: "start", leader: true },
+        { label: "Filain", lon: 3.5567, lat: 49.4586, color: "#6e2424", primary: true, dx: 11, dy: -6, anchor: "start" },
+      ],
+      places: [
+        { name: "Jouy\u2011le\u2011Moutier", note: "Val\u2011d’Oise · naissance de Louis (1896)", color: "#1e4f8a" },
+        { name: "Silly\u2011la\u2011Poterie", note: "Aisne · foyer familial", color: "#1e4f8a" },
+        { name: "Filain", note: "Aisne · Chemin des Dames (25\u00a0mai 1917)", color: "#6e2424" },
+      ],
+    },
+    "hortense-delabre-belgique": {
+      region: "Belgique · Hainaut (Pays des Collines)",
+      aria: "Carte de situation en Belgique : Ellezelles et Lahamaide dans le Hainaut, au sud-ouest de Bruxelles",
+      viewBox: [730, 145, 330, 255],
+      focusIsos: ["BEL"],
+      contextIsos: ["FRA", "NLD", "LUX", "DEU"],
+      countryLabels: [{ text: "BELGIQUE", x: 926, y: 306 }],
+      points: [
+        { label: "Bruxelles", lon: 4.3517, lat: 50.8503, ref: true, dx: 8, dy: -5, anchor: "start" },
+        { label: "Ellezelles", lon: 3.6819, lat: 50.7347, color: "#6e2424", primary: true, dx: -10, dy: 2, anchor: "end" },
+        { label: "Lahamaide", lon: 3.7267, lat: 50.6928, color: "#254f3a", dx: -9, dy: 15, anchor: "end", leader: true },
+      ],
+      places: [
+        { name: "Ellezelles", note: "Hainaut · hameaux de la Spilette et de la Haissette", color: "#6e2424" },
+        { name: "Lahamaide", note: "Village voisin · berceau des Delabre", color: "#254f3a" },
+        { name: "Bruxelles", note: "Repère · à environ 45\u00a0km au nord\u2011est", ref: true },
+      ],
+    },
+    "charles-pincebourde-1809": {
+      region: "France · Val\u2011d’Oise",
+      aria: "Carte de situation en France : Éragny-sur-Oise, Pontoise et Cergy, au nord-ouest de Paris",
+      viewBox: [220, 175, 1050, 995],
+      focusIsos: ["FRA"],
+      contextIsos: ["BEL", "LUX", "DEU", "CHE", "ITA", "ESP", "GBR"],
+      countryLabels: [{ text: "FRANCE", x: 675, y: 745 }],
+      points: [
+        { label: "Paris", lon: 2.3522, lat: 48.8566, ref: true, dx: 11, dy: 13, anchor: "start" },
+        { label: "Éragny & Pontoise", lon: 2.0914, lat: 49.035, color: "#6e2424", primary: true, dx: -11, dy: -6, anchor: "end" },
+      ],
+      places: [
+        { name: "Éragny\u2011sur\u2011Oise", note: "Val\u2011d’Oise · acte de mariage du 25\u00a0octobre 1810", color: "#6e2424" },
+        { name: "Pontoise & Cergy", note: "Communes voisines sur l’Oise, au nord\u2011ouest de Paris", color: "#1e4f8a" },
+      ],
+    },
+    "double-mariage-1805": {
+      region: "France · Val\u2011d’Oise",
+      aria: "Carte de situation en France : Éragny-sur-Oise, au nord-ouest de Paris",
+      viewBox: [220, 175, 1050, 995],
+      focusIsos: ["FRA"],
+      contextIsos: ["BEL", "LUX", "DEU", "CHE", "ITA", "ESP", "GBR"],
+      countryLabels: [{ text: "FRANCE", x: 675, y: 745 }],
+      points: [
+        { label: "Paris", lon: 2.3522, lat: 48.8566, ref: true, dx: 11, dy: 13, anchor: "start" },
+        { label: "Éragny-sur-Oise", lon: 2.0914, lat: 49.0178, color: "#6e2424", primary: true, dx: -11, dy: -6, anchor: "end" },
+      ],
+      places: [
+        { name: "Éragny\u2011sur\u2011Oise", note: "Val\u2011d’Oise · double mariage du 28\u00a0janvier 1805", color: "#6e2424" },
+        { name: "Paris", note: "Repère · à environ 30\u00a0km au sud\u2011est", ref: true },
+      ],
+    },
+    "temple-decadaire-cergy-1799": {
+      region: "France · Val\u2011d’Oise",
+      aria: "Carte de situation en France : Cergy, Vincourt et Glatigny dans le Val-d’Oise, au nord-ouest de Paris",
+      viewBox: [220, 175, 1050, 995],
+      focusIsos: ["FRA"],
+      contextIsos: ["BEL", "LUX", "DEU", "CHE", "ITA", "ESP", "GBR"],
+      countryLabels: [{ text: "FRANCE", x: 675, y: 745 }],
+      points: [
+        { label: "Paris", lon: 2.3522, lat: 48.8566, ref: true, dx: 11, dy: 13, anchor: "start" },
+        { label: "Cergy", lon: 2.0631, lat: 49.0361, color: "#6e2424", primary: true, dx: -11, dy: -6, anchor: "end" },
+      ],
+      places: [
+        { name: "Cergy", note: "Val\u2011d’Oise · Temple décadaire (27\u00a0août 1799)", color: "#6e2424" },
+        { name: "Vincourt & Glatigny", note: "Hameaux voisins de Jouy\u2011le\u2011Moutier", color: "#1e4f8a" },
+      ],
+    },
+    "double-mariage-1796": {
+      region: "France · Val\u2011d’Oise",
+      aria: "Carte de situation en France : Éragny-sur-Oise et Neuville-sur-Oise, au nord-ouest de Paris",
+      viewBox: [220, 175, 1050, 995],
+      focusIsos: ["FRA"],
+      contextIsos: ["BEL", "LUX", "DEU", "CHE", "ITA", "ESP", "GBR"],
+      countryLabels: [{ text: "FRANCE", x: 675, y: 745 }],
+      points: [
+        { label: "Paris", lon: 2.3522, lat: 48.8566, ref: true, dx: 11, dy: 13, anchor: "start" },
+        { label: "Éragny-sur-Oise", lon: 2.0914, lat: 49.0178, color: "#6e2424", primary: true, dx: -11, dy: -6, anchor: "end" },
+      ],
+      places: [
+        { name: "Éragny\u2011sur\u2011Oise", note: "Val\u2011d’Oise · double mariage du 11\u00a0octobre 1796", color: "#6e2424" },
+        { name: "Neuville\u2011sur\u2011Oise", note: "Village voisin · familles vigneronnes Trou et Davion", color: "#1e4f8a" },
+      ],
+    },
+    "marie-therese-delaisse": {
+      region: "France · Val\u2011d’Oise",
+      aria: "Carte de situation en France : Pontoise et Éragny-sur-Oise, de part et d’autre de l’Oise",
+      viewBox: [220, 175, 1050, 995],
+      focusIsos: ["FRA"],
+      contextIsos: ["BEL", "LUX", "DEU", "CHE", "ITA", "ESP", "GBR"],
+      countryLabels: [{ text: "FRANCE", x: 675, y: 745 }],
+      points: [
+        { label: "Paris", lon: 2.3522, lat: 48.8566, ref: true, dx: 11, dy: 13, anchor: "start" },
+        { label: "Pontoise & Éragny", lon: 2.096, lat: 49.035, color: "#6e2424", primary: true, dx: -11, dy: -6, anchor: "end" },
+      ],
+      places: [
+        { name: "Pontoise", note: "Val\u2011d’Oise · naissance (1783)", color: "#1e4f8a" },
+        { name: "Éragny\u2011sur\u2011Oise", note: "Autre rive de l’Oise · adoption et mariage (1810)", color: "#6e2424" },
+      ],
+    },
+    "cahiers-doleances-1789": {
+      region: "France · Val\u2011d’Oise",
+      aria: "Carte de situation en France : Pontoise et Éragny-sur-Oise en février 1789",
+      viewBox: [220, 175, 1050, 995],
+      focusIsos: ["FRA"],
+      contextIsos: ["BEL", "LUX", "DEU", "CHE", "ITA", "ESP", "GBR"],
+      countryLabels: [{ text: "FRANCE", x: 675, y: 745 }],
+      points: [
+        { label: "Paris", lon: 2.3522, lat: 48.8566, ref: true, dx: 11, dy: 13, anchor: "start" },
+        { label: "Pontoise & Éragny", lon: 2.096, lat: 49.035, color: "#6e2424", primary: true, dx: -11, dy: -6, anchor: "end" },
+      ],
+      places: [
+        { name: "Pontoise", note: "Cahier des Maîtres Tailleurs (23\u00a0février 1789)", color: "#1e4f8a" },
+        { name: "Éragny\u2011sur\u2011Oise", note: "Cahier de la paroisse (25\u00a0février 1789)", color: "#6e2424" },
+      ],
+    },
   };
 
   // Concise editorial titles (zero awkward mid-word truncation!)
@@ -720,6 +888,239 @@
     $("#btn-story-next")?.addEventListener("click", () => scrollCarouselTo(currentCarouselIndex + 1));
   }
 
+  function svgEl(tag, attrs = {}, text = null) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === null || v === undefined) continue;
+      node.setAttribute(k, String(v));
+    }
+    if (text !== null) node.textContent = text;
+    return node;
+  }
+
+  function projectGeoLonLat(lon, lat) {
+    const geo = window.CARTE_GEO_DATA;
+    const p = geo && geo.projection;
+    if (!p) return null;
+    const rad = Math.PI / 180;
+    const x = (lon * rad - p.merc_x_min) * p.scale;
+    const mercY = Math.log(Math.tan(Math.PI / 4 + (lat * rad) / 2));
+    const y = (p.merc_y_max - mercY) * p.scale;
+    return { x, y };
+  }
+
+  function buildStoryLocatorMap(story) {
+    const cfg = STORY_LOCATOR_MAPS[story.id];
+    const geo = window.CARTE_GEO_DATA;
+    if (!cfg || !geo || !Array.isArray(geo.countries)) return null;
+
+    const countriesByIso = new Map(geo.countries.map((c) => [c.iso, c]));
+    const [vx, vy, vw, vh] = cfg.viewBox;
+    const u = vw / 245;
+
+    const section = el("aside", {
+      class: `story-locator${vh > vw * 1.15 ? " is-tall-map" : ""}`,
+      "aria-label": `Repère géographique : ${cfg.region}`,
+    });
+
+    const mapWrap = el("div", { class: "story-locator-map" });
+    const svg = svgEl("svg", {
+      viewBox: `${vx} ${vy} ${vw} ${vh}`,
+      role: "img",
+      "aria-label": cfg.aria,
+      class: "story-locator-svg",
+    });
+
+    // Subtle antique atlas water background
+    svg.appendChild(svgEl("rect", { x: vx, y: vy, width: vw, height: vh, fill: "#e8eff3" }));
+
+    // Neighboring countries in soft muted parchment
+    for (const iso of cfg.contextIsos || []) {
+      const c = countriesByIso.get(iso);
+      if (!c || !c.d) continue;
+      svg.appendChild(
+        svgEl("path", {
+          d: c.d,
+          fill: "#ece4d4",
+          stroke: "#d3c6ae",
+          "stroke-width": (0.65 * u).toFixed(2),
+          "stroke-linejoin": "round",
+        })
+      );
+    }
+
+    // Highlighted country / countries in warm ivory with brass border
+    for (const iso of cfg.focusIsos || []) {
+      const c = countriesByIso.get(iso);
+      if (!c || !c.d) continue;
+      svg.appendChild(
+        svgEl("path", {
+          d: c.d,
+          fill: "#fcf8ef",
+          stroke: "#8c6936",
+          "stroke-width": (1.35 * u).toFixed(2),
+          "stroke-linejoin": "round",
+        })
+      );
+    }
+
+    // Discreet country / sea labels
+    for (const lbl of cfg.countryLabels || []) {
+      const isSea = lbl.kind === "sea";
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: lbl.x,
+            y: lbl.y,
+            "text-anchor": "middle",
+            "font-family": isSea ? "Fraunces, Georgia, serif" : "Geist, sans-serif",
+            "font-style": isSea ? "italic" : "normal",
+            "font-size": ((isSea ? 9.5 : 8.8) * u).toFixed(2),
+            "font-weight": isSea ? "400" : "600",
+            "letter-spacing": isSea ? "0.06em" : "0.14em",
+            fill: isSea ? "#5b7485" : "#9c8868",
+            opacity: isSea ? "0.88" : "0.72",
+          },
+          lbl.text
+        )
+      );
+    }
+
+    // Optional delicate dashed trajectory arcs (e.g. Oran -> Nièvre)
+    for (const rt of cfg.routes || []) {
+      const a = projectGeoLonLat(rt.from[0], rt.from[1]);
+      const b = projectGeoLonLat(rt.to[0], rt.to[1]);
+      if (!a || !b) continue;
+      const d = `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${rt.cx} ${rt.cy} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+      svg.appendChild(
+        svgEl("path", {
+          d,
+          fill: "none",
+          stroke: rt.color || "#6e2424",
+          "stroke-width": (1.45 * u).toFixed(2),
+          "stroke-dasharray": `${(3.6 * u).toFixed(1)} ${(2.8 * u).toFixed(1)}`,
+          "stroke-linecap": "round",
+          opacity: "0.78",
+        })
+      );
+    }
+
+    // City markers & clean non-overlapping labels
+    for (const pt of cfg.points || []) {
+      const xy = projectGeoLonLat(pt.lon, pt.lat);
+      if (!xy) continue;
+      const lx = xy.x + (pt.dx || 0) * u;
+      const ly = xy.y + (pt.dy || 0) * u;
+
+      if (pt.leader) {
+        svg.appendChild(
+          svgEl("line", {
+            x1: xy.x.toFixed(1),
+            y1: xy.y.toFixed(1),
+            x2: (lx - (pt.anchor === "end" ? -2.5 * u : 2.5 * u)).toFixed(1),
+            y2: (ly - 2.5 * u).toFixed(1),
+            stroke: "#8c7a62",
+            "stroke-width": (0.85 * u).toFixed(2),
+            opacity: "0.7",
+          })
+        );
+      }
+
+      if (pt.ref) {
+        svg.appendChild(
+          svgEl("circle", {
+            cx: xy.x.toFixed(1),
+            cy: xy.y.toFixed(1),
+            r: (2.4 * u).toFixed(2),
+            fill: "#fcf8ef",
+            stroke: "#6f5d47",
+            "stroke-width": (1.15 * u).toFixed(2),
+          })
+        );
+      } else {
+        const col = pt.color || "#6e2424";
+        if (pt.primary) {
+          svg.appendChild(
+            svgEl("circle", {
+              cx: xy.x.toFixed(1),
+              cy: xy.y.toFixed(1),
+              r: (9.2 * u).toFixed(2),
+              fill: col,
+              opacity: "0.16",
+            })
+          );
+        }
+        svg.appendChild(
+          svgEl("circle", {
+            cx: xy.x.toFixed(1),
+            cy: xy.y.toFixed(1),
+            r: ((pt.primary ? 5.2 : 3.9) * u).toFixed(2),
+            fill: "#fffdf9",
+          })
+        );
+        svg.appendChild(
+          svgEl("circle", {
+            cx: xy.x.toFixed(1),
+            cy: xy.y.toFixed(1),
+            r: ((pt.primary ? 3.7 : 2.7) * u).toFixed(2),
+            fill: col,
+          })
+        );
+      }
+
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: lx.toFixed(1),
+            y: ly.toFixed(1),
+            "text-anchor": pt.anchor || "start",
+            "font-family": pt.ref ? "Fraunces, Georgia, serif" : "Geist, -apple-system, sans-serif",
+            "font-style": pt.ref ? "italic" : "normal",
+            "font-size": ((pt.ref ? 9.4 : pt.primary ? 11.4 : 10.2) * u).toFixed(2),
+            "font-weight": pt.ref ? "500" : pt.primary ? "700" : "600",
+            fill: pt.ref ? "#5a4d3e" : "#1a1612",
+            stroke: "#fcf8ef",
+            "stroke-width": (3.4 * u).toFixed(2),
+            "stroke-linejoin": "round",
+            "paint-order": "stroke",
+          },
+          pt.label
+        )
+      );
+    }
+
+    mapWrap.appendChild(svg);
+    section.appendChild(mapWrap);
+
+    const info = el("div", { class: "story-locator-info" });
+    info.appendChild(el("span", { class: "story-locator-kicker" }, "Repère géographique"));
+    info.appendChild(el("strong", { class: "story-locator-region" }, cfg.region));
+    const list = el("ul", { class: "story-locator-places" });
+    for (const pl of cfg.places || []) {
+      const li = el("li", { class: "story-locator-place" });
+      li.appendChild(
+        el("span", {
+          class: `story-locator-dot${pl.ref ? " is-ref" : ""}`,
+          style: pl.ref ? null : `background:${pl.color || "var(--seal)"};`,
+          "aria-hidden": "true",
+        })
+      );
+      const txt = el("span", { class: "story-locator-place-text" });
+      txt.appendChild(el("strong", {}, pl.name));
+      if (pl.note) {
+        txt.appendChild(document.createTextNode(" — " + pl.note));
+      }
+      li.appendChild(txt);
+      list.appendChild(li);
+    }
+    info.appendChild(list);
+    section.appendChild(info);
+
+    return section;
+  }
+
   function openStoryReader(index) {
     const total = DATA.stories.length;
     activeStoryIndex = Math.max(0, Math.min(total - 1, index));
@@ -766,6 +1167,11 @@
         fig.appendChild(el("figcaption", { class: "story-reader-figcaption" }, cleanDisplayText(readerCaption)));
       }
       host.appendChild(fig);
+    }
+
+    const locator = buildStoryLocatorMap(s);
+    if (locator) {
+      host.appendChild(locator);
     }
 
     const bodyText = cleanDisplayText(s.body);

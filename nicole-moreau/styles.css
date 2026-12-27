@@ -3365,6 +3365,94 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   font-style: italic;
   color: var(--ink-muted);
 }
+
+/* Sober inline SVG situation map inside each chronicle */
+.story-locator {
+  display: grid;
+  grid-template-columns: minmax(195px, 240px) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 1.25rem;
+  max-width: min(60ch, 100%);
+  margin: 0 0 1.45rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.story-locator.is-tall-map {
+  grid-template-columns: minmax(175px, 212px) minmax(0, 1fr);
+}
+.story-locator-map {
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  background: #e8eff3;
+  line-height: 0;
+}
+.story-locator-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+}
+.story-locator-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.story-locator-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass-dark);
+}
+.story-locator-region {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.story-locator-places {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+.story-locator-place {
+  display: flex;
+  align-items: baseline;
+  gap: 0.48rem;
+  font-size: 0.85rem;
+  line-height: 1.42;
+  color: var(--ink-muted);
+}
+.story-locator-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 2px var(--surface-pure);
+}
+.story-locator-dot.is-ref {
+  background: #fcf8ef;
+  border: 1.5px solid #6f5d47;
+  box-shadow: none;
+}
+.story-locator-place-text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.story-locator-place-text strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
 .story-reader-prose {
   font-family: var(--font-serif);
   font-weight: 400;
@@ -4589,6 +4677,19 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   }
   .story-reader-footer-nav {
     grid-template-columns: 1fr;
+  }
+  .story-locator,
+  .story-locator.is-tall-map {
+    grid-template-columns: 1fr;
+    gap: 0.78rem;
+    padding: 0.8rem 0.85rem;
+  }
+  .story-locator-map {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .story-locator.is-tall-map .story-locator-map {
+    max-width: 225px;
   }
   .story-neighbor-btn.is-next {
     text-align: left;
