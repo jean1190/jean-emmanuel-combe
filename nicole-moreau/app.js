@@ -21,7 +21,7 @@
     5: "Le 28 janvier 1805 à Éragny, le vigneron Germain Valleran marie ses deux enfants dans la même matinée, unissant sa fille Honorine à ton aïeul Louis Moreau.",
     6: "Le 27 août 1799 à midi, Jean\u2011Louis Petit et Marie\u2011Jeanne Naftel s’unissent lors d’une cérémonie civile collective imposée par le calendrier républicain.",
     7: "À une heure d’intervalle, le 11 octobre 1796, les familles Trou et Davion échangent leurs alliances lors de deux mariages célébrés en miroir.",
-    8: "Devenue orpheline à Pontoise, la jeune fille est recueillie de l’autre côté de l’Oise par un couple de vignerons qui l’élève comme sa propre enfant.",
+    8: "Orpheline à Pontoise, elle est recueillie de l’autre côté de l’Oise par deux vignerons d’Éragny qui l’élèvent comme leur propre fille.",
     9: "À quarante\u2011huit heures d’intervalle, le tailleur Louis Delaisse à Pontoise et le vigneron Germain Valleran à Éragny portent leurs revendications aux États généraux.",
   };
 
