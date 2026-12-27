@@ -3627,12 +3627,12 @@
     {
       "id": "hortense-delabre-belgique",
       "number": 3,
-      "era": "v. 1695 – 1894",
+      "era": "v. 1725 – 1893",
       "branch": "belgique-hainaut",
       "title": "Ellezelles & Lahamaide : fileurs de lin, la Haissette et le doyen né vers 1725",
-      "poster_summary": "À Ellezelles (la Spilette, la Haissette) et Lahamaide, 9 actes AGATHA remontent des fileurs Hardy–Taverne et des Delabre–Cornil jusqu'au doyen nonagénaire Jean-Baptiste Cornil (v. 1725–1815, 90 ans) et ses parents (~1695–1700), avant le départ d'Hortense (1871) vers l'Oise en 1894.",
-      "body": "Dans le Pays des Collines, au cœur du Hainaut belge, neuf actes des Archives de l’État retracent ta lignée entre Ellezelles et Lahamaide sur plus de deux siècles.\nAu hameau de la Spilette, à Ellezelles, trois générations se transmettent le filage du lin : Nicolas Hardy (né vers 1782) et son épouse Éléonore Taverne, leur fille Marie Augustine Hardy (née le 11 mai 1806), puis leur petite-fille Adèle Hardy, venue au monde le 25 mai 1834 dans la maison de son grand-père.\nLe 3 janvier 1856, Adèle épouse le journalier Vénérand Delabre (1821–1893). Il est veuf de Joséphine Buidin, morte le 10 juin 1853. Fils du journalier Charles François Delabre (vers 1781–1843) et de la fileuse Jeanne Catherine Cornil (disparue le 5 janvier 1848), il fonde avec Adèle un foyer d’où naît ta grand-mère Hortense Delabre, le 26 janvier 1871.\nEn remontant les registres, la lignée mène au hameau de la Haissette et au village voisin de Lahamaide. Côté Delabre, le cultivateur Nicolas François Delabre (vers 1734–1802) — né à Lahamaide et parfois orthographié « le Labre » — épouse la fileuse de lin Élisabeth Lagneau (vers 1741–1809). Leurs parents, Pierre Delabre et Marie Françoise Donfour d’un côté, Philippe Lagneau et Marie Anne Hanselin de l’autre, vivaient au début du XVIIIᵉ siècle.\nCôté Cornil apparaît le doyen daté de tout ton arbre : l’ouvrier de bois Jean-Baptiste Cornil (vers 1725–1815). Né à Ellezelles 221 ans avant ta naissance, il atteint l’âge de quatre-vingt-dix ans. Ses parents, Jean-Baptiste Cornil et Marie Joseph Mansart, vivaient dès la fin du XVIIᵉ siècle, vers 1695–1700. Il avait épousé la fileuse Jeanne Catherine Carlier, fille d’Alexis Carlier et de Marie Françoise Homnoi. Lorsqu’elle s’éteint à la Haissette le 6 mai 1815, sept mois avant son mari, c’est son gendre Charles François Delabre qui déclare son décès.\nBien plus tard, Hortense Delabre quitte à son tour le Hainaut pour la région parisienne. Elle épouse ton grand-père Louis Désiré Moreau le 9 juin 1894, à Jouy-le-Moutier.",
-      "archive_ref": "AGATHA (Ellezelles) : 1383366/0_0111 (1802), 0_0344 (1806), 0_0589 (1809), 0_1004 & 0_1014 (1815), 1383367/0_0290 (1821), 1383368/0_0637 (1834), 1383370/0_0769–0770 (mariage 03/01/1856), 1383378/0_0109 (1871) · AD 95 3 E 94 27 (1894)",
+      "poster_summary": "À Ellezelles (la Spilette, la Haissette) et Lahamaide, 9 actes AGATHA remontent des fileurs Hardy–Taverne et des Delabre–Cornil jusqu'au doyen nonagénaire Jean-Baptiste Cornil (v. 1725–1815, 90 ans).",
+      "body": "Dans le Pays des Collines, au cœur du Hainaut belge, neuf actes des Archives de l’État retracent ta lignée entre Ellezelles et Lahamaide sur plus d’un siècle et demi.\nAu hameau de la Spilette, à Ellezelles, trois générations se transmettent le filage du lin : Nicolas Hardy (né vers 1782) et son épouse Éléonore Taverne, leur fille Marie Augustine Hardy (née le 11 mai 1806), puis leur petite-fille Adèle Hardy, venue au monde le 25 mai 1834 dans la maison de son grand-père.\nLe 3 janvier 1856, Adèle épouse le journalier Vénérand Delabre (1821–1893). Il est veuf de Joséphine Buidin, morte le 10 juin 1853. Fils du journalier Charles François Delabre (vers 1781–1843) et de la fileuse Jeanne Catherine Cornil (disparue le 5 janvier 1848), il fonde avec Adèle un foyer d’où naît ta grand-mère Hortense Delabre, le 26 janvier 1871.\nEn remontant les registres, la lignée mène au hameau de la Haissette et au village voisin de Lahamaide. Côté Delabre, le cultivateur Nicolas François Delabre (vers 1734–1802) — né à Lahamaide et parfois orthographié « le Labre » — épouse la fileuse de lin Élisabeth Lagneau (vers 1741–1809).\nCôté Cornil apparaît le doyen daté de tout ton arbre : l’ouvrier de bois Jean-Baptiste Cornil (vers 1725–1815). Né à Ellezelles 221 ans avant ta naissance, il atteint l’âge de quatre-vingt-dix ans. Il avait épousé la fileuse Jeanne Catherine Carlier. Lorsqu’elle s’éteint à la Haissette le 6 mai 1815, sept mois avant son mari, c’est son gendre Charles François Delabre qui déclare son décès.",
+      "archive_ref": "AGATHA (Ellezelles) : 1383366/0_0111 (1802), 0_0344 (1806), 0_0589 (1809), 0_1004 & 0_1014 (1815), 1383367/0_0290 (1821), 1383368/0_0637 (1834), 1383370/0_0769–0770 (mariage 03/01/1856), 1383378/0_0109 (1871)",
       "person_ids": [
         "hortense-delabre",
         "venerand-delabre",
@@ -3645,26 +3645,15 @@
         "jean-baptiste-cornil",
         "jeanne-catherine-carlier",
         "nicolas-hardy",
-        "eleonore-taverne",
-        "pierre-delabre",
-        "marie-francoise-donfour",
-        "philippe-lagneau",
-        "marie-anne-hanselin",
-        "jean-baptiste-cornil-pere",
-        "marie-joseph-mansart",
-        "alexis-carlier",
-        "marie-francoise-homnoi",
-        "louis-desire-moreau"
+        "eleonore-taverne"
       ],
-      "years_back": "–52 à ~250 ans",
+      "years_back": "–53 à –221 ans",
       "lineage_side": "Branche de ton père · Belgique",
       "visual": {
         "src": "media/scenes/02-ellezelles-1890.jpg",
         "kind": "scene",
         "alt": "Pays des Collines à Ellezelles dans le Hainaut belge, berceau des Delabre, Cornil et Hardy",
-        "caption": "Ellezelles & Lahamaide (Hainaut) — Fileurs de lin et doyen nonagénaire Jean-Baptiste Cornil (v. 1725).",
-        "scan_src": "media/actes/acte-mariage-moreau-delabre-1894.jpg",
-        "scan_label": "Acte de mariage Moreau × Delabre (1894 · AD Val-d'Oise)"
+        "caption": "Ellezelles & Lahamaide (Hainaut) — Fileurs de lin et doyen nonagénaire Jean-Baptiste Cornil (v. 1725)."
       }
     },
     {
@@ -3699,13 +3688,11 @@
       "branch": "val-doise-aisne",
       "title": "Le double mariage du 28 janvier 1805",
       "poster_summary": "Le 8 pluviôse an XIII à Éragny, le vigneron Louis Moreau (né en 1781) épouse Honorine Valleran (née en 1776) lors d'un double mariage célébré le même matin que le frère d'Honorine.",
-      "body": "Le 28 janvier 1805, en plein hiver, le village d’Éragny célèbre deux noces d’affilée dans la même matinée. Les registres portent encore la date du calendrier républicain : « 8 pluviôse an XIII ».\nCe jour-là, ton aïeul Louis Moreau (né en 1781), vigneron et fils de Christophe Moreau et de Marie Anne Crosnier, épouse Honorine Valleran (née en 1776), fille du vigneron Germain Valleran. Le même matin, le frère d’Honorine se marie à son tour. Deux familles de vignerons d’Éragny scellent ainsi leurs alliances en une seule fête.",
+      "body": "Le 28 janvier 1805, en plein hiver, le village d’Éragny célèbre deux noces d’affilée dans la même matinée. Les registres portent encore la date du calendrier républicain : « 8 pluviôse an XIII ».\nCe jour-là, ton aïeul le vigneron Louis Moreau (né en 1781) épouse Honorine Valleran (née en 1776). Le même matin, le frère d’Honorine se marie à son tour. Deux familles de vignerons d’Éragny scellent ainsi leurs alliances en une seule fête.",
       "archive_ref": "AD Val-d'Oise, 3 E 64 16, acte n° 27, vues 97–98/111",
       "person_ids": [
         "louis-moreau-1781",
-        "honorine-valleran",
-        "christophe-moreau",
-        "germain-valleran"
+        "honorine-valleran"
       ],
       "years_back": "–141 ans",
       "lineage_side": "Branche de ton père · Val-d'Oise",
@@ -3725,15 +3712,12 @@
       "branch": "val-doise-aisne",
       "title": "Mariage au Temple décadaire de Cergy sous le Directoire",
       "poster_summary": "Le 10 fructidor an VII (27/08/1799) à midi, au Temple décadaire de Cergy, le vigneron Jean-Louis Petit (23 ans, Vincourt) épouse Marie-Jeanne Naftel (36 ans, Glatigny, fille du doyen Philippe Naftel né v. 1732), deux mois avant la naissance de leur fille.",
-      "body": "Sous le Directoire, la loi impose que tous les mariages civils soient célébrés collectivement le décadi, dixième jour de la décade républicaine, au Temple décadaire du chef-lieu de canton. C’est ainsi qu’au Temple décadaire de Cergy, le 27 août 1799 à midi — le 10 fructidor an VII —, le jeune vigneron Jean-Louis Petit épouse la vigneronne Marie-Jeanne Naftel.\nJean-Louis (né le 27 juin 1776 à Vincourt) a vingt-trois ans. Il est le fils de Jean Petit (57 ans) et de Marie-Jeanne Allain. Marie-Jeanne Naftel (née le 20 avril 1763 à Glatigny) est son aînée de treize ans : elle a trente-six ans ce jour-là. Sa mère, Marie-Marthe Robert, s’est éteinte le 5 février 1794. Son père, Philippe Naftel (67 ans, né vers 1732 sous Louis XV), est le doyen attesté de ta branche du Val-d’Oise.\nLes deux époux signent l’acte de leur main : « Jean Louis petit » et « marie j. naftel », un nom parfois orthographié « Naflet » dans les tables décennales. Deux mois jour pour jour plus tard, le 27 octobre 1799, leur fille Marie Jeanne Petit voit le jour à Glatigny.",
+      "body": "Sous le Directoire, la loi impose que tous les mariages civils soient célébrés collectivement le décadi, dixième jour de la décade républicaine, au Temple décadaire du chef-lieu de canton. C’est ainsi qu’au Temple décadaire de Cergy, le 27 août 1799 à midi — le 10 fructidor an VII —, le jeune vigneron Jean-Louis Petit épouse la vigneronne Marie-Jeanne Naftel.\nJean-Louis (né le 27 juin 1776 à Vincourt) a vingt-trois ans ; Marie-Jeanne Naftel (née le 20 avril 1763 à Glatigny) est son aînée de treize ans : elle a trente-six ans ce jour-là. Son père, Philippe Naftel (67 ans, né vers 1732 sous Louis XV), est le doyen attesté de ta branche du Val-d’Oise.\nLes deux époux signent l’acte de leur main : « Jean Louis petit » et « marie j. naftel », un nom parfois orthographié « Naflet » dans les tables décennales. Deux mois jour pour jour plus tard, le 27 octobre 1799, leur fille Marie Jeanne Petit voit le jour à Glatigny.",
       "archive_ref": "AD Val-d'Oise, 3 E 37 17, acte n° 36, vue 37/38 (10 fructidor an VII) · Table décennale 4 E 783, vue 11/16",
       "person_ids": [
         "jean-louis-petit",
         "marie-jeanne-naftel",
         "philippe-naftel",
-        "marie-marthe-robert",
-        "jean-petit",
-        "marie-jeanne-allain",
         "marie-jeanne-petit"
       ],
       "years_back": "–147 ans",
@@ -3754,14 +3738,11 @@
       "branch": "val-doise-aisne",
       "title": "Le deuxième double mariage en miroir d'Éragny (1796)",
       "poster_summary": "Le 20 vendémiaire an V (11/10/1796), à 18 h — une heure après le mariage Davion × Trou (acte n° 1, 17 h) —, Jean François Trou (1769) épouse Marie Marguerite Davion (1778) à Éragny, scellant une alliance croisée entre familles vigneronnes de Neuville.",
-      "body": "Neuf ans avant le double mariage Moreau–Valleran de 1805, les registres d’Éragny gardent déjà la trace d’une noce croisée en miroir. Elle a lieu le 11 octobre 1796, daté « 20 vendémiaire an V » selon le calendrier républicain.\nÀ 17 heures, Jacques Philippe Davion épouse Anne Marie Geneviève Trou. Une heure plus tard, à 18 heures, les deux familles inversent les rôles : ton aïeul Jean François Trou (né le 25 novembre 1769 à Éragny) épouse Marie Marguerite Davion (née le 8 décembre 1778 à Éragny). Jean François est le fils de Geneviève Mathière et de Pierre Trou, ancien vigneron à Neuville déjà disparu. Marie Marguerite est la fille de Marie Marguerite Geneviève Maillot et de Philippe Davion, cultivateur à Neuville également décédé.\nAu bas de l’acte de 1796, Jean François déclare ne pas savoir signer — il apprendra pourtant, avant 1830, à tracer « J. F. TROU » en lettres capitales. Son épouse signe déjà « M. Marguerite Davion », et la mère de celle-ci appose « G. M. Mailliot ve davion ».",
+      "body": "Neuf ans avant le double mariage Moreau–Valleran de 1805, les registres d’Éragny gardent déjà la trace d’une noce croisée en miroir entre deux familles du village voisin de Neuville. Elle a lieu le 11 octobre 1796, daté « 20 vendémiaire an V » selon le calendrier républicain.\nÀ 17 heures, Jacques Philippe Davion épouse Anne Marie Geneviève Trou. Une heure plus tard, à 18 heures, les deux familles inversent les rôles : ton aïeul Jean François Trou (né le 25 novembre 1769 à Éragny) épouse Marie Marguerite Davion (née le 8 décembre 1778 à Éragny).\nAu bas de l’acte de 1796, Jean François déclare ne pas savoir signer — il apprendra pourtant, avant 1830, à tracer « J. F. TROU » en lettres capitales. Son épouse signe déjà « M. Marguerite Davion », aux côtés de sa mère veuve qui appose « G. M. Mailliot ve davion ».",
       "archive_ref": "AD Val-d'Oise, 3 E 64 13, actes n° 1 & 2, vues 75–76/94 (Éragny, 20 vendémiaire an V)",
       "person_ids": [
         "jean-francois-trou-1769",
         "marie-marguerite-davion",
-        "pierre-trou",
-        "genevieve-mathiere",
-        "philippe-davion",
         "marie-marguerite-genevieve-maillot"
       ],
       "years_back": "–150 ans",

@@ -16,7 +16,7 @@
   const STORY_HOOKS = {
     1: "Mariés à Oran en juin 1920, Élie Serfati et Djohar Bentata traversent la Méditerranée pour s’installer dans la Nièvre, où naît ta mère Louise cinq ans plus tard.",
     2: "Ton oncle Louis Moreau, frère aîné de ton père, tombe à vingt ans dans l’Aisne le 25 mai 1917 et reste gravé dans la mémoire familiale.",
-    3: "Dans les collines du Hainaut belge, tes aïeux se transmettent le filage du lin sur plusieurs générations jusqu’au départ d’Hortense vers la France.",
+    3: "Dans les collines du Hainaut belge, les familles Hardy, Delabre et Cornil se transmettent le travail du lin sur plusieurs générations, jusqu’à ta grand-mère Hortense.",
     4: "En octobre 1810, son fils Michel doit déclarer sa disparition sous serment à la mairie d’Éragny pour obtenir le droit de se marier.",
     5: "En plein hiver 1805, le village d’Éragny célèbre deux mariages dans la même matinée et unit tes aïeux Louis Moreau et Honorine Valleran.",
     6: "Le 27 août 1799 à midi, Jean\u2011Louis Petit et Marie\u2011Jeanne Naftel s’unissent lors d’une cérémonie civile collective imposée par le calendrier républicain.",
