@@ -304,19 +304,19 @@
   ];
 
   const POSTER_SHEETS = [
-    { id: "page-01", page: 1, code: "Page de garde", title: "Page de titre et plan d’assemblage", src: "previews/pdf-pages/page-01.png", desc: "Dédicace des 80 ans, plan miniature A1–C4, légende des quatre terres et guide en 3 étapes." },
-    { id: "page-02", page: 2, code: "Planche A1", title: "Planche A1 — Titre et Jean Moreau", src: "previews/pdf-pages/page-02.png", desc: "Cartouche patrimonial NM et ton père Jean André Louis Moreau." },
-    { id: "page-03", page: 3, code: "Planche A2", title: "Planche A2 — Moreau et Trou", src: "previews/pdf-pages/page-03.png", desc: "Ton grand-père Louis Désiré Moreau et tes arrière-grands-parents Louis Moreau et Marie Zoé Trou." },
-    { id: "page-04", page: 4, code: "Planche A3", title: "Planche A3 — Éragny, Cergy et Pontoise (Gén. V et VI)", src: "previews/pdf-pages/page-04.png", desc: "Antoine Hubert Moreau, Marie Thérèse Pincebourde, Louis Moreau, Honorine Valleran, Michel Mellon Pincebourde et Marie Thérèse Delaisse." },
-    { id: "page-05", page: 5, code: "Planche A4", title: "Planche A4 — Ancêtres d’Éragny, Cergy et Pontoise (1789)", src: "previews/pdf-pages/page-05.png", desc: "Les 8 ancêtres Moreau, Valleran (Cahier 1789), Pincebourde et Delaisse (maître tailleur, Cahier 1789)." },
-    { id: "page-06", page: 6, code: "Planche B1", title: "Planche B1 — Nicole Moreau (1946)", src: "previews/pdf-pages/page-06.png", desc: "Feuillet central de Nicole Moreau (Villers-Cotterêts) et départs des deux lignées." },
-    { id: "page-07", page: 7, code: "Planche B2", title: "Planche B2 — Lignée belge d’Ellezelles", src: "previews/pdf-pages/page-07.png", desc: "Ta grand-mère Hortense Delabre et tes arrière-grands-parents belges Vénérand Delabre et Adèle Hardy." },
-    { id: "page-08", page: 8, code: "Planche B3", title: "Planche B3 — Trou, Petit, Davion et Naftel (Gén. V et VI)", src: "previews/pdf-pages/page-08.png", desc: "Jean François Trou et Marie Jeanne Petit (1830) et la 6ᵉ génération Trou–Davion / Petit–Naftel." },
-    { id: "page-09", page: 9, code: "Planche B4", title: "Planche B4 — Neuville, Vincourt et Glatigny (Gén. VII)", src: "previews/pdf-pages/page-09.png", desc: "Tes huit ancêtres de 7ᵉ génération du Val-d’Oise (Trou, Davion, Petit et Philippe Naftel vers 1732)." },
-    { id: "page-10", page: 10, code: "Planche C1", title: "Planche C1 — Louise Serfati et Légende", src: "previews/pdf-pages/page-10.png", desc: "Ta mère Louise Serfati (et son frère Léon) et légende des quatre terres." },
-    { id: "page-11", page: 11, code: "Planche C2", title: "Planche C2 — Oran et Tlemcen", src: "previews/pdf-pages/page-11.png", desc: "Tes grands-parents Élie Serfati (rectifieur) et Djohar Bentata, et tes arrière-grands-parents d’Oran et Tlemcen." },
-    { id: "page-12", page: 12, code: "Planche C3", title: "Planche C3 — Hainaut belge (Doyen vers 1725)", src: "previews/pdf-pages/page-12.png", desc: "Charles François Delabre, Jeanne Catherine Cornil, Marie Augustine Hardy, le doyen Jean-Baptiste Cornil (vers 1725–1815, 90 ans), Nicolas François Delabre et Élisabeth Lagneau." },
-    { id: "page-13", page: 13, code: "Planche C4", title: "Planche C4 — Hainaut belge (vers 1695) et Chroniques", src: "previews/pdf-pages/page-13.png", desc: "Les 8 ancêtres belges jusque vers 1695 (Delabre–Donfour, Lagneau–Hanselin, Cornil–Mansart, Carlier–Homnoi) et le mémento des neuf chroniques." },
+    { id: "page-01", page: 1, code: "Page de garde", title: "Page de titre et plan d’assemblage", src: "previews/pdf-pages/page-01.png?v=20261227c", desc: "Dédicace des 80 ans, plan miniature A1–C4, légende des quatre terres et guide en 3 étapes." },
+    { id: "page-02", page: 2, code: "Planche A1", title: "Planche A1 — Titre et Jean Moreau", src: "previews/pdf-pages/page-02.png?v=20261227c", desc: "Cartouche patrimonial NM et ton père Jean André Louis Moreau." },
+    { id: "page-03", page: 3, code: "Planche A2", title: "Planche A2 — Moreau et Trou", src: "previews/pdf-pages/page-03.png?v=20261227c", desc: "Ton grand-père Louis Désiré Moreau et tes arrière-grands-parents Louis Moreau et Marie Zoé Trou." },
+    { id: "page-04", page: 4, code: "Planche A3", title: "Planche A3 — Éragny, Cergy et Pontoise (Gén. V et VI)", src: "previews/pdf-pages/page-04.png?v=20261227c", desc: "Antoine Hubert Moreau, Marie Thérèse Pincebourde, Louis Moreau, Honorine Valleran, Michel Mellon Pincebourde et Marie Thérèse Delaisse." },
+    { id: "page-05", page: 5, code: "Planche A4", title: "Planche A4 — Ancêtres d’Éragny, Cergy et Pontoise (1789)", src: "previews/pdf-pages/page-05.png?v=20261227c", desc: "Les 8 ancêtres Moreau, Valleran (Cahier 1789), Pincebourde et Delaisse (maître tailleur, Cahier 1789)." },
+    { id: "page-06", page: 6, code: "Planche B1", title: "Planche B1 — Nicole Moreau (1946)", src: "previews/pdf-pages/page-06.png?v=20261227c", desc: "Feuillet central de Nicole Moreau (Villers-Cotterêts) et départs des deux lignées." },
+    { id: "page-07", page: 7, code: "Planche B2", title: "Planche B2 — Lignée belge d’Ellezelles", src: "previews/pdf-pages/page-07.png?v=20261227c", desc: "Ta grand-mère Hortense Delabre et tes arrière-grands-parents belges Vénérand Delabre et Adèle Hardy." },
+    { id: "page-08", page: 8, code: "Planche B3", title: "Planche B3 — Trou, Petit, Davion et Naftel (Gén. V et VI)", src: "previews/pdf-pages/page-08.png?v=20261227c", desc: "Jean François Trou et Marie Jeanne Petit (1830) et la 6ᵉ génération Trou–Davion / Petit–Naftel." },
+    { id: "page-09", page: 9, code: "Planche B4", title: "Planche B4 — Neuville, Vincourt et Glatigny (Gén. VII)", src: "previews/pdf-pages/page-09.png?v=20261227c", desc: "Tes huit ancêtres de 7ᵉ génération du Val-d’Oise (Trou, Davion, Petit et Philippe Naftel vers 1732)." },
+    { id: "page-10", page: 10, code: "Planche C1", title: "Planche C1 — Louise Serfati et Légende", src: "previews/pdf-pages/page-10.png?v=20261227c", desc: "Ta mère Louise Serfati (et son frère Léon) et légende des quatre terres." },
+    { id: "page-11", page: 11, code: "Planche C2", title: "Planche C2 — Oran et Tlemcen", src: "previews/pdf-pages/page-11.png?v=20261227c", desc: "Tes grands-parents Élie Serfati (rectifieur) et Djohar Bentata, et tes arrière-grands-parents d’Oran et Tlemcen." },
+    { id: "page-12", page: 12, code: "Planche C3", title: "Planche C3 — Hainaut belge (Doyen vers 1725)", src: "previews/pdf-pages/page-12.png?v=20261227c", desc: "Charles François Delabre, Jeanne Catherine Cornil, Marie Augustine Hardy, le doyen Jean-Baptiste Cornil (vers 1725–1815, 90 ans), Nicolas François Delabre et Élisabeth Lagneau." },
+    { id: "page-13", page: 13, code: "Planche C4", title: "Planche C4 — Hainaut belge (vers 1695)", src: "previews/pdf-pages/page-13.png?v=20261227c", desc: "Les 8 ancêtres belges jusque vers 1695 (Delabre–Donfour, Lagneau–Hanselin, Cornil–Mansart, Carlier–Homnoi)." },
   ];
 
   const LIGHTBOX_ITEMS = [
@@ -324,7 +324,7 @@
       id: "master",
       kicker: "Vue d’ensemble · 104 × 52 cm",
       title: "Poster complet assemblé (A1 à C4)",
-      src: "previews/poster-assemble-complet.png",
+      src: "previews/poster-assemble-complet.png?v=20261227c",
       caption: "Rendu des 12 planches A4 découpées et assemblées bord à bord sans aucune fiche coupée.",
     },
     ...POSTER_SHEETS.map((s) => ({
