@@ -3766,7 +3766,13 @@
   // ==================== MAPLIBRE INITIALIZATION & FALLBACK ====================
 
   function checkWebGLSupport() {
-    if (window.location.protocol === "file:" || window.__CARTE_FORCE_SVG__) return false;
+    if (
+      window.location.protocol === "file:" ||
+      window.__CARTE_FORCE_SVG__ ||
+      new URLSearchParams(window.location.search).get("map") === "svg"
+    ) {
+      return false;
+    }
     if (typeof window.maplibregl === "undefined") return false;
     try {
       const canvas = document.createElement("canvas");
