@@ -2578,6 +2578,8 @@ button.carte-roster-tag:hover {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  container-type: inline-size;
+  container-name: step-card;
   border-radius: var(--radius-sm);
   border: 1px solid var(--card-border, var(--rule-strong));
   background: var(--surface-pure);
@@ -2614,6 +2616,7 @@ button.carte-roster-tag:hover {
   flex-direction: column;
   gap: 0.16rem;
   flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
   padding: 0.62rem 0.8rem 0.42rem;
   border: 0;
@@ -2638,6 +2641,8 @@ button.carte-roster-tag:hover {
   align-items: center;
   text-align: center;
   gap: 0.36rem;
+  width: 100%;
+  min-width: 0;
   padding: 0.45rem 0.2rem 0.2rem;
 }
 .step-portrait-ring {
@@ -2665,6 +2670,11 @@ button.carte-roster-tag:hover {
   flex-direction: column;
   align-items: center;
   gap: 0.14rem;
+  width: 100%;
+  min-width: 0;
+}
+.step-hero-copy > * {
+  max-width: 100%;
   min-width: 0;
 }
 .step-hero-tag {
@@ -2674,10 +2684,31 @@ button.carte-roster-tag:hover {
   text-transform: uppercase;
   color: var(--seal);
 }
+.step-hero-birth {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.06rem 0.32rem;
+  max-width: 100%;
+  min-width: 0;
+}
+.step-hero-birth-sep {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.step-hero-place {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
 .step-card-subnote {
   font-size: 0.78rem;
   color: var(--brass-dark);
   font-weight: 600;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.3;
 }
 
 /* Card Typography */
@@ -2760,6 +2791,8 @@ button.carte-roster-tag:hover {
   font-size: 0.83rem;
   font-weight: 600;
   color: var(--ink-soft);
+  max-width: 100%;
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2767,9 +2800,24 @@ button.carte-roster-tag:hover {
 .step-card-place {
   font-size: 0.8rem;
   color: var(--ink-muted);
+  max-width: 100%;
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.step-card.is-tier-focal .step-role-wrap {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.step-card.is-tier-focal .step-kin-label,
+.step-card.is-tier-focal .step-card-dates,
+.step-card.is-tier-focal .step-card-place {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+  line-height: 1.32;
 }
 .step-card-meta-line {
   font-size: 0.78rem;
@@ -2798,7 +2846,10 @@ button.carte-roster-tag:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.4rem;
+  width: 100%;
+  min-width: 0;
   padding: 0.36rem 0.72rem 0.48rem;
   border-top: 1px solid rgba(221, 210, 190, 0.72);
   background: rgba(246, 241, 231, 0.45);
@@ -2810,6 +2861,23 @@ button.carte-roster-tag:hover {
 }
 .step-card.is-tier-grandparent .step-card-actions {
   padding: 0.24rem 0.68rem 0.32rem;
+}
+
+@container step-card (max-width: 405px) {
+  .step-ascend-extra {
+    display: none;
+  }
+}
+@container step-card (max-width: 266px) {
+  .step-card-actions {
+    justify-content: stretch;
+  }
+  .step-btn-dossier,
+  .step-btn-ascend {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+  }
 }
 
 .step-btn-dossier {
@@ -2919,11 +2987,30 @@ button.carte-roster-tag:hover {
   gap: 0.85rem;
 }
 .step-grid[data-layout="portrait-tablet"] .step-hero-copy {
+  flex: 1 1 0;
+  width: auto;
   align-items: flex-start;
+}
+.step-grid[data-layout="portrait-tablet"] .step-hero-birth {
+  justify-content: flex-start;
 }
 .step-grid[data-layout="portrait-tablet"] .step-portrait-ring {
   width: 68px;
   height: 68px;
+}
+.step-grid[data-layout="portrait-tablet"] .step-role-wrap {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.step-grid[data-layout="portrait-tablet"] .step-kin-label,
+.step-grid[data-layout="portrait-tablet"] .step-card-name,
+.step-grid[data-layout="portrait-tablet"] .step-card-dates,
+.step-grid[data-layout="portrait-tablet"] .step-card-place {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+  line-height: 1.3;
 }
 .step-grid[data-layout="portrait-tablet"] .step-portrait-band-label {
   position: relative;
@@ -2946,32 +3033,70 @@ button.carte-roster-tag:hover {
 }
 
 .step-stage[data-layout="portrait-mobile"] {
-  padding: 0.85rem 0.78rem 1rem;
+  padding: 0.8rem 0.62rem 1rem;
 }
 .step-grid[data-layout="portrait-mobile"] {
   display: flex;
   flex-direction: column;
 }
+.step-grid[data-layout="portrait-mobile"] .step-card-main {
+  padding: 0.66rem 0.72rem 0.48rem;
+}
+.step-grid[data-layout="portrait-mobile"] .step-card.is-tier-focal:not(.is-hero) .step-card-main {
+  padding: 0.74rem 0.76rem 0.52rem;
+}
 .step-grid[data-layout="portrait-mobile"] .step-hero-wrap {
   flex-direction: row;
+  align-items: center;
   text-align: left;
-  padding: 0.15rem 0;
-  gap: 0.72rem;
+  padding: 0.12rem 0;
+  gap: 0.68rem;
 }
 .step-grid[data-layout="portrait-mobile"] .step-hero-copy {
+  flex: 1 1 0;
+  width: auto;
   align-items: flex-start;
+  gap: 0.16rem;
+}
+.step-grid[data-layout="portrait-mobile"] .step-hero-birth {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.04rem;
+}
+.step-grid[data-layout="portrait-mobile"] .step-hero-birth-sep {
+  display: none;
+}
+.step-grid[data-layout="portrait-mobile"] .step-hero-place {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 .step-grid[data-layout="portrait-mobile"] .step-portrait-ring {
   width: 58px;
   height: 58px;
 }
+.step-grid[data-layout="portrait-mobile"] .step-role-wrap {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.step-grid[data-layout="portrait-mobile"] .step-kin-label,
+.step-grid[data-layout="portrait-mobile"] .step-card-name,
+.step-grid[data-layout="portrait-mobile"] .step-card-dates,
+.step-grid[data-layout="portrait-mobile"] .step-card-place {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+  line-height: 1.3;
+}
 .step-grid[data-layout="portrait-mobile"] .step-card-name.is-nicole-name {
   font-size: 1.24rem;
+  line-height: 1.14;
 }
 .step-grid[data-layout="portrait-mobile"] .step-portrait-band-label {
-  margin: 0.65rem 0 0.45rem 1.75rem;
+  margin: 0.65rem 0 0.45rem 1.25rem;
   font-family: var(--font-serif);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: var(--brass-dark);
 }
@@ -2979,16 +3104,18 @@ button.carte-roster-tag:hover {
   display: flex;
   flex-direction: column;
   gap: 0.68rem;
-  padding-left: 1.75rem;
+  padding-left: 1.25rem;
 }
 .step-grid[data-layout="portrait-mobile"] .step-card-actions {
-  padding: 0.42rem 0.68rem 0.5rem;
+  padding: 0.44rem 0.64rem 0.52rem;
+  gap: 0.38rem 0.42rem;
 }
 .step-grid[data-layout="portrait-mobile"] .step-btn-dossier,
 .step-grid[data-layout="portrait-mobile"] .step-btn-ascend {
-  min-block-size: 34px;
-  font-size: 0.8rem;
-  padding: 0 0.78rem;
+  min-block-size: 36px;
+  font-size: 0.8125rem;
+  padding: 0 0.6rem;
+  max-width: 100%;
 }
 
 /* ==================== PANEL 2 : VUE D'ENSEMBLE (59 ANCÊTRES) ==================== */

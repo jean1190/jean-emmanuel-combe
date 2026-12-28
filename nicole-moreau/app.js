@@ -1612,7 +1612,11 @@
       const copy = el("span", { class: "step-hero-copy" });
       copy.appendChild(el("span", { class: "step-hero-tag" }, "Point de départ"));
       copy.appendChild(el("span", { class: "step-card-name is-nicole-name" }, person.full_name));
-      copy.appendChild(el("span", { class: "step-card-dates" }, "31\u00a0décembre\u00a01946 · Villers\u2011Cotterêts"));
+      const birthLine = el("span", { class: "step-hero-birth" });
+      birthLine.appendChild(el("span", { class: "step-card-dates" }, "31\u00a0décembre\u00a01946"));
+      birthLine.appendChild(el("span", { class: "step-hero-birth-sep", "aria-hidden": "true" }, "·"));
+      birthLine.appendChild(el("span", { class: "step-card-place step-hero-place" }, "Villers\u2011Cotterêts"));
+      copy.appendChild(birthLine);
       copy.appendChild(el("span", { class: "step-card-subnote" }, "59\u00a0ancêtres sur 7\u00a0générations"));
       heroWrap.appendChild(copy);
       mainBtn.appendChild(heroWrap);
@@ -1689,11 +1693,13 @@
           "data-ascend-id": person.id,
           "aria-label": `Remonter la branche de ${person.full_name} (${ancCount} ancêtre${ancCount > 1 ? "s" : ""} au-delà)`,
         });
-        const label =
-          tier === "parent" && lastStepLayoutMode === "landscape"
-            ? `Remonter cette branche (${ancCount})\u00a0→`
-            : `Remonter (${ancCount})\u00a0→`;
-        ascendBtn.textContent = label;
+        if (tier === "parent" && lastStepLayoutMode === "landscape") {
+          ascendBtn.append("Remonter");
+          ascendBtn.appendChild(el("span", { class: "step-ascend-extra" }, " cette branche"));
+          ascendBtn.append(` (${ancCount})\u00a0→`);
+        } else {
+          ascendBtn.textContent = `Remonter (${ancCount})\u00a0→`;
+        }
         ascendBtn.addEventListener("click", () => setStepFocus(person.id));
         actions.appendChild(ascendBtn);
       } else {
