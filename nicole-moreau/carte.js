@@ -471,7 +471,6 @@
           emergePx: 30,
           emergeDir: "w",
           moveDir: "w",
-          mobileMoveDir: "sw",
           emergeStart: 0.16,
           emergeEnd: 0.22,
         },
@@ -500,6 +499,7 @@
           role: "father",
           dir: "e",
           mobileDir: "e",
+          fallbackDirs: ["e", "w", "ne", "se", "n", "nw", "sw", "s"],
         },
         {
           placeId: "varennes-les-nevers",
@@ -552,7 +552,7 @@
           branchId: "g3-pat-mother-ellezelles",
           emergePx: 24,
           emergeDir: "e",
-          moveDir: "ne",
+          moveDir: "e",
           emergeStart: 0.04,
           emergeEnd: 0.11,
         },
@@ -1941,20 +1941,110 @@
     );
   }
 
+  function overlapsAnyPlaced(rect, placedBoxes) {
+    for (const b of placedBoxes) {
+      const pad = b.isHud ? 2 : 4;
+      if (boxesOverlap(rect, b, pad)) return true;
+    }
+    return false;
+  }
+
   function getHudExclusionZones() {
-    // Topbar holds odometer & toolbar outside the map! Inside the map we only guard the tiny zoom stack & attribution/scale.
+    // Topbar holds odometer & toolbar outside the map! Inside the map we guard only the real rendered HUD controls.
     const isMobile = viewW < 520;
-    const zones = [
-      { x1: viewW - 44, y1: 4, x2: viewW - 4, y2: 74 }, // + / - zoom stack
-      { x1: viewW - 114, y1: viewH - 26, x2: viewW - 4, y2: viewH - 2 }, // MapLibre attribution
-    ];
+    const zones = [];
+    const vp = $("#carte-viewport");
+    const vpRect = vp ? vp.getBoundingClientRect() : null;
+
+    const addElementZone = (el, fallbackRect) => {
+      if (vpRect && el) {
+        const st = window.getComputedStyle(el);
+        if (st.display === "none" || st.visibility === "hidden") return;
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          zones.push({
+            x1: Math.max(0, r.left - vpRect.left),
+            y1: Math.max(0, r.top - vpRect.top),
+            x2: Math.min(viewW, r.right - vpRect.left),
+            y2: Math.min(viewH, r.bottom - vpRect.top),
+            isHud: true,
+          });
+          return;
+        }
+      }
+      if (fallbackRect) zones.push({ ...fallbackRect, isHud: true });
+    };
+
+    addElementZone($(".carte-zoom-stack"), {
+      x1: viewW - (isMobile ? 40 : 44),
+      y1: isMobile ? 6 : 8,
+      x2: viewW - (isMobile ? 6 : 8),
+      y2: isMobile ? 70 : 75,
+    });
+
+    const attribEl = vp ? vp.querySelector(".maplibregl-ctrl-attrib") : null;
+    if (attribEl) {
+      addElementZone(attribEl, {
+        x1: viewW - 36,
+        y1: viewH - 36,
+        x2: viewW - 4,
+        y2: viewH - 4,
+      });
+    } else if (useMapLibre) {
+      zones.push({
+        x1: viewW - 36,
+        y1: viewH - 36,
+        x2: viewW - 4,
+        y2: viewH - 4,
+        isHud: true,
+      });
+    }
+
     if (!isMobile) {
-      zones.push({ x1: 4, y1: viewH - 44, x2: 132, y2: viewH - 4 }); // Scale bar
+      addElementZone($("#carte-scale-bar"), {
+        x1: 10,
+        y1: viewH - 42,
+        x2: 128,
+        y2: viewH - 8,
+      });
     }
     return zones;
   }
 
-  function rectForDirection(ax, ay, boxW, boxH, dir, offset) {
+  // Persistent anchor-lock cache with hysteresis so labels never flip/ping-pong across frames
+  const labelAnchorCache = new Map();
+  let labelCacheCtx = {
+    stepIdx: -1,
+    phaseGroup: "",
+    isFreeExplore: false,
+    viewW: 0,
+    viewH: 0,
+    lastProgress: -1,
+  };
+
+  function syncLabelAnchorCache(stepIdx, phase, freeExplore, progress) {
+    const phaseGroup = freeExplore ? "free" : phase === "arrive" ? "arrive" : "active";
+    const sizeChanged =
+      Math.abs(viewW - labelCacheCtx.viewW) > 2 || Math.abs(viewH - labelCacheCtx.viewH) > 2;
+    const stepChanged = stepIdx !== labelCacheCtx.stepIdx;
+    const modeChanged = freeExplore !== labelCacheCtx.isFreeExplore;
+    const phaseGroupChanged = phaseGroup !== labelCacheCtx.phaseGroup;
+    const rewound = !freeExplore && labelCacheCtx.lastProgress >= 0 && progress < labelCacheCtx.lastProgress - 0.04;
+
+    if (sizeChanged || stepChanged || modeChanged || phaseGroupChanged || rewound) {
+      labelAnchorCache.clear();
+    }
+    labelCacheCtx = {
+      stepIdx,
+      phaseGroup,
+      isFreeExplore: freeExplore,
+      viewW,
+      viewH,
+      lastProgress: progress,
+    };
+  }
+
+  function rawRectForDirection(ax, ay, boxW, boxH, dir, offset, nudgeX = 0, nudgeY = 0) {
     let x1;
     let y1;
     if (dir === "n") {
@@ -1971,68 +2061,230 @@
       y1 = ay - boxH / 2;
     } else if (dir === "ne") {
       x1 = ax + offset;
-      y1 = ay - offset - boxH + 4;
+      y1 = ay - offset - boxH + 2;
     } else if (dir === "nw") {
       x1 = ax - offset - boxW;
-      y1 = ay - offset - boxH + 4;
+      y1 = ay - offset - boxH + 2;
     } else if (dir === "se") {
       x1 = ax + offset;
-      y1 = ay + offset - 4;
+      y1 = ay + offset - 2;
     } else {
       // "sw"
       x1 = ax - offset - boxW;
-      y1 = ay + offset - 4;
+      y1 = ay + offset - 2;
     }
-    x1 = clamp(x1, 10, Math.max(10, viewW - boxW - 10));
-    y1 = clamp(y1, 10, Math.max(10, viewH - boxH - 10));
-    return { x1, y1, x2: x1 + boxW, y2: y1 + boxH, dir };
+    x1 += nudgeX;
+    y1 += nudgeY;
+    const margin = 8;
+    const cx1 = clamp(x1, margin, Math.max(margin, viewW - boxW - margin));
+    const cy1 = clamp(y1, margin, Math.max(margin, viewH - boxH - margin));
+    return {
+      x1: cx1,
+      y1: cy1,
+      x2: cx1 + boxW,
+      y2: cy1 + boxH,
+      dir,
+      offset,
+      nudgeX,
+      nudgeY,
+      clampShift: Math.hypot(cx1 - x1, cy1 - y1),
+      clampShiftY: Math.abs(cy1 - y1),
+    };
+  }
+
+  function rectForDirection(ax, ay, boxW, boxH, dir, offset) {
+    return rawRectForDirection(ax, ay, boxW, boxH, dir, offset, 0, 0);
   }
 
   const DIR_FALLBACKS = {
-    n: ["n", "nw", "ne", "w", "e", "s", "sw", "se"],
-    s: ["s", "sw", "se", "w", "e", "n", "nw", "ne"],
-    e: ["e", "ne", "se", "n", "s", "w", "nw", "sw"],
-    w: ["w", "nw", "sw", "n", "s", "e", "ne", "se"],
-    ne: ["ne", "n", "e", "nw", "se", "s", "w", "sw"],
-    nw: ["nw", "n", "w", "ne", "sw", "s", "e", "se"],
-    se: ["se", "s", "e", "ne", "sw", "n", "w", "nw"],
-    sw: ["sw", "s", "w", "nw", "se", "n", "e", "ne"],
+    n: ["n", "nw", "ne", "w", "e", "sw", "se", "s"],
+    s: ["s", "sw", "se", "w", "e", "nw", "ne", "n"],
+    e: ["e", "ne", "se", "n", "s", "nw", "sw", "w"],
+    w: ["w", "nw", "sw", "n", "s", "ne", "se", "e"],
+    ne: ["ne", "e", "n", "se", "nw", "s", "w", "sw"],
+    nw: ["nw", "w", "n", "sw", "ne", "s", "e", "se"],
+    se: ["se", "e", "s", "ne", "sw", "n", "w", "nw"],
+    sw: ["sw", "w", "s", "nw", "se", "n", "e", "ne"],
   };
 
-  function placeNonOverlappingBox(ax, ay, boxW, boxH, preferredDir, baseOffset, placedBoxes, activeDots) {
-    const dirs = DIR_FALLBACKS[preferredDir] || DIR_FALLBACKS.e;
-    const offsets = [baseOffset, baseOffset + 12, baseOffset + 24];
+  function rectCoversPoint(rect, px, py, pad) {
+    return px >= rect.x1 - pad && px <= rect.x2 + pad && py >= rect.y1 - pad && py <= rect.y2 + pad;
+  }
 
-    const dotPenalty = (rect) => {
-      let score = 0;
-      for (const d of activeDots || []) {
-        if (d.x >= rect.x1 - 5 && d.x <= rect.x2 + 5 && d.y >= rect.y1 - 5 && d.y <= rect.y2 + 5) {
-          score += 1;
-        }
-      }
-      return score;
-    };
+  function evaluateLabelCandidate(rect, ax, ay, placedBoxes, activeDots) {
+    const boxConflict = overlapsAnyPlaced(rect, placedBoxes);
+    const ownDotConflict = rectCoversPoint(rect, ax, ay, 5.5);
+    let otherDotCount = 0;
+    for (const d of activeDots || []) {
+      if (Math.hypot(d.x - ax, d.y - ay) < 1.5) continue;
+      if (rectCoversPoint(rect, d.x, d.y, 4)) otherDotCount += 1;
+    }
+    return { boxConflict, ownDotConflict, otherDotCount };
+  }
 
-    let bestNoOverlap = null;
-    let bestNoOverlapPenalty = Infinity;
+  function sameSideNudgesForDir(dir) {
+    if (dir === "e" || dir === "w") {
+      return [
+        [0, 0],
+        [0, 8],
+        [0, -8],
+        [0, 16],
+        [0, -16],
+      ];
+    }
+    if (dir === "n" || dir === "s") {
+      return [
+        [0, 0],
+        [10, 0],
+        [-10, 0],
+        [20, 0],
+        [-20, 0],
+      ];
+    }
+    return [
+      [0, 0],
+      [0, 8],
+      [0, -8],
+    ];
+  }
 
-    for (const dist of offsets) {
-      for (const dir of dirs) {
-        const rect = rectForDirection(ax, ay, boxW, boxH, dir, dist);
-        if (placedBoxes.some((b) => boxesOverlap(rect, b, 5))) continue;
-        const pen = dotPenalty(rect);
-        if (pen === 0) return rect;
-        if (pen < bestNoOverlapPenalty) {
-          bestNoOverlapPenalty = pen;
-          bestNoOverlap = rect;
-        }
-      }
-      if (bestNoOverlap) return bestNoOverlap;
+  function projectPointForLookahead(lon, lat, pose) {
+    if (useMapLibre && map) {
+      const pxPerRad = (512 * Math.pow(2, pose.zoom)) / (2 * Math.PI);
+      const dx = (((lon - pose.lon) * Math.PI) / 180) * pxPerRad;
+      const dy = (mercY(pose.lat) - mercY(lat)) * pxPerRad;
+      // Approximate subtle perspective foreshortening from MapLibre pitch (8..16 deg)
+      const pitchRad = ((pose.pitch || 0) * Math.PI) / 180;
+      const cosP = Math.cos(pitchRad);
+      const sy = viewH / 2 + dy * cosP;
+      const sx = viewW / 2 + dx;
+      return { x: sx, y: sy };
+    }
+    const m = projectLonLatToMerc(lon, lat);
+    return mercToScreen(m.x, m.y);
+  }
+
+  function computeActorFlightClearance(actor, step, boxW, boxH, dir, offset, hudZones, peerLocks) {
+    if (!actor || !step || !actor.branchId) return 0;
+    const br = branchesById.get(actor.branchId);
+    if (!br || !br.coords || br.coords.length < 2) return 0;
+    const ph = step.phases;
+    const sampleUs = [stepProgress];
+    if (actor.emergeEnd && actor.emergeEnd > stepProgress + 0.005) {
+      sampleUs.push(lerp(stepProgress, actor.emergeEnd, 0.5), actor.emergeEnd);
+    }
+    const nFlight = 15;
+    for (let i = 0; i <= nFlight; i++) {
+      const su = lerp(ph.moveStart, ph.moveEnd, i / nFlight);
+      if (su >= stepProgress - 0.001) sampleUs.push(su);
     }
 
-    // Fallback vertical/horizontal search around anchor to guarantee zero overlap even on dense narrow screens
-    const base = rectForDirection(ax, ay, boxW, boxH, preferredDir, baseOffset);
-    for (let step = 12; step <= 140; step += 12) {
+    let penalty = 0;
+    for (const su of sampleUs) {
+      const t = getActorProgressT(step, actor, su);
+      const pt = sampleBranchAtT(br, t);
+      const pose = evaluateStepCamera(step.index - 1, su);
+      const sp = projectPointForLookahead(pt.lon, pt.lat, pose);
+      const r = rawRectForDirection(sp.x, sp.y, boxW, boxH, dir, offset, 0, 0);
+
+      // Penalize clamping onto own dot (edge squeeze), heavy vertical clamping (which causes jump), or hitting HUD controls
+      if (rectCoversPoint(r, sp.x, sp.y, 5.5)) penalty += 50;
+      if (r.clampShiftY > 12) penalty += Math.min(28, (r.clampShiftY - 12) * 1.2);
+      for (const hz of hudZones) {
+        if (boxesOverlap(r, hz, 1)) penalty += 30;
+      }
+
+      // Check against already-locked sibling actors along the same flight timeline
+      for (const peer of peerLocks || []) {
+        if (su < (peer.actor.emergeStart || 0)) continue;
+        const pBr = branchesById.get(peer.actor.branchId);
+        if (!pBr) continue;
+        const pT = getActorProgressT(step, peer.actor, su);
+        const pPt = sampleBranchAtT(pBr, pT);
+        const pSp = projectPointForLookahead(pPt.lon, pPt.lat, pose);
+        const pRect = rawRectForDirection(pSp.x, pSp.y, peer.boxW, peer.boxH, peer.dir, peer.offset, 0, 0);
+        if (boxesOverlap(r, pRect, 4)) penalty += 35;
+        if (rectCoversPoint(r, pSp.x, pSp.y, 4.5)) penalty += 8;
+      }
+    }
+    return penalty;
+  }
+
+  function placeNonOverlappingBox(ax, ay, boxW, boxH, preferredDir, baseOffset, placedBoxes, activeDots, opts = {}) {
+    const labelKey = opts.labelKey || null;
+    const hudZones = placedBoxes.filter((b) => b.isHud);
+    const prev = labelKey ? labelAnchorCache.get(labelKey) : null;
+
+    // 1. Anchor-lock hysteresis: stay on the locked side whenever possible (including small same-side nudges)
+    if (prev) {
+      const direct = rawRectForDirection(ax, ay, boxW, boxH, prev.dir, prev.offset, 0, 0);
+      const directEv = evaluateLabelCandidate(direct, ax, ay, placedBoxes, activeDots);
+      if (!directEv.boxConflict && !directEv.ownDotConflict) {
+        return direct;
+      }
+      for (const [nx, ny] of sameSideNudgesForDir(prev.dir)) {
+        if (nx === 0 && ny === 0) continue;
+        const cand = rawRectForDirection(ax, ay, boxW, boxH, prev.dir, prev.offset, nx, ny);
+        const ev = evaluateLabelCandidate(cand, ax, ay, placedBoxes, activeDots);
+        if (!ev.boxConflict && !ev.ownDotConflict) {
+          return cand;
+        }
+      }
+    }
+
+    // 2. Choose direction order: from locked dir if switching under hard conflict (angular proximity),
+    // or from custom/preferred fallbacks on first placement.
+    const dirs = prev
+      ? DIR_FALLBACKS[prev.dir] || DIR_FALLBACKS.e
+      : opts.fallbackDirs || DIR_FALLBACKS[preferredDir] || DIR_FALLBACKS.e;
+    const offsets = [baseOffset, baseOffset + 12, baseOffset + 24];
+
+    // Collect already-locked peer actors in this step so first placement avoids future pairwise collisions
+    const peerLocks = [];
+    if (!prev && opts.actor && opts.step) {
+      for (const a of opts.step.actors || []) {
+        if (a.id === opts.actor.id) continue;
+        const pLock = labelAnchorCache.get(`actor:${a.id}`);
+        if (pLock && pLock.boxW) {
+          peerLocks.push({ actor: a, dir: pLock.dir, offset: pLock.offset, boxW: pLock.boxW, boxH: pLock.boxH });
+        }
+      }
+    }
+
+    // On first placement for a moving actor, prefer directions that remain clear of static HUD/edges/peers across flight
+    let bestCand = null;
+    let bestScore = Infinity;
+
+    for (let oi = 0; oi < offsets.length; oi++) {
+      const dist = offsets[oi];
+      for (let di = 0; di < dirs.length; di++) {
+        const dir = dirs[di];
+        const rect = rawRectForDirection(ax, ay, boxW, boxH, dir, dist, 0, 0);
+        const ev = evaluateLabelCandidate(rect, ax, ay, placedBoxes, activeDots);
+        if (ev.boxConflict || ev.ownDotConflict) continue;
+
+        let score = oi * 25 + di * 3 + ev.otherDotCount * 35 + Math.min(8, rect.clampShift * 0.2);
+        if (!prev && opts.actor && opts.step) {
+          score += computeActorFlightClearance(opts.actor, opts.step, boxW, boxH, dir, dist, hudZones, peerLocks);
+        }
+        if (score < bestScore) {
+          bestScore = score;
+          bestCand = rect;
+          if (score === 0) break;
+        }
+      }
+      if (bestCand && bestScore < 6) break;
+    }
+
+    if (bestCand) {
+      if (labelKey) labelAnchorCache.set(labelKey, { dir: bestCand.dir, offset: bestCand.offset, boxW, boxH });
+      return bestCand;
+    }
+
+    // 3. Fallback radial search around anchor to guarantee zero label overlap even on extreme narrow viewports
+    const baseDir = prev ? prev.dir : preferredDir;
+    const base = rawRectForDirection(ax, ay, boxW, boxH, baseDir, baseOffset, 0, 0);
+    for (let step = 10; step <= 140; step += 10) {
       for (const [dx, dy] of [
         [0, -step],
         [0, step],
@@ -2045,12 +2297,14 @@
       ]) {
         const x1 = clamp(base.x1 + dx, 8, Math.max(8, viewW - boxW - 8));
         const y1 = clamp(base.y1 + dy, 8, Math.max(8, viewH - boxH - 8));
-        const cand = { x1, y1, x2: x1 + boxW, y2: y1 + boxH, dir: preferredDir };
-        if (!placedBoxes.some((b) => boxesOverlap(cand, b, 4))) {
+        const cand = { x1, y1, x2: x1 + boxW, y2: y1 + boxH, dir: baseDir, offset: baseOffset };
+        if (!overlapsAnyPlaced(cand, placedBoxes) && !rectCoversPoint(cand, ax, ay, 5.5)) {
+          if (labelKey) labelAnchorCache.set(labelKey, { dir: baseDir, offset: baseOffset, boxW, boxH });
           return cand;
         }
       }
     }
+    if (labelKey) labelAnchorCache.set(labelKey, { dir: baseDir, offset: baseOffset, boxW, boxH });
     return base;
   }
 
@@ -2072,9 +2326,28 @@
     );
   }
 
-  function measureTextWidth(text, fontSize, isBold = true) {
+  let textMeasureCtx = null;
+  function measureTextWidth(text, fontSize, isBold = true, isSerif = false) {
+    const str = String(text || "");
+    if (!str) return 0;
+    if (!textMeasureCtx && typeof document !== "undefined") {
+      try {
+        const c = document.createElement("canvas");
+        textMeasureCtx = c.getContext("2d");
+      } catch {
+        textMeasureCtx = null;
+      }
+    }
+    if (textMeasureCtx) {
+      const weight = isBold ? "700" : "600";
+      const family = isSerif
+        ? '"Fraunces", Georgia, "Liberation Serif", serif'
+        : '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      textMeasureCtx.font = `${weight} ${fontSize}px ${family}`;
+      return Math.ceil(textMeasureCtx.measureText(str).width) + 2;
+    }
     const factor = isBold ? 0.56 : 0.52;
-    return Math.ceil(String(text || "").length * fontSize * factor);
+    return Math.ceil(str.length * fontSize * factor);
   }
 
   // ==================== 3-BEAT CHOREOGRAPHY: WAVES, HEARTHS, DOTS & LABELS ====================
@@ -2343,13 +2616,13 @@
 
     // 5. Render labels according to Free Explore OR the 3-beat choreography!
     const placedBoxes = [...getHudExclusionZones()];
+    const phase = getCurrentPhase(step, stepProgress);
+    syncLabelAnchorCache(currentStepIdx, phase, isFreeExplore, stepProgress);
 
     if (isFreeExplore) {
       renderFreeExploreLabels(labelsHost, visibleItems, placedBoxes, activeDots, vdoSpreadPx, hainautSpreadPx, compactMode);
       return;
     }
-
-    const phase = getCurrentPhase(step, stepProgress);
 
     // ----- BEAT 1 (SLOW) & BEAT 2 (BRISK): EMERGING / MOVING BLUE & RED POINTS + NAMES -----
     if (!reduced && (phase === "intro-nicole" || phase === "intro-parents" || phase === "move")) {
@@ -2428,15 +2701,14 @@
             : emergeT;
 
         if (labelFade > 0.04) {
-          const movePreferredDir = compactMode
-            ? actor.mobileMoveDir || actor.moveDir || actor.emergeDir
-            : actor.moveDir || actor.emergeDir;
+          const stableDir = actor.emergeDir || actor.moveDir || "e";
           actorRenderQueue.push({
             actor,
+            step,
             ax,
             ay,
             opacity: labelFade,
-            dir: phase === "move" ? movePreferredDir : actor.emergeDir,
+            dir: stableDir,
           });
         }
       }
@@ -2447,6 +2719,8 @@
           labelsHost,
           {
             id: item.actor.id,
+            actor: item.actor,
+            step: item.step,
             role: item.actor.role,
             text,
             ax: item.ax,
@@ -2574,6 +2848,7 @@
             sub: compactMode && ac.mobileSub ? ac.mobileSub : ac.sub,
             role: ac.role,
             preferredDir: compactMode ? ac.mobileDir || ac.dir : ac.dir,
+            fallbackDirs: ac.fallbackDirs,
             ax: sp.x,
             ay: sp.y,
             offset: 13,
@@ -2601,6 +2876,7 @@
           sub: compactMode && ac.mobileSub ? ac.mobileSub : ac.sub,
           role: ac.role,
           preferredDir: compactMode ? ac.mobileDir || ac.dir : ac.dir,
+          fallbackDirs: ac.fallbackDirs,
           ax: sp.x,
           ay: sp.y,
           offset: 13,
@@ -2617,7 +2893,7 @@
   function renderPersonPillLabel(host, cfg, placedBoxes, activeDots, compactMode) {
     const fontSize = compactMode ? 11.2 : 12.2;
     const textW = measureTextWidth(cfg.text, fontSize, true);
-    const boxW = Math.min(compactMode ? 156 : 210, textW + 24);
+    const boxW = Math.min(compactMode ? 156 : 210, textW + (compactMode ? 22 : 25));
     const boxH = compactMode ? 23 : 25;
 
     const rect = placeNonOverlappingBox(
@@ -2626,9 +2902,10 @@
       boxW,
       boxH,
       cfg.preferredDir || "e",
-      11,
+      compactMode ? 9 : 11,
       placedBoxes,
-      activeDots
+      activeDots,
+      { labelKey: `actor:${cfg.id}`, actor: cfg.actor, step: cfg.step }
     );
     placedBoxes.push(rect);
 
@@ -2638,6 +2915,7 @@
     const g = svgEl("g", {
       class: "carte-person-label-group",
       "data-actor-label": cfg.id,
+      "data-anchor-dir": rect.dir || cfg.preferredDir || "e",
       opacity: cfg.opacity.toFixed(2),
       style: cfg.personId ? "cursor:pointer;" : "",
     });
@@ -2696,7 +2974,8 @@
       cfg.preferredDir || "n",
       15,
       placedBoxes,
-      activeDots
+      activeDots,
+      { labelKey: `foyer:${cfg.id}` }
     );
     placedBoxes.push(rect);
 
@@ -2705,6 +2984,7 @@
     const g = svgEl("g", {
       class: "carte-person-label-group carte-foyer-label-group",
       "data-foyer-label": cfg.id,
+      "data-anchor-dir": rect.dir || cfg.preferredDir || "n",
       opacity: cfg.opacity.toFixed(2),
       style: "cursor:pointer;",
     });
@@ -2767,17 +3047,18 @@
 
   function renderCityCardLabel(host, cfg, placedBoxes, activeDots, compactMode) {
     const titleLines = cfg.titleLines || [];
-    const titleSize = cfg.isNicole ? (compactMode ? 12.6 : 13.8) : compactMode ? 11.8 : 12.8;
-    const subSize = compactMode ? 10.0 : 10.8;
+    // Match actual CSS font-size rules (.carte-city-label-text: 13px, .is-nicole: 14px, .carte-city-label-sub: 10.6px)
+    const titleSize = cfg.isNicole ? 14 : 13;
+    const subSize = 10.6;
 
     let maxLineW = 0;
     for (const line of titleLines) {
-      maxLineW = Math.max(maxLineW, measureTextWidth(line, titleSize, true));
+      maxLineW = Math.max(maxLineW, measureTextWidth(line, titleSize, true, Boolean(cfg.isNicole)));
     }
     if (cfg.sub) {
-      maxLineW = Math.max(maxLineW, measureTextWidth(cfg.sub, subSize, false));
+      maxLineW = Math.max(maxLineW, measureTextWidth(cfg.sub, subSize, false, false));
     }
-    const boxW = Math.min(compactMode ? 196 : 254, maxLineW + 24);
+    const boxW = Math.min(compactMode ? 210 : 264, maxLineW + 20);
     const titleLineH = compactMode ? 14.5 : 16;
     const subH = cfg.sub ? (compactMode ? 13 : 14.5) : 0;
     const boxH = Math.ceil(titleLines.length * titleLineH + subH + 10);
@@ -2790,7 +3071,8 @@
       cfg.preferredDir || "e",
       cfg.offset || 13,
       placedBoxes,
-      activeDots
+      activeDots,
+      { labelKey: `place:${cfg.placeId}`, fallbackDirs: cfg.fallbackDirs }
     );
     placedBoxes.push(rect);
 
