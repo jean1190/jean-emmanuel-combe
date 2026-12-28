@@ -533,6 +533,7 @@ dialog::backdrop {
   font-size: clamp(1.55rem, 2.3vw, 2.15rem);
   letter-spacing: -0.02em;
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 .section-lead-compact {
@@ -1396,14 +1397,15 @@ button.carte-roster-tag:hover {
 
 .carte-controls {
   display: flex;
-  flex-direction: column;
-  gap: 0.52rem;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.55rem;
 }
 
 .carte-playback-row {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  align-items: stretch;
+  flex-shrink: 0;
 }
 
 .carte-play-btn {
@@ -1412,57 +1414,9 @@ button.carte-roster-tag:hover {
   min-width: 102px;
 }
 
-.carte-step-btns {
-  display: inline-flex;
-  gap: 0.3rem;
-}
-.carte-step-btn {
-  padding: 0.44rem 0.7rem;
-  font-size: 0.88rem;
-  min-width: 38px;
-}
-
-.carte-scrubber-wrap {
-  flex: 1 1 auto;
-  min-width: 80px;
-  display: flex;
-  align-items: center;
-}
-
-input[type="range"].carte-scrubber {
-  --slider-track-size: 6px;
-  --slider-thumb-size: 18px;
-  --slider-fill-color: var(--seal);
-  --slider-track-color: var(--paper-deep);
-  --slider-thumb-color: var(--seal);
-  --slider-progress: calc((var(--control-value, 1) - var(--attr-min, 1)) / (var(--attr-max, 5) - var(--attr-min, 1)) * 100%);
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 28px;
-  background: transparent;
-  cursor: pointer;
-  margin: 0;
-}
-input[type="range"].carte-scrubber::-webkit-slider-runnable-track {
-  height: var(--slider-track-size);
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  background: linear-gradient(to right, var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
-}
-input[type="range"].carte-scrubber::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: var(--slider-thumb-size);
-  height: var(--slider-thumb-size);
-  margin-top: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2 - 1px);
-  border: 2px solid var(--surface-pure);
-  box-shadow: 0 0 0 1.5px var(--seal), 0 2px 6px rgba(26, 22, 18, 0.25);
-  border-radius: 50%;
-  background: var(--slider-thumb-color);
-}
-
 .carte-acts-strip {
+  flex: 1 1 auto;
+  min-width: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.42rem;
@@ -1836,30 +1790,32 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   box-shadow: var(--shadow-soft);
 }
 
-/* Unified Toolbar */
+/* Simplified Editorial Tree Toolbar */
 .tree-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.55rem 0.85rem;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
   border-bottom: 1px solid var(--rule);
   border-radius: var(--radius-md) var(--radius-md) 0 0;
   background: var(--surface-pure);
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
-.tree-mode-group {
-  display: inline-flex;
+.tree-toolbar-utilities {
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
-  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex: 0 1 360px;
+  min-width: 0;
 }
 
 .tree-view-tabs {
   display: inline-flex;
   align-items: center;
-  padding: 2px;
+  padding: 3px;
   border-radius: 999px;
   border: 1px solid var(--rule-strong);
   background: var(--paper);
@@ -1869,13 +1825,13 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 
 .tree-view-tab {
   position: relative;
-  min-block-size: 32px;
-  padding: 0 0.82rem;
+  min-block-size: 34px;
+  padding: 0 0.95rem;
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--ink-soft);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -1893,7 +1849,6 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 }
 .tree-view-tab:focus-visible,
 .tree-registre-btn:focus-visible,
-.tree-mobile-tools-btn:focus-visible,
 .step-crumb-btn:focus-visible,
 .step-back-btn:focus-visible,
 .step-reset-btn:focus-visible,
@@ -1905,100 +1860,15 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   outline-offset: 2px;
 }
 
-.tree-mobile-tools-btn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 0.36rem;
-  min-block-size: 36px;
-  padding: 0 0.72rem;
-  border-radius: 999px;
-  border: 1px solid var(--rule-strong);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.tree-toolbar.is-tools-open .tree-mobile-tools-btn {
-  border-color: var(--seal);
-  background: var(--seal-tint);
-  color: var(--seal);
-}
-.tree-tools-drawer {
-  display: contents;
-}
-
-/* 30-second Genealogical Reading Key (Chapter IV) */
 .arbre-header {
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.75rem;
-}
-.tree-reading-key {
-  width: 100%;
-  border: 1px solid rgba(140, 105, 54, 0.34);
-  border-left: 3.5px solid var(--brass);
-  border-radius: var(--radius-sm);
-  background: #faf5ea;
-}
-.tree-reading-key-summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-block-size: 40px;
-  padding: 0.5rem 0.9rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--ink);
-  cursor: pointer;
-}
-.tree-reading-key-summary::-webkit-details-marker {
-  display: none;
-}
-.tree-reading-key-summary::after {
-  content: "▸";
-  margin-left: auto;
-  color: var(--brass-dark);
-  font-size: 0.9rem;
-  transition: transform 180ms ease;
-}
-.tree-reading-key[open] > .tree-reading-key-summary::after {
-  transform: rotate(90deg);
-}
-.tree-reading-key-ico {
-  color: var(--brass-dark);
-  font-size: 0.78rem;
-}
-.tree-reading-key-body {
-  padding: 0 0.95rem 0.9rem;
-  border-top: 1px solid rgba(140, 105, 54, 0.18);
-}
-.reading-key-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
-  padding-top: 0.75rem;
-}
-.reading-key-item > strong {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 0.95rem;
-  color: var(--ink);
-  margin-bottom: 0.25rem;
-}
-.reading-key-item p {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.52;
-  color: var(--ink-soft);
+  gap: 0.5rem;
 }
 
 .tree-registre-btn {
-  min-block-size: 34px;
-  padding: 0 0.78rem;
+  min-block-size: 36px;
+  padding: 0 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--rule-strong);
   background: var(--surface);
@@ -2873,6 +2743,9 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
 }
 
 .text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 30px;
   padding: 0 0.66rem;
   border-radius: 999px;
@@ -4202,7 +4075,7 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   color: var(--ink-muted);
 }
 
-/* Editorial Historical Callouts & Clickable Riddles (Volet 1) */
+/* Editorial Historical Callouts */
 .hist-callout {
   max-width: min(60ch, 100%);
   margin: 1.05rem 0 1.25rem;
@@ -4211,10 +4084,6 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   border: 1px solid rgba(140, 105, 54, 0.3);
   border-left: 3.5px solid var(--brass);
   background: linear-gradient(180deg, #faf5ea 0%, #f6efe0 100%);
-}
-.hist-callout.is-riddle {
-  border-left-color: var(--seal);
-  background: linear-gradient(180deg, #fbf6ee 0%, #f6ece4 100%);
 }
 .hist-callout-eyebrow {
   display: inline-flex;
@@ -4226,9 +4095,6 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   letter-spacing: 0.06em;
   color: var(--brass-dark);
   margin-bottom: 0.28rem;
-}
-.hist-callout.is-riddle .hist-callout-eyebrow {
-  color: var(--seal);
 }
 .hist-callout-orn {
   font-size: 0.68rem;
@@ -4247,53 +4113,6 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   font-size: 0.96rem;
   line-height: 1.62;
   color: var(--ink-soft);
-}
-.hist-riddle-details {
-  margin-top: 0.65rem;
-}
-.hist-riddle-summary {
-  list-style: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-block-size: 38px;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid var(--seal);
-  background: var(--surface-pure);
-  color: var(--seal);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-.hist-riddle-summary::-webkit-details-marker {
-  display: none;
-}
-.hist-riddle-summary::before {
-  content: "▸";
-  font-size: 0.82rem;
-  transition: transform 180ms ease;
-}
-.hist-riddle-details[open] > .hist-riddle-summary::before {
-  transform: rotate(90deg);
-}
-.hist-riddle-summary:hover {
-  background: var(--seal);
-  color: #fffdf9;
-}
-.hist-riddle-answer {
-  margin-top: 0.65rem;
-  padding: 0.62rem 0.85rem;
-  border-radius: var(--radius-xs);
-  border-left: 3px solid var(--seal);
-  background: var(--surface-pure);
-}
-.hist-riddle-answer p {
-  margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.6;
-  color: var(--ink);
 }
 
 /* Clickable Inline Glossary Tooltip Triggers & Native Popover */
@@ -4333,21 +4152,6 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   line-height: 1;
   transform: translateY(-0.1em);
   flex-shrink: 0;
-}
-.dialog-sosa-pill.term-tip-btn {
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  padding: 0.22rem 0.62rem;
-  background: var(--paper);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-  min-height: 30px;
-  align-items: center;
-}
-.dialog-sosa-pill.term-tip-btn:hover {
-  border-color: var(--brass);
-  color: var(--ink);
 }
 .dialog-folio-meta-main {
   display: inline-flex;
@@ -5445,18 +5249,17 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   }
   .tree-toolbar {
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.55rem;
+  }
+  .tree-toolbar-utilities {
+    flex: 1 1 260px;
   }
   .tree-search-wrap {
-    flex: 1 1 200px;
+    flex: 1 1 180px;
     max-width: none;
   }
-  .tree-branch-filters {
-    width: 100%;
-    flex-wrap: wrap;
-  }
   .tree-stage {
-    height: 480px;
+    height: 440px;
   }
   .imprimer-split {
     grid-template-columns: 1fr;
@@ -5464,16 +5267,6 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   }
   .chapter-finale {
     min-height: 70svh;
-  }
-}
-
-@media (max-width: 1180px) {
-  .tree-toolbar {
-    flex-wrap: wrap;
-  }
-  .tree-branch-filters .filter-pill {
-    padding: 0.34rem 0.6rem;
-    font-size: 0.8125rem;
   }
 }
 
@@ -5493,71 +5286,42 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   }
 
   .chapter-arbre {
-    padding: 1.25rem 0 1.5rem;
-  }
-  .reading-key-grid {
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
+    padding: 1.35rem 0 1.6rem;
   }
   .tree-toolbar {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.48rem;
-    padding: 0.55rem 0.65rem;
-  }
-  .tree-mode-group {
-    width: 100%;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.38rem;
+    gap: 0.52rem;
+    padding: 0.6rem 0.68rem;
   }
   .tree-view-tabs {
-    grid-column: 1 / -1;
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .tree-view-tab {
-    padding: 0 0.45rem;
-    font-size: 0.8125rem;
+    min-block-size: 40px;
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
     text-align: center;
   }
-  .tree-registre-btn {
-    padding: 0 0.68rem;
-    font-size: 0.8125rem;
-  }
-  .tree-mobile-tools-btn {
-    display: inline-flex;
+  .tree-toolbar-utilities {
     width: 100%;
-  }
-  .tree-tools-drawer {
-    display: none;
-  }
-  .tree-toolbar.is-tools-open .tree-tools-drawer {
-    display: flex;
-    flex-direction: column;
-    gap: 0.48rem;
+    flex: 0 0 auto;
+    gap: 0.42rem;
   }
   .tree-search-wrap {
-    flex: 0 0 auto;
-    width: 100%;
+    flex: 1 1 auto;
     max-width: none;
     min-width: 0;
   }
   .tree-search-results {
     min-width: 0;
   }
-  .tree-branch-filters {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.32rem;
-  }
-  .tree-branch-filters .filter-pill {
-    justify-content: center;
-    padding: 0.38rem 0.4rem;
-    font-size: 0.8125rem;
-    gap: 0.28rem;
-    min-width: 0;
+  .tree-registre-btn {
+    min-block-size: 38px;
+    padding: 0 0.78rem;
+    font-size: 0.84rem;
   }
   .step-breadcrumb-bar {
     flex-direction: column;
@@ -5592,49 +5356,60 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
   .step-reset-btn {
     padding: 0 0.72rem;
     font-size: 0.8125rem;
-    min-block-size: 36px;
+    min-block-size: 38px;
   }
   .overview-controls-bar {
-    padding: 0.5rem 0.62rem;
-    gap: 0.45rem;
-    flex-direction: column;
-    align-items: stretch;
+    padding: 0.42rem 0.62rem;
+    justify-content: center;
+  }
+  .overview-hint {
+    display: none;
   }
   .overview-controls-bar .btn-tree-fs {
     display: inline-flex;
   }
   .zoom-group {
     width: 100%;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.32rem;
-    border-radius: var(--radius-sm);
-    padding: 0.35rem 0.48rem;
+    justify-content: space-between;
+    gap: 0.2rem;
+    padding: 0.22rem 0.38rem;
   }
-  .zoom-group .icon-btn,
+  .zoom-group .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
   .zoom-group .text-btn {
-    font-size: 0.8125rem;
+    font-size: 0.84rem;
     min-height: 34px;
+    padding: 0 0.6rem;
   }
   .tree-stage {
-    height: 380px;
+    height: clamp(265px, 38dvh, 305px);
   }
   .overview-selection-bar {
     flex-direction: column;
     align-items: stretch;
-    padding: 0.58rem 0.68rem;
-    gap: 0.5rem;
+    padding: 0.65rem 0.72rem;
+    gap: 0.58rem;
   }
   .overview-sel-actions {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
   }
   .overview-sel-actions .btn-sm-seal,
   .overview-sel-actions .btn-sm-quiet {
+    width: 100%;
+    min-width: 0;
+    min-block-size: 42px;
     justify-content: center;
-    padding: 0.44rem 0.48rem;
-    font-size: 0.8125rem;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.84rem;
+    line-height: 1.2;
+    white-space: normal;
+    text-align: center;
+    overflow: visible;
   }
 
   .header-bar {
@@ -5835,23 +5610,26 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
     padding: 0.36rem 0.68rem;
     font-size: 0.8125rem;
   }
-  .carte-play-btn {
-    padding: 0.4rem 0.78rem;
-    font-size: 0.84rem;
-    min-width: 96px;
+  .carte-controls {
+    flex-direction: column;
+    gap: 0.46rem;
   }
-  .carte-step-btn {
-    padding: 0.38rem 0.54rem;
-    min-width: 36px;
-    font-size: 0.875rem;
+  .carte-playback-row {
+    width: 100%;
+  }
+  .carte-play-btn {
+    width: 100%;
+    padding: 0.52rem 0.85rem;
+    font-size: 0.88rem;
+    min-block-size: 42px;
   }
   .carte-acts-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.32rem;
+    gap: 0.36rem;
   }
   .carte-act-pill {
     align-items: flex-start;
-    padding: 0.36rem 0.5rem;
+    padding: 0.4rem 0.54rem;
     text-align: left;
     min-height: 44px;
   }
@@ -5865,20 +5643,34 @@ input[type="range"].carte-scrubber::-webkit-slider-thumb {
     line-height: 1.15;
   }
 
-  /* Section 3 — Histoires Horizontal Scroll-Snap Carousel on Mobile */
+  /* Section 3 — Histoires Horizontal Scroll-Snap Carousel on Mobile (Full-width stacked header) */
   .section-header-inline {
-    align-items: flex-end;
-    margin-bottom: 0.85rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.72rem;
+    margin-bottom: 0.95rem;
+  }
+  .section-header-copy {
+    width: 100%;
   }
   .section-header-inline h2 {
-    font-size: 1.38rem;
-    white-space: nowrap;
+    font-size: 1.48rem;
+    white-space: normal;
+    text-wrap: balance;
   }
   .section-lead-compact {
-    font-size: 0.84rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    max-width: none;
   }
   .stories-carousel-controls {
     display: inline-flex;
+    align-self: flex-start;
+    gap: 0.45rem;
+  }
+  .carousel-arrow-btn {
+    width: 40px;
+    height: 40px;
   }
   .stories-gallery {
     display: flex;

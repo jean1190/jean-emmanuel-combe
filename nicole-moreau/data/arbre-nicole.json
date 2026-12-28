@@ -3830,12 +3830,10 @@
       "callouts": [
         {
           "after_para": 0,
-          "kind": "riddle",
+          "kind": "context",
           "eyebrow": "Clin d'œil · Calendrier républicain",
-          "title": "Et si tu étais née sous la Révolution ?",
-          "question": "Entre 1793 et 1805, la République remplace nos mois par des noms inspirés des saisons : vendémiaire (vendanges), pluviôse (pluie), thermidor (chaleur), fructidor (fruits). Et ton 31 décembre, sais-tu quel jour ce serait ?",
-          "summary_label": "Voir la réponse →",
-          "answer": "Tu serais née un 10 nivôse — le mois de la neige ! Et à la place des semaines de sept jours, on vivait au rythme de « décades » de dix jours."
+          "title": "Ton 31 décembre sous la Révolution : un 10 nivôse",
+          "text": "Entre 1793 et 1805, la République remplace nos mois par des noms inspirés des saisons — vendémiaire (vendanges), pluviôse (pluie), thermidor (chaleur), fructidor (fruits) — et remplace la semaine par des « décades » de dix jours. Sous ce calendrier, ton 31 décembre aurait été un 10 nivôse, le mois de la neige !"
         }
       ]
     },
@@ -3874,12 +3872,10 @@
         },
         {
           "after_para": 2,
-          "kind": "riddle",
-          "eyebrow": "Petite devinette",
-          "title": "Du vin à Cergy et Éragny ?",
-          "question": "À ton avis, quelle était la plus grande région viticole de France sous Louis XVI ? Bordeaux ? La Bourgogne ?",
-          "summary_label": "Voir la réponse →",
-          "answer": "L'Île-de-France ! Au XVIIIe siècle, les coteaux d'Éragny, Cergy et Jouy-le-Moutier étaient couverts de vignes qui alimentaient Paris par l'Oise et la Seine. Après 1830, le chemin de fer (qui fit venir les vins du Midi) puis le phylloxéra firent disparaître ces vignes : voilà pourquoi tes ancêtres passent de vignerons à cultivateurs dans les actes !"
+          "kind": "context",
+          "eyebrow": "Clin d'œil d'archive",
+          "title": "L'Île-de-France, premier vignoble sous Louis XVI",
+          "text": "Au XVIIIe siècle, l'Île-de-France était la plus grande région viticole de France : les coteaux d'Éragny, Cergy et Jouy-le-Moutier alimentaient Paris par l'Oise et la Seine. Après 1830, le chemin de fer (qui fit venir les vins du Midi) puis le phylloxéra firent reculer ces vignes, expliquant pourquoi tes ancêtres passent de vignerons à cultivateurs dans les actes."
         }
       ]
     },

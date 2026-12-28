@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F1E7' stroke='%238C6936' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='700' fill='%231A1612'%3ENM%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Édition patrimoniale pour les 80 ans de Nicole Moreau : film documentaire Full HD, atlas animé des origines, neuf histoires de famille, arbre généalogique interactif de 59 ancêtres sur 7 générations (de 1695 à 1946) et grand arbre A4 à imprimer.">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="styles.css?v=20261228c">
+  <link rel="stylesheet" href="styles.css?v=20261228f">
 </head>
 <body>
   <a class="skip-link" href="#film">Aller au contenu principal</a>
@@ -210,10 +210,6 @@
               <button type="button" class="carte-tool-btn" id="carte-btn-folio-toggle" hidden>
                 <span id="carte-folio-toggle-label">Récit</span>
               </button>
-              <button type="button" class="carte-tool-btn carte-tool-secondary" id="carte-btn-explore" title="Zoomer et parcourir librement">
-                <span class="carte-label-desktop">Explorer</span>
-                <span class="carte-label-mobile">Explorer</span>
-              </button>
               <button type="button" class="carte-tool-btn" id="carte-btn-refocus" hidden title="Recadrer sur la séquence">
                 <span class="carte-label-desktop">Recadrer</span>
                 <span class="carte-label-mobile">Recadrer</span>
@@ -273,27 +269,6 @@
                   <span class="carte-play-icon" id="carte-play-icon" aria-hidden="true">▶</span>
                   <span id="carte-play-label">Lancer le voyage</span>
                 </button>
-                <div class="carte-step-btns">
-                  <button type="button" class="btn-outline carte-step-btn" id="carte-btn-prev" aria-label="Étape précédente">←</button>
-                  <button type="button" class="btn-outline carte-step-btn" id="carte-btn-next" aria-label="Étape suivante">→</button>
-                </div>
-                <div class="carte-scrubber-wrap">
-                  <label class="sr-only" for="carte-scrubber">Progression des quatre étapes de la carte</label>
-                  <input
-                    type="range"
-                    id="carte-scrubber"
-                    class="carte-scrubber"
-                    min="0"
-                    max="400"
-                    step="1"
-                    value="100"
-                    list="carte-act-ticks"
-                  >
-                  <datalist id="carte-act-ticks">
-                    <option value="0"></option><option value="100"></option><option value="200"></option>
-                    <option value="300"></option><option value="400"></option>
-                  </datalist>
-                </div>
               </div>
               <div class="carte-acts-strip" id="carte-acts-strip" role="group" aria-label="Choisir une étape de la carte"></div>
             </div>
@@ -344,84 +319,36 @@
             <h2 id="arbre-heading">L’Arbre généalogique</h2>
             <p class="section-lead-compact">Remonte ta lignée pas à pas, génération après génération, ou déploie la vue d’ensemble des 59&#160;ancêtres établis sur actes&#160;originaux.</p>
           </div>
-          <details class="tree-reading-key" id="tree-reading-key">
-            <summary class="tree-reading-key-summary">
-              <span class="tree-reading-key-ico" aria-hidden="true">◆</span>
-              <span>Clé de lecture (en 30&#160;secondes)</span>
-            </summary>
-            <div class="tree-reading-key-body">
-              <div class="reading-key-grid">
-                <div class="reading-key-item">
-                  <strong>Le jeu des numéros «&#160;Sosa&#160;»</strong>
-                  <p>Tu es le <strong>n°&#160;1</strong>. Ensuite, pour chaque personne&#8239;: <strong>le père = ×&#160;2</strong> (toujours pair) et <strong>la mère = ×&#160;2&#160;+&#160;1</strong> (toujours impair)&#8239;! Toi&#160;=&#160;1 → ton père&#160;=&#160;2, ta mère&#160;=&#160;3 → tes grands-parents&#160;=&#160;4, 5, 6 et 7.</p>
-                </div>
-                <div class="reading-key-item">
-                  <strong>Les sigles ANOM et AGATHA</strong>
-                  <p><strong>ANOM</strong> désigne les Archives nationales d’Outre&#8209;Mer (actes d’Oran et Tlemcen). <strong>AGATHA</strong> est le portail officiel des Archives de l’État en Belgique (actes du Hainaut).</p>
-                </div>
-                <div class="reading-key-item">
-                  <strong>L’orthographe «&#160;à l’oreille&#160;»</strong>
-                  <p>Avant la carte d’identité, curés et secrétaires de mairie notaient les noms comme ils les entendaient&#8239;: <em>Delabre</em> devenait <em>Delabie</em> ou <em>le Labre</em>, et <em>Marie Thérèse</em> s’est même transformée en tendre <em>Marie Chérie</em>&#8239;!</p>
-                </div>
-              </div>
-            </div>
-          </details>
         </header>
 
         <div class="tree-shell" id="tree-shell">
           <div class="tree-frame" id="tree-frame">
-            <!-- BARRE D'OUTILS UNIFIÉE : VUES · RECHERCHE · LIGNÉES -->
-            <div class="tree-toolbar" id="tree-toolbar" role="toolbar" aria-label="Modes d’affichage, recherche et lignées de l’arbre">
-              <div class="tree-mode-group">
-                <div class="tree-view-tabs" role="tablist" aria-label="Mode de lecture de l’arbre">
-                  <button
-                    type="button"
-                    role="tab"
-                    id="tab-tree-step"
-                    class="tree-view-tab"
-                    data-tree-mode="step"
-                    aria-selected="true"
-                  >
-                    <span>Pas à pas</span>
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    id="tab-tree-overview"
-                    class="tree-view-tab"
-                    data-tree-mode="overview"
-                    aria-selected="false"
-                  >
-                    <span>Vue d’ensemble</span>
-                  </button>
-                </div>
-
+            <!-- BARRE D'OUTILS ÉPURÉE : VUES · RECHERCHE · REGISTRE -->
+            <div class="tree-toolbar" id="tree-toolbar" role="toolbar" aria-label="Modes d’affichage et recherche dans l’arbre">
+              <div class="tree-view-tabs" role="tablist" aria-label="Mode de lecture de l’arbre">
                 <button
                   type="button"
-                  class="tree-registre-btn"
-                  id="btn-open-registre"
-                  title="62 fiches : toi, tes 59 ancêtres directs et 2 oncles"
+                  role="tab"
+                  id="tab-tree-step"
+                  class="tree-view-tab"
+                  data-tree-mode="step"
+                  aria-selected="true"
                 >
-                  <span class="lbl-full">Registre (62&#160;fiches)</span>
-                  <span class="lbl-short">Registre&#160;(62)</span>
+                  <span>Pas à pas</span>
                 </button>
-
                 <button
                   type="button"
-                  class="tree-mobile-tools-btn"
-                  id="btn-tree-mobile-tools"
-                  aria-expanded="false"
-                  aria-controls="tree-tools-drawer"
+                  role="tab"
+                  id="tab-tree-overview"
+                  class="tree-view-tab"
+                  data-tree-mode="overview"
+                  aria-selected="false"
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"/>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                  </svg>
-                  <span>Rechercher / Filtrer</span>
+                  <span>Vue d’ensemble</span>
                 </button>
               </div>
 
-              <div class="tree-tools-drawer" id="tree-tools-drawer">
+              <div class="tree-toolbar-utilities">
                 <div class="tree-search-wrap" id="tree-search-wrap">
                   <div class="search-field tree-search-field">
                     <label class="sr-only" for="tree-search">Rechercher un ancêtre par nom, village ou métier</label>
@@ -443,18 +370,14 @@
                   <div class="tree-search-results" id="tree-search-results" role="listbox" aria-label="Ancêtres correspondants" hidden></div>
                 </div>
 
-                <div class="tree-branch-filters" role="group" aria-label="Accès rapide par origine familiale">
-                  <button type="button" class="filter-pill is-active" data-branch="all" aria-pressed="true">Toutes</button>
-                  <button type="button" class="filter-pill" data-branch="val-doise-aisne" aria-pressed="false">
-                    <span class="swatch swatch-vda" aria-hidden="true"></span><span class="lbl-full">Val&#8209;d’Oise &amp; Aisne</span><span class="lbl-short">Val&#8209;d’Oise</span>
-                  </button>
-                  <button type="button" class="filter-pill" data-branch="belgique-hainaut" aria-pressed="false">
-                    <span class="swatch swatch-bel" aria-hidden="true"></span><span class="lbl-full">Hainaut belge</span><span class="lbl-short">Hainaut</span>
-                  </button>
-                  <button type="button" class="filter-pill" data-branch="oran-tlemcen" aria-pressed="false">
-                    <span class="swatch swatch-ora" aria-hidden="true"></span><span class="lbl-full">Oran &amp; Nièvre</span><span class="lbl-short">Oran</span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  class="tree-registre-btn"
+                  id="btn-open-registre"
+                  title="Registre complet des 62 fiches d’archives"
+                >
+                  <span>Registre</span>
+                </button>
               </div>
             </div>
 
@@ -498,15 +421,12 @@
             >
               <div class="overview-controls-bar" role="region" aria-label="Navigation dans la vue d’ensemble">
                 <p class="overview-hint">
-                  <span class="lbl-full">Vue d’ensemble des 59&#160;ancêtres · Glisse pour te déplacer, clique une fiche pour l’explorer</span>
-                  <span class="lbl-short">59&#160;ancêtres · Glisse et zoome</span>
+                  <span class="lbl-full">59&#160;ancêtres · Glisse pour te déplacer, clique une fiche pour l’ouvrir</span>
                 </p>
                 <div class="zoom-group" id="zoom-controls" role="group" aria-label="Zoom et cadrage">
                   <button type="button" class="icon-btn" id="btn-zoom-out" aria-label="Dézoomer">−</button>
-                  <span class="zoom-readout" id="zoom-readout" aria-live="polite">100&#160;%</span>
                   <button type="button" class="icon-btn" id="btn-zoom-in" aria-label="Zoomer">+</button>
-                  <button type="button" class="text-btn" id="btn-zoom-fit"><span class="lbl-full">Tout voir (vue globale)</span><span class="lbl-short">Tout voir</span></button>
-                  <button type="button" class="text-btn" id="btn-zoom-nicole">Centrer sur Nicole</button>
+                  <button type="button" class="text-btn" id="btn-zoom-fit">Tout voir</button>
                   <button type="button" class="text-btn btn-tree-fs" id="btn-tree-fullscreen" aria-label="Afficher l’arbre en plein écran">
                     <span id="tree-fs-label">Plein écran</span>
                   </button>
@@ -525,13 +445,13 @@
 
               <div class="overview-selection-bar" id="overview-selection-bar" aria-live="polite">
                 <div class="overview-sel-info">
-                  <span class="overview-sel-badge" id="overview-sel-badge">Gén.&#160;I · Sosa&#160;1</span>
+                  <span class="overview-sel-badge" id="overview-sel-badge">Gén.&#160;I</span>
                   <strong class="overview-sel-name" id="overview-sel-name">Nicole Moreau</strong>
                   <span class="overview-sel-meta" id="overview-sel-meta">31&#160;décembre&#160;1946 · Villers&#8209;Cotterêts</span>
                 </div>
                 <div class="overview-sel-actions">
                   <button type="button" class="btn-seal btn-sm-seal" id="btn-overview-explore">
-                    <span>Explorer cette branche</span>
+                    <span>Voir la branche</span>
                     <span aria-hidden="true">→</span>
                   </button>
                   <button type="button" class="btn-quiet btn-sm-quiet" id="btn-overview-dossier">
@@ -667,9 +587,8 @@
         <p><em>Pour ton 80ᵉ&#160;printemps, Maman</em><span>59&#160;ancêtres&#160;· 7&#160;générations&#160;· 3&#160;lignées</span></p>
       </div>
       <div class="nav-drawer-secondary">
-        <button type="button" class="btn-seal" id="btn-drawer-explorer">Explorer les 59&#160;ancêtres</button>
         <button type="button" class="btn-outline" id="btn-drawer-registre">Registre complet (62&#160;fiches)</button>
-        <span class="drawer-registre-note">62&#160;fiches&#8239;: toi, tes 59&#160;ancêtres et 2&#160;oncles</span>
+        <span class="drawer-registre-note">Toi, tes 59&#160;ancêtres et 2&#160;oncles</span>
       </div>
     </div>
   </dialog>
@@ -887,10 +806,10 @@
     <p class="term-tip-body" id="term-tip-body"></p>
   </div>
 
-  <script src="data/arbre-nicole.js?v=20261228c"></script>
+  <script src="data/arbre-nicole.js?v=20261228f"></script>
   <script src="data/carte-geo.js"></script>
   <script src="vendor/maplibre-gl.js"></script>
-  <script src="carte.js?v=20261228e"></script>
-  <script src="app.js?v=20261228c"></script>
+  <script src="carte.js?v=20261228f"></script>
+  <script src="app.js?v=20261228f"></script>
 </body>
 </html>

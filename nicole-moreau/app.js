@@ -405,6 +405,7 @@
   }
 
   // ==================== HISTORICAL GLOSSARY & POPOVER TOOLTIPS ====================
+  // Reserved exclusively for opaque archival/legal terms inside the 9 chronicles (at most once per chronicle).
 
   const HISTORICAL_GLOSSARY = [
     {
@@ -414,76 +415,22 @@
       body: "Orfèvre de la mécanique : avec une meule de haute précision, il ajustait au centième de millimètre des pièces d’acier (essieux, cylindres de locomotives) aux ateliers ferroviaires PLM.",
     },
     {
-      key: "manouvrier",
-      pattern: /\bmanouvriers?\b/i,
-      title: "Manouvrier",
-      body: "Ouvrier agricole qui ne possède pas assez de terre pour vivre et loue ses bras à la journée — payé chaque soir de travail effectué, sans filet en cas de pluie ou de maladie.",
-    },
-    {
-      key: "journalier",
-      pattern: /\bjournaliers?\b/i,
-      title: "Journalier",
-      body: "Littéralement payé à la journée : il louait ses bras selon la saison (moissons l’été, bois ou battage l’hiver), contrairement au cultivateur qui exploitait sa propre terre ou une ferme louée.",
-    },
-    {
-      key: "cultivateur",
-      pattern: /\bcultivat(?:eur|rice)s?\b/i,
-      title: "Cultivateur",
-      body: "Paysan qui exploite ses propres parcelles ou une ferme louée. Dans le Val‑d’Oise, tes ancêtres passent de vignerons à cultivateurs après 1830 avec le recul de la vigne.",
-    },
-    {
-      key: "vigneron",
-      pattern: /\bvigneron(?:ne)?s?\b/i,
-      title: "Vigneron d’Île‑de‑France",
-      body: "Au XVIIIᵉ siècle, l’Île‑de‑France était le plus grand vignoble de France ! Tes aïeux d’Éragny, Cergy et Jouy‑le‑Moutier descendaient leurs tonneaux vers Paris par l’Oise et la Seine.",
-    },
-    {
-      key: "domestique",
-      pattern: /\bdomestiques?\b/i,
-      title: "Domestique venue de Belgique",
-      body: "Vers 1890, la crise du lin pousse de nombreuses jeunes Wallonnes à partir « en place » comme domestiques autour de Paris : c’est ce qui fait se croiser tes lignées belge et française.",
-    },
-    {
-      key: "ouvrier-bois",
-      pattern: /\bouvrier de bois\b/i,
-      title: "Ouvrier de bois",
-      body: "Artisan forestier des collines du Hainaut (bûcheron, scieur de long, façonnier de perches et de bois) vivant au rythme des coupes forestières.",
-    },
-    {
-      key: "maitre-tailleur",
-      pattern: /\bma[îi]tres?\s+tailleurs?(?:\s+d[’']habits)?\b/i,
-      title: "Maître tailleur d’habits",
-      body: "Artisan urbain reçu dans sa corporation après apprentissage, compagnonnage et réalisation d’un « chef‑d’œuvre » devant ses pairs. Les corporations ont été abolies en 1791.",
-    },
-    {
-      key: "syndic",
-      pattern: /\bsyndic\b/i,
-      title: "Syndic",
-      body: "Représentant élu d’une corporation de métier ou d’une paroisse sous l’Ancien Régime, chargé de présider les assemblées et de défendre ses confrères.",
-    },
-    {
-      key: "brocanteur",
-      pattern: /\bbrocanteur\b/i,
-      title: "Brocanteur à Oran (1884)",
-      body: "Marchand de tissus, ustensiles et objets de seconde main dans le quartier populaire cosmopolite du Village Nègre (aujourd’hui Médina Jdida) à Oran.",
-    },
-    {
-      key: "garde-champetre",
-      pattern: /\bgarde[\u2011-]champ[êe]tre\b/i,
-      title: "Garde‑champêtre témoin",
-      body: "Agent communal chargé de veiller sur les champs et chemins. Dans les mairies rurales d’autrefois, il servait couramment de témoin officiel quand un père venait déclarer une naissance.",
-    },
-    {
       key: "isr",
       pattern: /(?:Mention\s+«[\s\u00a0]*)?Isr\./,
       title: "Mention « Isr. » et décret Crémieux (1870)",
       body: "Abréviation d’« israélite » sur les registres d’Oran : depuis le décret Crémieux du 24 octobre 1870, les familles juives d’Algérie étaient citoyennes françaises à part entière.",
     },
     {
+      key: "jugement-declaratif",
+      pattern: /\bjugement(?:\s+d[ée]claratif)?(?:\s+du\s+tribunal)?\b/i,
+      title: "Jugement déclaratif de décès",
+      body: "Quand un soldat tombait au front sans que son corps puisse être retrouvé, seul un jugement du tribunal civil — parfois plusieurs années après — officialisait son décès dans les registres de la mairie.",
+    },
+    {
       key: "calendrier-rep",
       pattern: /\b(?:pluvi[ôo]se|fructidor|vend[ée]miaire|thermidor|niv[ôo]se)\b/i,
       title: "Calendrier républicain (1793–1805)",
-      body: "Calendrier de la Révolution inspiré des saisons : vendémiaire (vendanges), pluviôse (pluie), thermidor (chaleur), fructidor (fruits). Ton 31 décembre aurait été un 10 nivôse (le mois de la neige) !",
+      body: "Calendrier de la Révolution inspiré des saisons : vendémiaire (vendanges), pluviôse (pluie), thermidor (chaleur), fructidor (fruits). Ton 31 décembre aurait été un 10 nivôse (le mois de la neige).",
     },
     {
       key: "temple-decadaire",
@@ -492,58 +439,28 @@
       body: "Ancienne église réquisitionnée sous le Directoire : pendant deux ans seulement, tous les couples du canton devaient s’y marier ensemble le 10ᵉ jour (décadi), avant que Bonaparte ne supprime cette loi.",
     },
     {
-      key: "jemmapes",
-      pattern: /\b(?:d[ée]partement\s+de\s+)?Jemmapes\b/i,
-      title: "Département de Jemmapes (Empire français)",
-      body: "De 1795 à 1814, le Hainaut belge faisait partie de la France de Napoléon, la Belgique indépendante n’étant née qu’en 1830. Aucune erreur sur l’acte de 1806 !",
+      key: "table-decennale",
+      pattern: /\btables?\s+d[ée]cennales?\b/i,
+      title: "Table décennale",
+      body: "Index alphabétique dressé tous les dix ans par chaque mairie pour retrouver rapidement un acte de naissance, de mariage ou de décès.",
     },
     {
-      key: "pays-bas-autrichiens",
-      pattern: /\bPays[\u2011-]Bas\s+autrichiens\b/i,
-      title: "Pays‑Bas autrichiens",
-      body: "Nom du territoire belge actuel au XVIIIᵉ siècle, alors rattaché à l’Empire d’Autriche. Tes ancêtres d’Ellezelles ont vécu sous quatre drapeaux sans quitter leur village !",
+      key: "syndic",
+      pattern: /\bsyndic\b/i,
+      title: "Syndic de corporation",
+      body: "Représentant élu d’une corporation de métier sous l’Ancien Régime, chargé de présider les assemblées d’artisans et de défendre ses confrères.",
     },
     {
       key: "cent-feux",
       pattern: /\b100\s+feux\b/i,
       title: "Paroisse de 100 feux",
-      body: "Un « feu » correspondait à une cheminée, soit une famille d’environ 4 à 5 personnes. En 1789, Éragny était donc un petit village vigneron d’environ 450 habitants où tout le monde se connaissait.",
+      body: "Un « feu » correspondait à une cheminée, soit une famille d’environ 4 à 5 personnes. En 1789, Éragny était donc un petit village vigneron d’environ 450 habitants.",
     },
     {
       key: "bailliage",
       pattern: /\bbailliage\b/i,
       title: "Bailliage de Pontoise",
       body: "Circonscription de justice, d’administration et d’élection sous l’Ancien Régime, chargée notamment de réunir les cahiers de doléances en février 1789.",
-    },
-    {
-      key: "enfant-naturelle",
-      pattern: /\benfant\s+naturelle\b/i,
-      title: "« Enfant naturelle » en 1834",
-      body: "Expression d’époque signifiant simplement née hors mariage : Adèle est aussitôt entourée par sa famille et élevée avec chaleur chez ses grands‑parents à la Spilette.",
-    },
-    {
-      key: "sosa",
-      pattern: /\bSosa\b/,
-      title: "Le jeu des numéros « Sosa »",
-      body: "Tu es le n° 1. Ensuite pour chaque personne : le père = × 2 (toujours pair) et la mère = × 2 + 1 (toujours impair) ! Toi = 1 → ton père = 2, ta mère = 3 → tes grands‑parents = 4, 5, 6 et 7.",
-    },
-    {
-      key: "anom",
-      pattern: /\bANOM\b/,
-      title: "ANOM (Archives nationales d’Outre‑Mer)",
-      body: "Service d’archives situé à Aix‑en‑Provence qui conserve les registres d’état civil originaux d’Oran et de Tlemcen.",
-    },
-    {
-      key: "agatha",
-      pattern: /\bAGATHA\b/,
-      title: "AGATHA (Archives de l’État en Belgique)",
-      body: "Portail officiel des Archives nationales de Belgique, où ont été consultés les neuf actes originaux de ta branche d’Ellezelles et Lahamaide.",
-    },
-    {
-      key: "table-decennale",
-      pattern: /\btables?\s+d[ée]cennales?\b/i,
-      title: "Table décennale",
-      body: "Index alphabétique dressé tous les dix ans par chaque mairie pour retrouver rapidement un acte de naissance, de mariage ou de décès.",
     },
   ];
   const GLOSSARY_BY_KEY = new Map(HISTORICAL_GLOSSARY.map((g) => [g.key, g]));
@@ -674,29 +591,6 @@
 
   function buildEditorialCalloutEl(callout) {
     if (!callout) return null;
-    if (callout.kind === "riddle") {
-      const box = el("aside", { class: "hist-callout is-riddle" });
-      if (callout.eyebrow) {
-        const ey = el("span", { class: "hist-callout-eyebrow" });
-        ey.appendChild(el("span", { class: "hist-callout-orn", "aria-hidden": "true" }, "◆"));
-        ey.appendChild(document.createTextNode(cleanDisplayText(callout.eyebrow)));
-        box.appendChild(ey);
-      }
-      if (callout.title) {
-        box.appendChild(el("strong", { class: "hist-callout-title" }, cleanDisplayText(callout.title)));
-      }
-      if (callout.question) {
-        box.appendChild(el("p", { class: "hist-callout-text" }, cleanDisplayText(callout.question)));
-      }
-      const det = el("details", { class: "hist-riddle-details" });
-      det.appendChild(el("summary", { class: "hist-riddle-summary" }, cleanDisplayText(callout.summary_label || "Voir la réponse →")));
-      const ans = el("div", { class: "hist-riddle-answer" });
-      ans.appendChild(el("p", {}, cleanDisplayText(callout.answer)));
-      det.appendChild(ans);
-      box.appendChild(det);
-      return box;
-    }
-
     const box = el("aside", { class: "hist-callout" });
     if (callout.eyebrow) {
       const ey = el("span", { class: "hist-callout-eyebrow" });
@@ -1469,7 +1363,7 @@
     if (s.archive_ref) {
       const archDiv = el("div", { class: "story-reader-archive" });
       archDiv.appendChild(document.createTextNode("Source d’archive\u202f: "));
-      appendSafeArchiveText(archDiv, s.archive_ref, seenStoryTerms);
+      appendSafeArchiveText(archDiv, s.archive_ref);
       host.appendChild(archDiv);
     }
 
@@ -1627,6 +1521,7 @@
   }
 
   function renderStepBreadcrumb() {
+    const bar = $("#step-breadcrumb-bar");
     const list = $("#step-breadcrumb-list");
     const resetBtn = $("#btn-step-reset-nicole");
     const backBtn = $("#btn-step-back-one");
@@ -1636,15 +1531,16 @@
 
     const path = getPathFromNicole(stepFocusId);
     const hasParentStep = path.length >= 2;
+    if (bar) bar.hidden = !hasParentStep;
+    if (!hasParentStep) return;
+
     if (backBtn) {
-      backBtn.hidden = !hasParentStep;
-      if (hasParentStep) {
-        const prev = path[path.length - 2];
-        const firstName = (prev.short_name || prev.full_name || "").split(/\s+/)[0];
-        backBtn.dataset.backTarget = prev.id;
-        if (backLbl) backLbl.textContent = `Retour à ${firstName}`;
-        backBtn.setAttribute("aria-label", `Revenir d’un cran vers ${prev.full_name}`);
-      }
+      backBtn.hidden = false;
+      const prev = path[path.length - 2];
+      const firstName = (prev.short_name || prev.full_name || "").split(/\s+/)[0];
+      backBtn.dataset.backTarget = prev.id;
+      if (backLbl) backLbl.textContent = `Retour à ${firstName}`;
+      backBtn.setAttribute("aria-label", `Revenir d’un cran vers ${prev.full_name}`);
     }
     // Show "Revenir à Nicole" whenever we are 2+ steps away from Nicole (at 1 step, "Retour à Nicole" already does it!)
     if (resetBtn) resetBtn.hidden = path.length < 3;
@@ -2184,21 +2080,40 @@
     return { positions, colBounds, worldW, worldH, colGap: COL_GAP };
   }
 
+  function clampOverviewPan() {
+    const stage = $("#tree-stage");
+    if (!stage || !overviewLayout || stage.clientWidth === 0) return;
+    const sw = stage.clientWidth;
+    const sh = stage.clientHeight || 300;
+    const ww = overviewLayout.worldW * scale;
+    const wh = overviewLayout.worldH * scale;
+    const margin = 40;
+    if (ww <= sw) {
+      tx = Math.round((sw - ww) / 2);
+    } else {
+      tx = Math.round(Math.min(margin, Math.max(sw - ww - margin, tx)));
+    }
+    if (wh <= sh) {
+      ty = Math.round((sh - wh) / 2);
+    } else {
+      ty = Math.round(Math.min(margin, Math.max(sh - wh - margin, ty)));
+    }
+  }
+
   function applyTransform() {
     const world = $("#tree-world");
     if (!world) return;
+    clampOverviewPan();
     world.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-    const readout = $("#zoom-readout");
-    if (readout) readout.textContent = `${Math.round(scale * 100)}\u00a0%`;
   }
 
   function fitToOverview() {
     const stage = $("#tree-stage");
     if (!stage || !overviewLayout || stage.clientWidth === 0) return;
     const sw = stage.clientWidth;
-    const sh = stage.clientHeight || 500;
-    const pad = 18;
-    scale = Math.max(0.12, Math.min(1.0, Math.min((sw - pad * 2) / overviewLayout.worldW, (sh - pad * 2) / overviewLayout.worldH)));
+    const sh = stage.clientHeight || 300;
+    const pad = sw < 680 ? 10 : 18;
+    scale = Math.max(0.11, Math.min(1.0, Math.min((sw - pad * 2) / overviewLayout.worldW, (sh - pad * 2) / overviewLayout.worldH)));
     tx = Math.round((sw - overviewLayout.worldW * scale) / 2);
     ty = Math.round((sh - overviewLayout.worldH * scale) / 2);
     applyTransform();
@@ -2274,7 +2189,7 @@
     const badge = $("#overview-sel-badge");
     const name = $("#overview-sel-name");
     const meta = $("#overview-sel-meta");
-    if (badge) badge.textContent = `Gén.\u00a0${ROMAN_GEN[p.generation]} · Sosa\u00a0${p.sosa}`;
+    if (badge) badge.textContent = `Gén.\u00a0${ROMAN_GEN[p.generation]}`;
     if (name) name.textContent = p.full_name;
     if (meta) {
       const place = cleanDisplayText(p.place_compact || "");
@@ -2396,14 +2311,11 @@
         const ring = el("span", { class: "hero-portrait-ring is-overview-ring" });
         ring.appendChild(buildNicolePortraitPicture({ lazy: true, className: "hero-portrait-img" }));
         body.appendChild(ring);
-        body.appendChild(el("span", { class: "hero-sosa-line" }, "Sosa\u00a01 · Départ"));
+        body.appendChild(el("span", { class: "hero-sosa-line" }, "Point de départ"));
         body.appendChild(el("span", { class: "tree-card-name is-nicole-name" }, p.full_name));
         body.appendChild(el("span", { class: "tree-card-dates" }, "31\u00a0décembre\u00a01946"));
       } else {
-        const folio = el("span", { class: "tree-card-folio" });
-        folio.appendChild(el("span", { class: "tree-card-name" }, p.full_name));
-        folio.appendChild(el("span", { class: "sosa-badge" }, `S.${p.sosa}`));
-        body.appendChild(folio);
+        body.appendChild(el("span", { class: "tree-card-name" }, p.full_name));
         const placeShort = cleanDisplayText(p.place_compact || "");
         const sub = placeShort ? `${formatCompactLifespan(p)} · ${placeShort}` : formatCompactLifespan(p);
         body.appendChild(el("span", { class: "tree-card-dates" }, sub));
@@ -2464,9 +2376,10 @@
     } else {
       activeBranch = "all";
       syncBranchPills();
+      applyOverviewBranchFilter(false);
+      fitToOverview();
       requestAnimationFrame(() => {
-        applyOverviewBranchFilter(false);
-        focusOverviewOnNicole();
+        fitToOverview();
       });
     }
   }
@@ -2480,7 +2393,7 @@
     if (exitBtn) exitBtn.hidden = !isTreeFullscreen;
     if (fsLabel) fsLabel.textContent = isTreeFullscreen ? "Quitter" : "Plein écran";
     requestAnimationFrame(() => {
-      if (treeMode === "overview") focusOverviewOnNicole();
+      if (treeMode === "overview") fitToOverview();
       else drawStepConnectors();
     });
   }
@@ -2768,9 +2681,7 @@
       metaTextWrap.appendChild(el("span", {}, cleanDisplayText(p.years_before_nicole)));
     }
     metaHost.appendChild(metaTextWrap);
-    if (p.sosa) {
-      metaHost.appendChild(createTermTipButton(`Sosa\u00a0${p.sosa}`, "sosa", "dialog-sosa-pill"));
-    } else {
+    if (!p.sosa) {
       metaHost.appendChild(el("span", { class: "dialog-sosa-pill" }, "Collatéral"));
     }
 
@@ -2785,7 +2696,6 @@
 
     const body = $("#dialog-body");
     body.innerHTML = "";
-    const seenDossierTerms = new Set();
 
     const banner = el("div", { class: "cert-banner" });
     const stamp = el("span", { class: "cert-banner-stamp" });
@@ -2826,11 +2736,7 @@
       const box = el("div", { class: `fact-item${fe.full ? " is-full" : ""}` });
       box.appendChild(el("dt", {}, fe.label));
       const dd = el("dd");
-      if (fe.annotate) {
-        appendGlossaryText(dd, fe.value, seenDossierTerms);
-      } else {
-        dd.textContent = fe.value;
-      }
+      dd.textContent = fe.value;
       box.appendChild(dd);
       dl.appendChild(box);
     }
@@ -2839,12 +2745,12 @@
       box.appendChild(el("dt", {}, p.marriages.length > 1 ? "Unions" : "Union"));
       const dd = el("dd");
       if (p.marriages.length === 1) {
-        appendGlossaryText(dd, cleanDisplayText(p.marriages[0]), seenDossierTerms);
+        dd.textContent = cleanDisplayText(p.marriages[0]);
       } else {
         const ul = el("ul");
         for (const m of p.marriages) {
           const li = el("li");
-          appendGlossaryText(li, cleanDisplayText(m), seenDossierTerms);
+          li.textContent = cleanDisplayText(m);
           ul.appendChild(li);
         }
         dd.appendChild(ul);
@@ -2863,7 +2769,7 @@
       const sec = el("section", { class: "fiche-section" });
       sec.appendChild(el("h2", {}, "Notice biographique"));
       const notesP = el("p", { class: "fiche-notes" });
-      appendGlossaryText(notesP, cleanDisplayText(p.notes), seenDossierTerms);
+      notesP.textContent = cleanDisplayText(p.notes);
       sec.appendChild(notesP);
       body.appendChild(sec);
     }
@@ -2982,7 +2888,7 @@
       head.appendChild(el("strong", { class: "act-type" }, a.type));
       const refLine = el("div", { class: "act-ref-line" });
       const refSpan = el("span", { class: "act-ref" });
-      appendSafeArchiveText(refSpan, a.reference || "", seenDossierTerms);
+      appendSafeArchiveText(refSpan, a.reference || "");
       refLine.appendChild(refSpan);
       if (a.url) {
         refLine.appendChild(createArchiveLinkEl(a.url, a.url_label || "Consulter l’acte", "act-ext-link"));
@@ -2995,7 +2901,7 @@
       const transText = a.transcription || `Cote d’archive consignée : ${a.reference}.`;
       for (const para of transText.split("\n").filter(Boolean)) {
         const pEl = el("p");
-        appendSafeArchiveText(pEl, cleanDisplayText(para), seenDossierTerms);
+        appendSafeArchiveText(pEl, cleanDisplayText(para));
         transWrap.appendChild(pEl);
       }
       textCol.appendChild(transWrap);
@@ -3107,7 +3013,7 @@
     if (sectionId === "arbre") {
       requestAnimationFrame(() => {
         if (treeMode === "step") drawStepConnectors();
-        else focusOverviewOnNicole();
+        else fitToOverview();
       });
     }
     if (sectionId === "carte" && window.NOUS_CARTE) {
@@ -3285,10 +3191,6 @@
       applyOverviewBranchFilter(false);
       fitToOverview();
     });
-    $("#btn-zoom-nicole")?.addEventListener("click", () => {
-      selectOverviewPerson("nicole-moreau");
-      focusOverviewOnNicole();
-    });
   }
 
   function setupDialogFallbacks() {
@@ -3345,11 +3247,6 @@
         scrollToSection(a.dataset.drawerSection);
       });
     }
-    $("#btn-drawer-explorer")?.addEventListener("click", () => {
-      navDrawer?.close();
-      setTreeMode("step");
-      scrollToSection("arbre");
-    });
     $("#btn-drawer-registre")?.addEventListener("click", () => {
       navDrawer?.close();
       openRegistreModal();
@@ -3412,13 +3309,6 @@
     $("#btn-step-reset-nicole")?.addEventListener("click", () => {
       activeBranch = "all";
       setStepFocus("nicole-moreau");
-    });
-
-    const mobileToolsBtn = $("#btn-tree-mobile-tools");
-    const treeToolbarEl = $("#tree-toolbar");
-    mobileToolsBtn?.addEventListener("click", () => {
-      const open = treeToolbarEl?.classList.toggle("is-tools-open");
-      mobileToolsBtn.setAttribute("aria-expanded", String(Boolean(open)));
     });
 
     $("#term-tip-close")?.addEventListener("click", () => closeTermTip());
@@ -3580,7 +3470,7 @@
         if (nextLayout !== lastStepLayoutMode) renderStepTree();
         else drawStepConnectors();
       } else {
-        focusOverviewOnNicole();
+        fitToOverview();
       }
     });
 
