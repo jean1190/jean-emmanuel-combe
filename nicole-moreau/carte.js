@@ -284,7 +284,7 @@
 
   // Outward genealogical branches: every split goes Father (blue) / Mother (carmine red) back to G7
   const BRANCHES = [
-    // Sequence 1 (G1 -> G2): Villers-Cotterêts -> Father (Silly-la-Poterie, blue) & Mother (Varennes-lès-Nevers, red)
+    // Sequence 1 (G1 -> G2): Villers-Cotterêts -> Father (Silly-la-Poterie, blue, ESE) & Mother (Varennes-lès-Nevers, red, SSW)
     {
       id: "g2-father-silly",
       from: "villers-cotterets",
@@ -293,8 +293,8 @@
       step: 1,
       waypoints: [
         [3.0906, 49.2533],
-        [3.21, 49.26],
-        [3.24, 49.21],
+        [3.165, 49.242],
+        [3.195, 49.212],
         [3.1497, 49.1964],
       ],
     },
@@ -306,9 +306,9 @@
       step: 1,
       waypoints: [
         [3.0906, 49.2533],
-        [2.94, 48.62],
-        [2.91, 47.88],
-        [3.01, 47.34],
+        [2.84, 48.88],
+        [2.84, 48.10],
+        [2.98, 47.46],
         [3.1478, 47.0128],
       ],
     },
@@ -348,12 +348,12 @@
       maritime: true,
       waypoints: [
         [3.1478, 47.0128],
-        [3.42, 45.80],
-        [3.78, 44.28],
-        [3.92, 42.65],
-        [3.08, 40.58],
-        [1.72, 38.52],
-        [0.32, 36.88],
+        [2.58, 45.92],
+        [3.08, 44.32],
+        [3.48, 42.65],
+        [2.88, 40.58],
+        [1.62, 38.52],
+        [0.30, 36.88],
         [-0.6331, 35.6969],
       ],
     },
@@ -467,9 +467,10 @@
           fromPlace: "villers-cotterets",
           toPlace: "varennes-les-nevers",
           branchId: "g2-mother-varennes",
-          emergeOffset: [26, 26],
-          emergeDir: "e",
-          moveDir: "e",
+          emergePx: 30,
+          emergeDir: "w",
+          moveDir: "w",
+          mobileMoveDir: "sw",
           emergeStart: 0.16,
           emergeEnd: 0.22,
         },
@@ -482,9 +483,9 @@
           fromPlace: "villers-cotterets",
           toPlace: "silly-la-poterie",
           branchId: "g2-father-silly",
-          emergeOffset: [-26, 26],
-          emergeDir: "w",
-          moveDir: "w",
+          emergePx: 30,
+          emergeDir: "e",
+          moveDir: "e",
           emergeStart: 0.22,
           emergeEnd: 0.28,
         },
@@ -496,16 +497,16 @@
           title: "Silly-la-Poterie",
           sub: "Jean Moreau",
           role: "father",
-          dir: "n",
-          mobileDir: "n",
+          dir: "e",
+          mobileDir: "e",
         },
         {
           placeId: "varennes-les-nevers",
           title: "Varennes-lès-Nevers",
           sub: "Louise Serfati",
           role: "mother",
-          dir: "e",
-          mobileDir: "s",
+          dir: "w",
+          mobileDir: "w",
         },
       ],
       hearthPlaces: [],
@@ -547,7 +548,7 @@
           fromPlace: "silly-la-poterie",
           toPlace: "ellezelles",
           branchId: "g3-pat-mother-ellezelles",
-          emergeOffset: [20, -14],
+          emergePx: 24,
           emergeDir: "e",
           moveDir: "ne",
           emergeStart: 0.04,
@@ -562,7 +563,7 @@
           fromPlace: "silly-la-poterie",
           toPlace: "eragny",
           branchId: "g3-pat-father-eragny",
-          emergeOffset: [-20, -14],
+          emergePx: 24,
           emergeDir: "w",
           moveDir: "w",
           emergeStart: 0.09,
@@ -577,7 +578,7 @@
           fromPlace: "varennes-les-nevers",
           toPlace: "oran",
           branchId: "g3-mat-mother-oran",
-          emergeOffset: [20, 14],
+          emergePx: 24,
           emergeDir: "e",
           moveDir: "e",
           emergeStart: 0.14,
@@ -592,7 +593,7 @@
           fromPlace: "varennes-les-nevers",
           toPlace: "oran",
           branchId: "g3-mat-father-oran",
-          emergeOffset: [-20, 14],
+          emergePx: 24,
           emergeDir: "w",
           moveDir: "w",
           emergeStart: 0.19,
@@ -674,7 +675,7 @@
           fromPlace: "oran",
           toPlace: "tlemcen",
           branchId: "g4-oran-tlemcen",
-          emergeOffset: [-16, 12],
+          emergePx: 14,
           emergeDir: "w",
           moveDir: "w",
           emergeStart: 0.05,
@@ -997,7 +998,7 @@
     const raw = [];
     if (branch.waypoints && branch.waypoints.length >= 2) {
       const pts = branch.waypoints;
-      const segSamples = 18;
+      const segSamples = 24;
       for (let i = 0; i < pts.length - 1; i++) {
         const p0 = pts[Math.max(0, i - 1)];
         const p1 = pts[i];
@@ -1017,7 +1018,7 @@
       const dy = p1[1] - p0[1];
       const c = branch.curve || 0;
       const cp = [mx - dy * c, my + dx * c * 0.65];
-      const N = 40;
+      const N = 48;
       for (let i = 0; i <= N; i++) {
         const t = i / N;
         const mt = 1 - t;
@@ -1039,7 +1040,7 @@
     if (total <= 1e-9) return raw;
 
     const uniform = [];
-    const M = 84;
+    const M = 120;
     let idx = 0;
     for (let k = 0; k <= M; k++) {
       const target = (k / M) * total;
@@ -1072,7 +1073,7 @@
     if (!coords || coords.length < 2) return [];
     const a = clamp(tStart, 0, 1);
     const b = clamp(tEnd, 0, 1);
-    if (b <= a + 0.001) return [];
+    if (b <= a + 0.00005) return [];
     const out = [];
     const sPt = sampleBranchAtT(branch, a);
     out.push([sPt.lon, sPt.lat]);
@@ -1510,6 +1511,33 @@
     };
   }
 
+  function interpolatePoseMercator(fromPose, toPose, f) {
+    const t = clamp(f, 0, 1);
+    const zoom = lerp(fromPose.zoom, toPose.zoom, t);
+    const pitch = lerp(fromPose.pitch, toPose.pitch, t);
+    const bearing = lerp(fromPose.bearing || 0, toPose.bearing || 0, t);
+
+    // Weight geographic center by inverse scale (2^-zoom) so start anchors glide strictly
+    // monotonically in screen space without ever flying off the top edge during zoom-out.
+    const s0 = Math.pow(2, -fromPose.zoom);
+    const s1 = Math.pow(2, -toPose.zoom);
+    const s = Math.pow(2, -zoom);
+    const centerT = Math.abs(s1 - s0) > 1e-7 ? clamp((s - s0) / (s1 - s0), 0, 1) : t;
+
+    const lon = lerp(fromPose.lon, toPose.lon, centerT);
+    const my = lerp(mercY(fromPose.lat), mercY(toPose.lat), centerT);
+    const lat = ((2 * Math.atan(Math.exp(my)) - Math.PI / 2) * 180) / Math.PI;
+    return { lon, lat, zoom, pitch, bearing };
+  }
+
+  function getMoveT(step, u) {
+    if (prefersReducedMotion()) return 1;
+    const ph = step.phases;
+    if (u <= ph.moveStart) return 0;
+    if (u >= ph.moveEnd) return 1;
+    return easeInOutSine((u - ph.moveStart) / Math.max(0.01, ph.moveEnd - ph.moveStart));
+  }
+
   function evaluateStepCamera(stepIdx, u) {
     const step = STEPS[stepIdx];
     const startPose = getAnchorPose(stepIdx);
@@ -1523,24 +1551,71 @@
       // Calm, rock-steady reading frame during Beat 1 (slow emergence)
       return { ...startPose };
     }
-    // Smooth zoom-out leads dot flight slightly (easeOutQuart) so departing dots stay 100% inside the frame throughout Beat 2
-    const rawT = clamp((u - ph.moveStart) / Math.max(0.01, ph.moveEnd - ph.moveStart), 0, 1);
-    const camT = 1 - Math.pow(1 - rawT, 3.2);
-    return {
-      lon: lerp(startPose.lon, endPose.lon, camT),
-      lat: lerp(startPose.lat, endPose.lat, camT),
-      zoom: lerp(startPose.zoom, endPose.zoom, camT),
-      pitch: lerp(startPose.pitch, endPose.pitch, camT),
-      bearing: 0,
-    };
+    return interpolatePoseMercator(startPose, endPose, getMoveT(step, u));
   }
 
-  function getMoveT(step, u) {
+  function getActorEmergeBranchT(step, actor) {
+    const br = branchesById.get(actor.branchId);
+    if (!br || !br.coords || br.coords.length < 2) return 0.08;
+
+    const compactMode = viewW < 520;
+    const targetPx = (actor.emergePx || 26) * (compactMode ? 0.88 : 1.0);
+    const startPose = getAnchorPose(step.index - 1);
+    const endPose = getAnchorPose(step.index);
+
+    const pxPerRad = (512 * Math.pow(2, startPose.zoom)) / (2 * Math.PI);
+    const origin = br.coords[0];
+    const originLonRad = (origin[0] * Math.PI) / 180;
+    const originMercY = mercY(origin[1]);
+
+    const distPxAt = (pt) => {
+      const dx = ((pt[0] * Math.PI) / 180 - originLonRad) * pxPerRad;
+      const dy = (originMercY - mercY(pt[1])) * pxPerRad;
+      return Math.hypot(dx, dy);
+    };
+
+    let foundT = 1;
+    let prevDist = 0;
+    const n = br.coords.length - 1;
+    for (let i = 1; i <= n; i++) {
+      const d = distPxAt(br.coords[i]);
+      if (d >= targetPx) {
+        const frac = d > prevDist ? (targetPx - prevDist) / (d - prevDist) : 0;
+        foundT = (i - 1 + clamp(frac, 0, 1)) / n;
+        break;
+      }
+      prevDist = d;
+    }
+
+    // Cap t0 so scale-coupled curve progression t(f) stays strictly monotonic during zoom-out
+    const rEnd = Math.pow(2, endPose.zoom - startPose.zoom);
+    const maxMonoT = rEnd > 0.38 ? Math.min(0.35, (0.85 * rEnd) / Math.max(0.05, 1 + Math.log(rEnd))) : 0.35;
+    return clamp(foundT, 0.0008, maxMonoT);
+  }
+
+  function getActorProgressT(step, actor, u) {
     if (prefersReducedMotion()) return 1;
     const ph = step.phases;
-    if (u <= ph.moveStart) return 0;
     if (u >= ph.moveEnd) return 1;
-    return easeInOutCubic((u - ph.moveStart) / Math.max(0.01, ph.moveEnd - ph.moveStart));
+    const emergeT = clamp(
+      (u - actor.emergeStart) / Math.max(0.01, actor.emergeEnd - actor.emergeStart),
+      0,
+      1
+    );
+    if (emergeT <= 0.001) return 0;
+
+    const t0 = getActorEmergeBranchT(step, actor);
+    if (u <= ph.moveStart) {
+      return t0 * easeOutCubic(emergeT);
+    }
+
+    const f = getMoveT(step, u);
+    const startPose = getAnchorPose(step.index - 1);
+    const endPose = getAnchorPose(step.index);
+    const rEnd = Math.pow(2, endPose.zoom - startPose.zoom);
+    const r = Math.pow(rEnd, f);
+    const t = (t0 * (1 - f) + rEnd * f) / Math.max(1e-6, r);
+    return clamp(t, t0, 1);
   }
 
   // ==================== UPDATE MAPLIBRE GEOJSON SOURCES ====================
@@ -1571,24 +1646,33 @@
       });
     }
 
-    if (!isFreeExplore && moveT > 0.005) {
-      const activeBranchIds = [
-        ...(step.actors || []).map((a) => a.branchId).filter(Boolean),
-        ...(step.deepRootBranches || []),
-      ];
-      for (const bid of activeBranchIds) {
-        const br = branchesById.get(bid);
+    if (!isFreeExplore) {
+      const activeSpecs = [];
+      for (const actor of step.actors || []) {
+        if (!actor.branchId) continue;
+        const t = getActorProgressT(step, actor, stepProgress);
+        if (t > 0.0001) activeSpecs.push({ bid: actor.branchId, t, isEmerging: moveT <= 0.001 });
+      }
+      if (moveT > 0.005) {
+        for (const bid of step.deepRootBranches || []) {
+          activeSpecs.push({ bid, t: moveT, isEmerging: false });
+        }
+      }
+
+      const travelWeight = clamp(moveT * 3, 0, 1);
+      for (const spec of activeSpecs) {
+        const br = branchesById.get(spec.bid);
         if (!br || !br.coords || br.coords.length < 2) continue;
         const col = ROLE_COLORS[br.role] || ROLE_COLORS.father;
-        const sliced = sliceBranchCoords(br, 0, moveT);
+        const sliced = sliceBranchCoords(br, 0, spec.t);
         if (sliced.length < 2) continue;
 
         activeWake.push({
           type: "Feature",
           properties: {
             color: col.glow,
-            width: br.localRoot ? 7.5 : 9.5,
-            opacity: 0.30,
+            width: br.localRoot ? 7.5 : lerp(6.2, 9.5, travelWeight),
+            opacity: lerp(0.16, 0.30, travelWeight),
           },
           geometry: { type: "LineString", coordinates: sliced },
         });
@@ -1596,8 +1680,8 @@
           type: "Feature",
           properties: {
             color: col.color,
-            width: br.localRoot ? 3.0 : 3.8,
-            opacity: 0.96,
+            width: br.localRoot ? 3.0 : lerp(2.8, 3.8, travelWeight),
+            opacity: lerp(0.86, 0.96, travelWeight),
           },
           geometry: { type: "LineString", coordinates: sliced },
         });
@@ -1800,24 +1884,32 @@
       );
     }
 
-    if (!isFreeExplore && moveT > 0.005) {
-      const activeBranchIds = [
-        ...(step.actors || []).map((a) => a.branchId).filter(Boolean),
-        ...(step.deepRootBranches || []),
-      ];
-      for (const bid of activeBranchIds) {
-        const br = branchesById.get(bid);
+    if (!isFreeExplore) {
+      const activeSpecs = [];
+      for (const actor of step.actors || []) {
+        if (!actor.branchId) continue;
+        const t = getActorProgressT(step, actor, stepProgress);
+        if (t > 0.0001) activeSpecs.push({ bid: actor.branchId, t });
+      }
+      if (moveT > 0.005) {
+        for (const bid of step.deepRootBranches || []) {
+          activeSpecs.push({ bid, t: moveT });
+        }
+      }
+      const travelWeight = clamp(moveT * 3, 0, 1);
+      for (const spec of activeSpecs) {
+        const br = branchesById.get(spec.bid);
         if (!br) continue;
         const col = ROLE_COLORS[br.role] || ROLE_COLORS.father;
-        const d = coordsToPathD(sliceBranchCoords(br, 0, moveT));
+        const d = coordsToPathD(sliceBranchCoords(br, 0, spec.t));
         if (!d) continue;
         arcsHost.appendChild(
           svgEl("path", {
             class: "carte-arc-ink",
             d,
             stroke: col.color,
-            "stroke-width": br.localRoot ? "2.8" : "3.6",
-            opacity: "0.96",
+            "stroke-width": br.localRoot ? "2.8" : lerp(2.6, 3.6, travelWeight).toFixed(1),
+            opacity: lerp(0.86, 0.96, travelWeight).toFixed(2),
           })
         );
       }
@@ -2299,45 +2391,14 @@
         if (emergeT <= 0.01) continue;
 
         const br = branchesById.get(actor.branchId);
-        const fromPl = placesById.get(actor.fromPlace);
-        if (!br || !fromPl) continue;
+        if (!br) continue;
 
-        const fromSp = projectGeoToScreen(fromPl.lon, fromPl.lat);
-        let ax;
-        let ay;
-        let dotScale = easeOutCubic(emergeT);
-
-        if (moveT <= 0.001) {
-          // Beat 1 (slow): point emerges gently from origin dot with subtle connecting stem
-          const e = easeOutCubic(emergeT);
-          const ox = actor.emergeOffset[0] * (compactMode ? 0.88 : 1.05);
-          const oy = actor.emergeOffset[1] * (compactMode ? 0.88 : 1.05);
-          ax = fromSp.x + ox * e;
-          ay = fromSp.y + oy * e;
-
-          const col = ROLE_COLORS[actor.role] || ROLE_COLORS.father;
-          wavesHost.appendChild(
-            svgEl("line", {
-              x1: fromSp.x.toFixed(1),
-              y1: fromSp.y.toFixed(1),
-              x2: ax.toFixed(1),
-              y2: ay.toFixed(1),
-              stroke: col.color,
-              "stroke-width": "2.0",
-              "stroke-linecap": "round",
-              opacity: (0.7 * e).toFixed(2),
-            })
-          );
-        } else {
-          // Beat 2 (brisk): smoothly blend out emergence offset into exact branch curve position
-          const branchPt = sampleBranchAtT(br, moveT);
-          const bsp = projectGeoToScreen(branchPt.lon, branchPt.lat);
-          const blendOut = 1 - easeOutCubic(clamp(moveT / 0.18, 0, 1));
-          const ox = actor.emergeOffset[0] * (compactMode ? 0.88 : 1.05) * blendOut;
-          const oy = actor.emergeOffset[1] * (compactMode ? 0.88 : 1.05) * blendOut;
-          ax = bsp.x + ox;
-          ay = bsp.y + oy;
-        }
+        const dotScale = easeOutCubic(emergeT);
+        const actorT = getActorProgressT(step, actor, stepProgress);
+        const branchPt = sampleBranchAtT(br, actorT);
+        const bsp = projectGeoToScreen(branchPt.lon, branchPt.lat);
+        const ax = bsp.x;
+        const ay = bsp.y;
 
         const col = ROLE_COLORS[actor.role] || ROLE_COLORS.father;
         const r = (compactMode ? 5.6 : 6.2) * dotScale;
@@ -2363,12 +2424,15 @@
             : emergeT;
 
         if (labelFade > 0.04) {
+          const movePreferredDir = compactMode
+            ? actor.mobileMoveDir || actor.moveDir || actor.emergeDir
+            : actor.moveDir || actor.emergeDir;
           actorRenderQueue.push({
             actor,
             ax,
             ay,
             opacity: labelFade,
-            dir: phase === "move" ? actor.moveDir || actor.emergeDir : actor.emergeDir,
+            dir: phase === "move" ? movePreferredDir : actor.emergeDir,
           });
         }
       }
@@ -2406,9 +2470,11 @@
         const sp = projectGeoToScreen(pl.lon, pl.lat);
         const e = easeOutCubic(emergeT);
 
-        // Draw emerging blue (left) & red (right) dots beside the hub during Beat 1
-        if (phase !== "move") {
+        // Draw emerging blue (left) & red (right) dots beside the hub during Beat 1, fading cleanly into hearth rings
+        const dotFade = phase === "move" ? 1 - clamp(moveT / 0.28, 0, 1) : 1;
+        if (dotFade > 0.02) {
           const sep = 10 * e;
+          const dotOp = (e * dotFade).toFixed(2);
           tipsHost.appendChild(
             svgEl("circle", {
               class: "carte-branch-tip",
@@ -2418,7 +2484,7 @@
               fill: ROLE_COLORS.father.color,
               stroke: "#fffdf9",
               "stroke-width": "1.8",
-              opacity: e.toFixed(2),
+              opacity: dotOp,
             })
           );
           tipsHost.appendChild(
@@ -2430,7 +2496,7 @@
               fill: ROLE_COLORS.mother.color,
               stroke: "#fffdf9",
               "stroke-width": "1.8",
-              opacity: e.toFixed(2),
+              opacity: dotOp,
             })
           );
         }
@@ -2934,14 +3000,7 @@
         if (crossStepTransition && !reduced) {
           const rawT = clamp((nowTs - crossStepTransition.startTs) / crossStepTransition.durMs, 0, 1);
           const e = easeInOutSine(rawT);
-          const fp = crossStepTransition.fromPose;
-          applyMapLibreCameraPose({
-            lon: lerp(fp.lon, targetPose.lon, e),
-            lat: lerp(fp.lat, targetPose.lat, e),
-            zoom: lerp(fp.zoom, targetPose.zoom, e),
-            pitch: lerp(fp.pitch, targetPose.pitch, e),
-            bearing: 0,
-          });
+          applyMapLibreCameraPose(interpolatePoseMercator(crossStepTransition.fromPose, targetPose, e));
         } else {
           applyMapLibreCameraPose(targetPose);
         }
