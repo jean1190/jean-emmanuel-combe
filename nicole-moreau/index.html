@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F1E7' stroke='%238C6936' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='700' fill='%231A1612'%3ENM%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Édition patrimoniale pour les 80 ans de Nicole Moreau : film documentaire Full HD, atlas animé des origines, neuf histoires de famille, arbre généalogique interactif de 59 ancêtres sur 7 générations (de 1695 à 1946) et grand arbre A4 à imprimer.">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="styles.css?v=20261228i">
+  <link rel="stylesheet" href="styles.css?v=20261228j">
 </head>
 <body>
   <a class="skip-link" href="#film">Aller au contenu principal</a>
@@ -193,7 +193,7 @@
                 <span class="carte-odo-act" id="carte-odo-act">Étape 1 / 4 · Tes parents</span>
                 <span class="carte-odo-dist" id="carte-odo-dist">Villers&#8209;Cotterêts</span>
               </div>
-              <div class="carte-odo-year" id="carte-odo-year">1946 → 1913 &amp; 1925</div>
+              <div class="carte-odo-year" id="carte-odo-year">1946</div>
             </div>
 
             <div class="carte-map-tools" id="carte-map-tools" role="group" aria-label="Contrôles de la carte">
@@ -227,11 +227,11 @@
                 <div class="carte-split-panel" id="carte-panel-vdo" data-basin="vdo">
                   <div class="carte-split-bar">
                     <div class="carte-split-bar-heading">
-                      <span class="carte-split-bar-kicker">À la loupe · Val&#8209;d’Oise (95)</span>
+                      <span class="carte-split-bar-kicker">Zoom 1 · Val&#8209;d’Oise (95)</span>
                       <span class="carte-split-bar-dot" aria-hidden="true">·</span>
                       <strong class="carte-split-bar-title">Boucle de l’Oise</strong>
                     </div>
-                    <span class="carte-split-compass" aria-hidden="true">↘ Paris 28&#160;km</span>
+                    <span class="carte-split-badge" id="carte-badge-vdo">6ᵉ&#160;gén.</span>
                   </div>
                   <div class="carte-split-canvas" id="carte-canvas-vdo">
                     <div class="carte-split-maplibre" id="carte-maplibre-vdo" aria-hidden="true"></div>
@@ -249,11 +249,11 @@
                 <div class="carte-split-panel" id="carte-panel-hainaut" data-basin="hainaut">
                   <div class="carte-split-bar">
                     <div class="carte-split-bar-heading">
-                      <span class="carte-split-bar-kicker">À la loupe · Belgique</span>
+                      <span class="carte-split-bar-kicker">Zoom 2 · Belgique</span>
                       <span class="carte-split-bar-dot" aria-hidden="true">·</span>
                       <strong class="carte-split-bar-title">Collines du Hainaut</strong>
                     </div>
-                    <span class="carte-split-compass" aria-hidden="true">↙ Frontière France · Arr. d’Ath</span>
+                    <span class="carte-split-badge" id="carte-badge-hainaut">6ᵉ&#160;gén.</span>
                   </div>
                   <div class="carte-split-canvas" id="carte-canvas-hainaut">
                     <div class="carte-split-maplibre" id="carte-maplibre-hainaut" aria-hidden="true"></div>
@@ -859,7 +859,7 @@
   <script src="data/arbre-nicole.js?v=20261228f"></script>
   <script src="data/carte-geo.js"></script>
   <script src="vendor/maplibre-gl.js"></script>
-  <script src="carte.js?v=20261228i"></script>
+  <script src="carte.js?v=20261228j"></script>
   <script src="app.js?v=20261228i"></script>
 </body>
 </html>

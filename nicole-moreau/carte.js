@@ -132,9 +132,9 @@
       region: "Val-d’Oise (95) · Ancien hameau d’Éragny",
       lon: 2.0634,
       lat: 49.0172,
-      role: "mother",
+      role: "father",
       cluster: "vdo",
-      anchorDir: "s",
+      anchorDir: "n",
       summary:
         "Ancien hameau d’Éragny blotti dans la boucle de l’Oise (devenu commune en 1869) : berceau des vignerons Trou, Davion, Mathière et Maillot (Marie Zoé Trou 1838, Jean François Trou 1797 et 1769, Marie Marguerite Davion 1778, Pierre Trou, Philippe Davion).",
       personIds: [
@@ -406,30 +406,31 @@
         [-1.315, 34.8783],
       ],
     },
-    // Sequence 3 (G4–G5, À la loupe): Local loop Éragny -> Neuville-sur-Oise -> Jouy-le-Moutier
+    // Sequence 3 (G4–G5, À la loupe): From Éragny -> Father Jean François Trou (blue, Neuville) & Mother Marie Jeanne Petit (red, Jouy-le-Moutier)
     {
       id: "g4-eragny-neuville",
       from: "eragny",
       to: "neuville-sur-oise",
-      role: "mother",
+      role: "father",
       step: 3,
       localRoot: true,
       waypoints: [
         [2.0914, 49.0178],
-        [2.0785, 49.0138],
+        [2.0782, 49.0205],
         [2.0634, 49.0172],
       ],
     },
     {
-      id: "g5-neuville-jouy",
-      from: "neuville-sur-oise",
+      id: "g5-eragny-jouy",
+      from: "eragny",
       to: "jouy-le-moutier",
       role: "mother",
       step: 3,
       localRoot: true,
       waypoints: [
-        [2.0634, 49.0172],
-        [2.0518, 49.0114],
+        [2.0914, 49.0178],
+        [2.0755, 49.0110],
+        [2.0568, 49.0092],
         [2.0403, 49.0107],
       ],
     },
@@ -459,15 +460,6 @@
         [2.1012, 49.0342],
         [2.1008, 49.0510],
       ],
-    },
-    {
-      id: "g5-eragny-jouy",
-      from: "eragny",
-      to: "jouy-le-moutier",
-      role: "mother",
-      step: 4,
-      localRoot: true,
-      curve: 0.18,
     },
     {
       id: "g5-ellezelles-lahamaide",
@@ -513,7 +505,7 @@
       ],
       visiblePlaces: ["villers-cotterets", "silly-la-poterie", "varennes-les-nevers"],
       pastBranches: [],
-      phases: { nicoleEnd: 0.16, introEnd: 0.44, moveStart: 0.44, moveEnd: 0.68, arriveStart: 0.68 },
+      phases: { nicoleEnd: 0.04, introEnd: 0.36, moveStart: 0.36, moveEnd: 0.66, arriveStart: 0.66 },
       actors: [
         {
           id: "g2-mother",
@@ -527,8 +519,8 @@
           emergePx: 30,
           emergeDir: "w",
           moveDir: "w",
-          emergeStart: 0.16,
-          emergeEnd: 0.22,
+          emergeStart: 0.04,
+          emergeEnd: 0.11,
         },
         {
           id: "g2-father",
@@ -542,8 +534,8 @@
           emergePx: 30,
           emergeDir: "e",
           moveDir: "e",
-          emergeStart: 0.22,
-          emergeEnd: 0.28,
+          emergeStart: 0.10,
+          emergeEnd: 0.17,
         },
       ],
       foyerPairs: [],
@@ -725,21 +717,54 @@
       deepRootPlaces: [],
       splitConfig: {
         oranieMode: "step3",
+        sequencePhases: [
+          {
+            start: 0,
+            end: 0.62,
+            focus: "vdo",
+            odoPlace: "Zoom 1 · Val-d’Oise (4ᵉ–5ᵉ gén.)",
+            odoYear: "1797 – 1838",
+            vdoBadge: "5ᵉ gén. · en cours",
+            hainautBadge: "En attente",
+          },
+          {
+            start: 0.62,
+            end: 0.90,
+            focus: "hainaut",
+            odoPlace: "Zoom 2 · Belgique (4ᵉ–5ᵉ gén.)",
+            odoYear: "1781 – 1834",
+            vdoBadge: "5ᵉ gén. · établie",
+            hainautBadge: "4ᵉ–5ᵉ gén. · en cours",
+          },
+          {
+            start: 0.90,
+            end: 1.01,
+            focus: "both",
+            odoPlace: "À la loupe · Oise & Belgique",
+            odoYear: "1797 – 1862",
+            vdoBadge: "4ᵉ–5ᵉ gén.",
+            hainautBadge: "4ᵉ–5ᵉ gén.",
+          },
+        ],
         vdo: {
           pastBranches: [],
           hubPlaces: ["eragny"],
-          hearthPlaces: ["eragny"],
+          hearthPlaces: [{ id: "eragny", startAt: 0 }],
           actors: [
             {
               id: "s3-vdo-neuville",
-              role: "mother",
-              name: "Marie Zoé & J.-F. Trou",
-              shortName: "M.-Z. & J.-F. Trou",
-              personId: "marie-zoe-trou",
+              role: "father",
+              name: "Jean François Trou",
+              shortName: "J.-F. Trou",
+              personId: "jean-francois-trou-1797",
               branchId: "g4-eragny-neuville",
               toPlace: "neuville-sur-oise",
-              startT: 0.12,
-              endT: 0.44,
+              emergeStart: 0.04,
+              emergeEnd: 0.13,
+              moveStart: 0.18,
+              moveEnd: 0.46,
+              preferredDir: "n",
+              mobileDir: "n",
             },
             {
               id: "s3-vdo-jouy",
@@ -747,18 +772,22 @@
               name: "Marie Jeanne Petit",
               shortName: "M.-J. Petit",
               personId: "marie-jeanne-petit",
-              branchId: "g5-neuville-jouy",
+              branchId: "g5-eragny-jouy",
               toPlace: "jouy-le-moutier",
-              startT: 0.40,
-              endT: 0.68,
+              emergeStart: 0.09,
+              emergeEnd: 0.18,
+              moveStart: 0.18,
+              moveEnd: 0.48,
+              preferredDir: "sw",
+              mobileDir: "s",
             },
           ],
           labels: [
             {
               placeId: "eragny",
               title: "Éragny-sur-Oise",
-              sub: "Louis & A. H. Moreau",
-              role: "father",
+              sub: "Moreau · Marie Zoé Trou",
+              role: "both",
               dir: "e",
               mobileDir: "e",
               isNew: false,
@@ -767,40 +796,40 @@
             {
               placeId: "neuville-sur-oise",
               title: "Neuville-sur-Oise",
-              sub: "Marie Zoé & J.-F. Trou",
-              role: "mother",
-              dir: "s",
-              mobileDir: "s",
+              sub: "Jean François Trou (1797)",
+              role: "father",
+              dir: "n",
+              mobileDir: "n",
               isNew: true,
-              revealAfter: 0.44,
+              revealAfter: 0.46,
             },
             {
               placeId: "jouy-le-moutier",
               title: "Jouy-le-Moutier",
-              sub: "M.-J. Petit (Glatigny)",
+              sub: "Marie Jeanne Petit (1799)",
               role: "mother",
-              dir: "nw",
-              mobileDir: "nw",
+              dir: "sw",
+              mobileDir: "s",
               isNew: true,
-              revealAfter: 0.68,
+              revealAfter: 0.48,
             },
           ],
         },
         hainaut: {
           pastBranches: [],
           hubPlaces: ["ellezelles"],
-          hearthPlaces: ["ellezelles"],
+          hearthPlaces: [{ id: "ellezelles", startAt: 0.62, pulseWindow: [0.62, 0.86] }],
           actors: [],
           labels: [
             {
               placeId: "ellezelles",
               title: "Ellezelles",
-              sub: "V. Delabre & A. Hardy · La Spilette",
+              sub: "Delabre · Hardy · Cornil (4ᵉ–5ᵉ gén.)",
               role: "both",
               dir: "s",
               mobileDir: "e",
-              isNew: true,
-              revealAfter: 0.08,
+              isNew: false,
+              revealAfter: 0,
             },
           ],
         },
@@ -823,7 +852,7 @@
         "judas-bentata",
         "ricca-cohen",
       ],
-      durationMs: 9200,
+      durationMs: 11200,
     },
     {
       index: 4,
@@ -831,20 +860,20 @@
       shortLabel: "4. Les racines (1695)",
       eraLabel: "v. 1695 – 1784",
       odoYear: "v. 1695 – 1784",
-      odoPlace: "À la loupe · Cergy, Pontoise & Lahamaide",
+      odoPlace: "À la loupe · 6ᵉ puis 7ᵉ gén.",
       pillDesktopSub: "v. 1695 – 1784",
       pillMobileSub: "vers 1695",
       accentRole: "nicole",
       splitMode: true,
       title: "4 · Les racines profondes",
-      folioTitle: "Les racines profondes : 5 villages de l’Oise et les collines du Hainaut",
+      folioTitle: "Les racines profondes : 6ᵉ et 7ᵉ générations en Val-d’Oise et Belgique",
       kinship:
-        "Trois nouveaux villages s’allument : au nord de l’Oise, Cergy (Pincebourde) et Pontoise (Delaisse, 1789) complètent les 16 ancêtres de 7ᵉ génération ; dans le Hainaut, Lahamaide révèle les plus anciens Delabre (v. 1705) face au doyen Cornil d’Ellezelles (v. 1695).",
-      text: "Aux 6ᵉ et 7ᵉ générations, les deux terroirs s’élargissent vers leurs villages d’origine documentés sur actes paroissiaux.\n\nDans la boucle de l’Oise (16 ancêtres sur 16 en 7ᵉ génération, dès vers 1732), deux nouvelles branches franchissent la rivière au nord depuis Éragny : en bleu vers Cergy (Michel Mellon Pincebourde 1784, Charles François Mellon Pincebourde et Geneviève Simon) et en rouge vers Pontoise (Marie Thérèse Delaisse 1783, fille du maître tailleur Louis Delaisse signataire du Cahier de doléances de 1789). Éragny (Moreau, Valleran), Neuville (Trou, Davion) et Jouy-le-Moutier (Petit, Naftel) achèvent ce cercle de cinq villages.\n\nDans le Hainaut belge, une nouvelle branche bleue relie Ellezelles (doyen Jean-Baptiste Cornil vers 1695–1700, Lagneau et Carlier à la Haissette, Hardy et Taverne à la Spilette) au village voisin de Lahamaide, à 5 km au sud-est, berceau de Nicolas François Delabre (v. 1734) et de ses parents Pierre Delabre et Marie Françoise Donfour (v. 1705–1710).",
+        "D’abord dans le Val-d’Oise (6ᵉ gén.) : Michel Pincebourde (bleu → Cergy) et Marie Thérèse Delaisse (rouge → Pontoise). Puis en Belgique (6ᵉ gén.) : Nicolas Delabre (bleu → Lahamaide) face à Élisabeth Lagneau (rouge à Ellezelles). Enfin, la 7ᵉ génération rassemble les 24 plus anciens ancêtres dès vers 1695.",
+      text: "Pour lire clairement les 6ᵉ et 7ᵉ générations sans tout mélanger, les deux zooms s’animent l’un après l’autre, génération par génération.\n\n1. Zoom Val-d’Oise (6ᵉ génération, 1783–1784) : depuis Éragny-sur-Oise, deux branches franchissent l’Oise vers le nord — en bleu le père Michel Mellon Pincebourde vers Cergy (1784) et en rouge la mère Marie Thérèse Delaisse vers Pontoise (1783, fille du maître tailleur Louis Delaisse signataire du Cahier de doléances de 1789).\n\n2. Zoom Belgique (6ᵉ génération, v. 1725–1782) : depuis Ellezelles, la lignée paternelle bleue rejoint Lahamaide à 5 km au sud-est avec Nicolas François Delabre (v. 1734), tandis que les lignées maternelles Lagneau, Cornil, Carlier, Hardy et Taverne demeurent ancrées à Ellezelles.\n\n3. 7ᵉ génération (v. 1695–1760) : les foyers bleu et rouge s’illuminent sur les cinq villages de l’Oise (16 ancêtres sur 16 dès 1732) et les deux villages du Hainaut (8 ancêtres, dont Pierre Delabre & Marie Françoise Donfour à Lahamaide vers 1705 et le doyen Jean-Baptiste Cornil à Ellezelles vers 1695). Côté maternel, les archives d’Algérie s’arrêtent à la 4ᵉ génération (Oran & Tlemcen).",
       roster: [
-        { role: "father", label: "Cergy & Pontoise", mobileLabel: "Oise", place: "Pincebourde · Delaisse (1789)", mobilePlace: "Cergy & Pontoise", placeId: "cergy" },
-        { role: "father", label: "Lahamaide", mobileLabel: "Hainaut", place: "Delabre · Donfour (v. 1705)", mobilePlace: "Lahamaide", placeId: "lahamaide" },
-        { role: "mother", label: "Éragny · Neuville · Jouy", place: "16 ancêtres dès 1732", placeId: "eragny", desktopOnly: true },
+        { role: "father", label: "Cergy & Pontoise", mobileLabel: "Oise", place: "Pincebourde · Delaisse", mobilePlace: "Cergy · Pontoise", placeId: "cergy" },
+        { role: "father", label: "Lahamaide", mobileLabel: "Belgique", place: "Delabre · Donfour (v. 1705)", mobilePlace: "Lahamaide", placeId: "lahamaide" },
+        { role: "mother", label: "Éragny · Neuville · Jouy", place: "16 ancêtres (7ᵉ gén.)", placeId: "eragny", desktopOnly: true },
         { role: "nicole", label: "Ellezelles", place: "Doyen Cornil (v. 1695)", placeId: "ellezelles", desktopOnly: true },
       ],
       visiblePlaces: [
@@ -859,7 +888,7 @@
         "tlemcen",
       ],
       pastBranches: [],
-      phases: { introEnd: 0.14, moveStart: 0.14, moveEnd: 0.66, arriveStart: 0.66 },
+      phases: { introEnd: 0.16, moveStart: 0.16, moveEnd: 0.72, arriveStart: 0.72 },
       actors: [],
       deepRootBranches: [],
       foyerPairs: [],
@@ -868,44 +897,87 @@
       deepRootPlaces: [],
       splitConfig: {
         oranieMode: "step4",
+        sequencePhases: [
+          {
+            start: 0,
+            end: 0.46,
+            focus: "vdo",
+            odoPlace: "Zoom 1 · Val-d’Oise (6ᵉ gén.)",
+            odoYear: "1783 – 1784",
+            vdoBadge: "6ᵉ gén. · en cours",
+            hainautBadge: "Ensuite · 6ᵉ gén.",
+          },
+          {
+            start: 0.46,
+            end: 0.80,
+            focus: "hainaut",
+            odoPlace: "Zoom 2 · Belgique (6ᵉ gén.)",
+            odoYear: "v. 1725 – 1782",
+            vdoBadge: "6ᵉ gén. · établie",
+            hainautBadge: "6ᵉ gén. · en cours",
+          },
+          {
+            start: 0.80,
+            end: 1.01,
+            focus: "both",
+            odoPlace: "7ᵉ gén. · 24 ancêtres (v. 1695)",
+            odoYear: "v. 1695 – 1760",
+            vdoBadge: "7ᵉ gén. · 16 ancêtres",
+            hainautBadge: "7ᵉ gén. · dès v. 1695",
+          },
+        ],
         vdo: {
-          pastBranches: ["g4-eragny-neuville", "g5-neuville-jouy"],
+          pastBranches: ["g4-eragny-neuville", "g5-eragny-jouy"],
           hubPlaces: ["eragny", "neuville-sur-oise", "jouy-le-moutier"],
-          hearthPlaces: ["eragny", "neuville-sur-oise", "jouy-le-moutier"],
+          hearthPlaces: [
+            { id: "eragny", startAt: 0 },
+            { id: "cergy", startAt: 0.80, pulseWindow: [0.80, 0.96] },
+            { id: "pontoise", startAt: 0.80, pulseWindow: [0.80, 0.96] },
+            { id: "neuville-sur-oise", startAt: 0.82 },
+            { id: "jouy-le-moutier", startAt: 0.82 },
+          ],
           actors: [
             {
               id: "s4-vdo-cergy",
               role: "father",
-              name: "M. Pincebourde",
-              shortName: "Pincebourde",
+              name: "Michel Pincebourde",
+              shortName: "M. Pincebourde",
               personId: "michel-mellon-pincebourde",
               branchId: "g5-eragny-cergy",
               toPlace: "cergy",
-              startT: 0.10,
-              endT: 0.54,
+              emergeStart: 0.04,
+              emergeEnd: 0.12,
+              moveStart: 0.16,
+              moveEnd: 0.34,
+              preferredDir: "w",
+              mobileDir: "w",
             },
             {
               id: "s4-vdo-pontoise",
               role: "mother",
               name: "M.-T. Delaisse",
-              shortName: "Delaisse (1789)",
+              shortName: "M.-T. Delaisse",
               personId: "marie-therese-delaisse",
               branchId: "g5-eragny-pontoise",
               toPlace: "pontoise",
-              startT: 0.20,
-              endT: 0.64,
+              emergeStart: 0.08,
+              emergeEnd: 0.16,
+              moveStart: 0.16,
+              moveEnd: 0.34,
+              preferredDir: "e",
+              mobileDir: "e",
             },
           ],
           labels: [
             {
-              placeId: "pontoise",
-              title: "Pontoise",
-              sub: "Delaisse (1789) · Lastier",
-              role: "mother",
+              placeId: "eragny",
+              title: "Éragny-sur-Oise",
+              sub: "Moreau · Valleran",
+              role: "both",
               dir: "e",
               mobileDir: "e",
-              isNew: true,
-              revealAfter: 0.64,
+              isNew: false,
+              revealAfter: 0,
             },
             {
               placeId: "cergy",
@@ -915,44 +987,27 @@
               dir: "w",
               mobileDir: "w",
               isNew: true,
-              revealAfter: 0.54,
+              revealAfter: 0.34,
             },
             {
-              placeId: "eragny",
-              title: "Éragny-sur-Oise",
-              sub: "Moreau · Valleran",
-              role: "father",
+              placeId: "pontoise",
+              title: "Pontoise",
+              sub: "Delaisse (1789) · Lastier",
+              role: "mother",
               dir: "e",
               mobileDir: "e",
-              isNew: false,
-              revealAfter: 0,
-            },
-            {
-              placeId: "neuville-sur-oise",
-              title: "Neuville-sur-Oise",
-              sub: "Trou · Davion",
-              role: "mother",
-              dir: "s",
-              mobileDir: "s",
-              isNew: false,
-              revealAfter: 0,
-            },
-            {
-              placeId: "jouy-le-moutier",
-              title: "Jouy-le-Moutier",
-              sub: "Petit · Naftel (1732)",
-              role: "both",
-              dir: "nw",
-              mobileDir: "nw",
-              isNew: false,
-              revealAfter: 0,
+              isNew: true,
+              revealAfter: 0.34,
             },
           ],
         },
         hainaut: {
           pastBranches: [],
           hubPlaces: ["ellezelles"],
-          hearthPlaces: ["ellezelles"],
+          hearthPlaces: [
+            { id: "ellezelles", startAt: 0, pulseWindow: [0.48, 0.72] },
+            { id: "lahamaide", startAt: 0.80, pulseWindow: [0.80, 0.96] },
+          ],
           actors: [
             {
               id: "s4-hainaut-lahamaide",
@@ -962,8 +1017,12 @@
               personId: "nicolas-francois-delabre",
               branchId: "g5-ellezelles-lahamaide",
               toPlace: "lahamaide",
-              startT: 0.16,
-              endT: 0.62,
+              emergeStart: 0.48,
+              emergeEnd: 0.56,
+              moveStart: 0.58,
+              moveEnd: 0.72,
+              preferredDir: "e",
+              mobileDir: "e",
             },
           ],
           labels: [
@@ -985,7 +1044,7 @@
               dir: "e",
               mobileDir: "e",
               isNew: true,
-              revealAfter: 0.62,
+              revealAfter: 0.72,
             },
           ],
         },
@@ -1008,7 +1067,7 @@
         "jean-baptiste-cornil",
         "jean-baptiste-cornil-pere",
       ],
-      durationMs: 9200,
+      durationMs: 13600,
     },
   ];
 
@@ -1118,6 +1177,8 @@
     vdo: { id: "vdo", w: 460, h: 420, cam: null, map: null, mapInitStarted: false, mapReady: false },
     hainaut: { id: "hainaut", w: 460, h: 420, cam: null, map: null, mapInitStarted: false, mapReady: false },
   };
+  const localVillageLayoutCache = new Map();
+  const localActorDirCache = new Map();
   let splitRevealAnim = null; // { startTs, durMs } for smooth one-shot local reveal on manual click
   let lastOranieSig = "";
 
@@ -1130,7 +1191,7 @@
   // Timeline & camera animation state
   let viewW = 900;
   let viewH = 480;
-  let stepProgress = 1; // 0..1 within active sequence
+  let stepProgress = 0; // 0..1 within active sequence (starts at 0: Nicole alone at Villers-Cotterêts)
   let lastFrameTs = 0;
   let rafId = null;
 
@@ -1697,9 +1758,9 @@
     }
     if (anchorIdx === 1) {
       return {
-        lon: isMobile ? 3.15 : 3.08,
-        lat: isMobile ? 48.16 : 48.14,
-        zoom: (isMobile ? 5.80 : 6.18) + zShort,
+        lon: isMobile ? 3.12 : 3.08,
+        lat: isMobile ? 48.30 : 48.22,
+        zoom: (isMobile ? 5.72 : 6.12) + zShort,
         pitch: 12,
         bearing: 0,
       };
@@ -1756,6 +1817,14 @@
     if (u <= ph.moveStart) return 0;
     if (u >= ph.moveEnd) return 1;
     return easeInOutSine((u - ph.moveStart) / Math.max(0.01, ph.moveEnd - ph.moveStart));
+  }
+
+  function poseToSvgCam(pose) {
+    if (!GEO || !GEO.projection) return { ...svgCam };
+    const pt = projectLonLatToMerc(pose.lon, pose.lat);
+    const pxPerRad = (512 * Math.pow(2, pose.zoom)) / (2 * Math.PI);
+    const scale = clamp(pxPerRad / Math.max(1e-6, GEO.projection.scale), 0.24, 95);
+    return { cx: pt.x, cy: pt.y, scale };
   }
 
   function evaluateStepCamera(stepIdx, u) {
@@ -2012,6 +2081,59 @@
     if (labelsHost) {
       labelsHost.innerHTML = "";
       const k = svgCam.scale;
+      // Local Valois / Forêt de Retz cartographic detail when zoomed into Villers-Cotterêts in offline SVG fallback
+      if (k >= 2.8) {
+        const localOp = clamp((k - 2.8) / 3.0, 0, 1);
+        const valoisG = svgEl("g", { class: "carte-local-base-layer", opacity: localOp.toFixed(2) });
+        const toScreenD = (coords, closed = false) => {
+          const pts = coords.map(([lon, lat]) => {
+            const sp = projectGeoToScreen(lon, lat);
+            return `${sp.x.toFixed(1)},${sp.y.toFixed(1)}`;
+          });
+          return `M${pts.join(" L")}${closed ? " Z" : ""}`;
+        };
+        const retzMassifs = [
+          [[2.98, 49.28], [3.04, 49.31], [3.13, 49.30], [3.18, 49.27], [3.14, 49.24], [3.06, 49.23], [2.99, 49.25]],
+          [[3.02, 49.21], [3.10, 49.22], [3.14, 49.19], [3.08, 49.17], [3.01, 49.18]],
+        ];
+        for (const poly of retzMassifs) {
+          valoisG.appendChild(svgEl("path", { class: "carte-local-wood", d: toScreenD(poly, true) }));
+        }
+        const localRivers = [
+          [[2.94, 49.15], [3.02, 49.17], [3.11, 49.18], [3.18, 49.19], [3.26, 49.21]], // Vallée de l'Ourcq
+          [[2.88, 49.26], [2.96, 49.25], [3.03, 49.24]], // Vallée de l'Automne
+        ];
+        for (const rv of localRivers) {
+          const d = toScreenD(rv, false);
+          valoisG.appendChild(svgEl("path", { class: "carte-local-river-halo", d, "stroke-width": "7" }));
+          valoisG.appendChild(svgEl("path", { class: "carte-local-river", d, "stroke-width": "2.2" }));
+        }
+        const fPt = projectGeoToScreen(3.045, 49.295);
+        if (fPt.x > 40 && fPt.x < viewW - 40 && fPt.y > 24 && fPt.y < viewH - 24) {
+          const ft = svgEl("text", {
+            class: "carte-local-ref-label",
+            x: fPt.x.toFixed(1),
+            y: fPt.y.toFixed(1),
+            "text-anchor": "middle",
+            "font-style": "italic",
+          });
+          ft.textContent = "Forêt de Retz";
+          valoisG.appendChild(ft);
+        }
+        const rPt = projectGeoToScreen(3.06, 49.168);
+        if (rPt.x > 40 && rPt.x < viewW - 40 && rPt.y > 24 && rPt.y < viewH - 24) {
+          const rt = svgEl("text", {
+            class: "carte-local-water-label",
+            x: rPt.x.toFixed(1),
+            y: rPt.y.toFixed(1),
+            "text-anchor": "middle",
+          });
+          rt.textContent = "L’Ourcq";
+          valoisG.appendChild(rt);
+        }
+        labelsHost.appendChild(valoisG);
+      }
+
       for (const gl of GEO.geo_labels) {
         if (gl.kind === "country" && (k < 0.25 || k > 4.2)) continue;
         if (gl.kind === "sea" && (k < 0.25 || k > 3.6)) continue;
@@ -2336,6 +2458,8 @@
         [0, -8],
         [0, 16],
         [0, -16],
+        [0, 24],
+        [0, -24],
       ];
     }
     if (dir === "n" || dir === "s") {
@@ -2351,23 +2475,17 @@
       [0, 0],
       [0, 8],
       [0, -8],
+      [0, 16],
     ];
   }
 
   function projectPointForLookahead(lon, lat, pose) {
-    if (useMapLibre && map) {
-      const pxPerRad = (512 * Math.pow(2, pose.zoom)) / (2 * Math.PI);
-      const dx = (((lon - pose.lon) * Math.PI) / 180) * pxPerRad;
-      const dy = (mercY(pose.lat) - mercY(lat)) * pxPerRad;
-      // Approximate subtle perspective foreshortening from MapLibre pitch (8..16 deg)
-      const pitchRad = ((pose.pitch || 0) * Math.PI) / 180;
-      const cosP = Math.cos(pitchRad);
-      const sy = viewH / 2 + dy * cosP;
-      const sx = viewW / 2 + dx;
-      return { x: sx, y: sy };
-    }
-    const m = projectLonLatToMerc(lon, lat);
-    return mercToScreen(m.x, m.y);
+    const pxPerRad = (512 * Math.pow(2, pose.zoom)) / (2 * Math.PI);
+    const dx = (((lon - pose.lon) * Math.PI) / 180) * pxPerRad;
+    const dy = (mercY(pose.lat) - mercY(lat)) * pxPerRad;
+    const pitchRad = useMapLibre && map ? ((pose.pitch || 0) * Math.PI) / 180 : 0;
+    const cosP = Math.cos(pitchRad);
+    return { x: viewW / 2 + dx, y: viewH / 2 + dy * cosP };
   }
 
   function computeActorFlightClearance(actor, step, boxW, boxH, dir, offset, hudZones, peerLocks) {
@@ -2470,7 +2588,7 @@
         if (ev.boxConflict || ev.ownDotConflict) continue;
 
         let score = oi * 25 + di * 3 + ev.otherDotCount * 35 + Math.min(8, rect.clampShift * 0.2);
-        if (!prev && opts.actor && opts.step) {
+        if (opts.actor && opts.step) {
           score += computeActorFlightClearance(opts.actor, opts.step, boxW, boxH, dir, dist, hudZones, peerLocks);
         }
         if (score < bestScore) {
@@ -3382,6 +3500,17 @@
 
   // ==================== HUD: ODOMETER & SCALE BAR ====================
 
+  function getActiveSplitPhase(step = STEPS[currentStepIdx], u = stepProgress) {
+    const seqs = step?.splitConfig?.sequencePhases;
+    if (!seqs || !seqs.length) return null;
+    if (prefersReducedMotion()) return seqs[seqs.length - 1];
+    const cu = clamp(u, 0, 1);
+    for (const ph of seqs) {
+      if (cu >= ph.start && cu < ph.end) return ph;
+    }
+    return seqs[seqs.length - 1];
+  }
+
   function updateOdometer() {
     const step = STEPS[currentStepIdx];
     const yearEl = $("#carte-odo-year");
@@ -3399,8 +3528,15 @@
     actEl.textContent = isCompact
       ? `Étape ${step.index}/4 · ${compactStepName}`
       : `Étape ${step.index} / 4 · ${stepName}`;
-    distEl.textContent = isSeq1Intro && step.odoPlaceIntro ? step.odoPlaceIntro : step.odoPlace;
-    yearEl.textContent = isSeq1Intro && step.odoYearIntro ? step.odoYearIntro : step.odoYear;
+
+    const splitPhase = isSplitStep(step) ? getActiveSplitPhase(step, stepProgress) : null;
+    if (splitPhase) {
+      distEl.textContent = splitPhase.odoPlace || step.odoPlace;
+      yearEl.textContent = splitPhase.odoYear || step.odoYear;
+    } else {
+      distEl.textContent = isSeq1Intro && step.odoPlaceIntro ? step.odoPlaceIntro : step.odoPlace;
+      yearEl.textContent = isSeq1Intro && step.odoYearIntro ? step.odoYearIntro : step.odoYear;
+    }
   }
 
   // ==================== VUE « À LA LOUPE » — 2 CARTES LOCALES SYNCHRONISÉES ====================
@@ -3632,16 +3768,19 @@
   }
 
   function measureSplitPanels() {
+    let anyChanged = false;
     for (const basinId of ["vdo", "hainaut"]) {
       const spec = LOCAL_BASINS[basinId];
       const panel = splitPanels[basinId];
       const el = $(spec.canvasSel) || $(spec.panelSel);
       const svg = $(spec.svgSel);
       if (!el || !svg) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width > 10 && r.height > 10) {
-        panel.w = Math.round(r.width);
-        panel.h = Math.round(r.height);
+      const nw = Math.round(el.clientWidth || el.getBoundingClientRect().width);
+      const nh = Math.round(el.clientHeight || el.getBoundingClientRect().height);
+      if (nw > 10 && nh > 10) {
+        if (nw !== panel.w || nh !== panel.h || !panel.cam) anyChanged = true;
+        panel.w = nw;
+        panel.h = nh;
         svg.setAttribute("viewBox", `0 0 ${panel.w} ${panel.h}`);
         panel.cam = fitLocalPanelCamera(spec.bounds, panel.w, panel.h, basinId);
         if (panel.map) {
@@ -3654,6 +3793,10 @@
           });
         }
       }
+    }
+    if (anyChanged) {
+      localVillageLayoutCache.clear();
+      localActorDirCache.clear();
     }
   }
 
@@ -4119,19 +4262,289 @@
     } else {
       const kicker = document.createElement("span");
       kicker.className = "carte-split-oranie-kicker";
-      kicker.innerHTML = `<span class="carte-label-desktop">3\u00a0terroirs reliés à Villers\u2011Cotterêts\u00a0:</span><span class="carte-label-mobile">3\u00a0terroirs\u00a0:</span>`;
+      kicker.innerHTML = `<span class="carte-label-desktop">Algérie (côté maternel)\u00a0:</span><span class="carte-label-mobile">Algérie\u00a0:</span>`;
       host.appendChild(kicker);
       const summary = document.createElement("span");
       summary.className = "carte-split-oranie-summary";
-      summary.innerHTML = `<span class="carte-label-desktop">Val\u2011d’Oise (16 ancêtres, dès 1732) · Hainaut belge (dès v.\u00a01695)</span><span class="carte-label-mobile">Val\u2011d’Oise (1732) · Hainaut (v.\u00a01695)</span>`;
+      summary.innerHTML = `<span class="carte-label-desktop">lignée attestée jusqu’à la 4ᵉ\u00a0gén. · racines 6ᵉ–7ᵉ\u00a0gén. en Val\u2011d’Oise &amp; Belgique</span><span class="carte-label-mobile">jusqu’à la 4ᵉ\u00a0gén.</span>`;
       host.appendChild(summary);
-      host.appendChild(makePlaceLink("oran", "Algérie (Oran & Tlemcen)"));
+      host.appendChild(makePlaceLink("oran", "Oran & Tlemcen"));
     }
 
     const attrib = document.createElement("span");
     attrib.className = "carte-split-attrib";
     attrib.textContent = "Fonds : © OpenFreeMap · © OSM · © Esri";
     host.appendChild(attrib);
+  }
+
+  function getLocalActorProgress(actor, u, reduced) {
+    if (reduced) {
+      return { emergeT: 1, moveT: 1, branchT: 1, arrived: true, active: false };
+    }
+    const eStart = actor.emergeStart ?? actor.startT ?? 0.05;
+    const eEnd = actor.emergeEnd ?? Math.min(actor.moveStart ?? actor.endT ?? 0.5, eStart + 0.08);
+    const mStart = actor.moveStart ?? eEnd;
+    const mEnd = actor.moveEnd ?? actor.endT ?? 0.6;
+    const t0 = 0.14;
+
+    if (u < eStart) {
+      return { emergeT: 0, moveT: 0, branchT: 0, arrived: false, active: false };
+    }
+    const emergeT = clamp((u - eStart) / Math.max(0.01, eEnd - eStart), 0, 1);
+    if (u < mStart) {
+      const branchT = t0 * easeOutCubic(emergeT);
+      return { emergeT, moveT: 0, branchT, arrived: false, active: true };
+    }
+    const rawMove = clamp((u - mStart) / Math.max(0.01, mEnd - mStart), 0, 1);
+    const moveT = easeInOutSine(rawMove);
+    const branchT = lerp(t0, 1, moveT);
+    const arrived = rawMove >= 1;
+    return { emergeT: 1, moveT: rawMove, branchT, arrived, active: !arrived };
+  }
+
+  function computeStaticLocalVillageLayout(basinId, step) {
+    const spec = LOCAL_BASINS[basinId];
+    const panel = splitPanels[basinId];
+    const cfg = step.splitConfig?.[basinId];
+    const isMobileScreen = typeof window !== "undefined" ? window.innerWidth < 640 : panel.w < 440;
+    const cacheKey = `${step.index}:${basinId}:${panel.w}x${panel.h}:${panel.mapReady ? 1 : 0}:${isMobileScreen ? 1 : 0}`;
+    const cached = localVillageLayoutCache.get(cacheKey);
+    if (cached) return cached;
+
+    // Collect EVERY static village dot that will exist at any point in this step (never moving dots!)
+    const staticDotIds = new Set(cfg.hubPlaces || []);
+    for (const a of cfg.actors || []) {
+      if (a.toPlace) staticDotIds.add(a.toPlace);
+    }
+    for (const l of cfg.labels || []) {
+      if (l.placeId) staticDotIds.add(l.placeId);
+    }
+    const hearthIds = new Set(
+      (cfg.hearthPlaces || []).map((h) => (typeof h === "string" ? h : h.id))
+    );
+    const staticDots = [];
+    for (const pid of staticDotIds) {
+      const pl = placesById.get(pid);
+      if (!pl) continue;
+      const sp = projectLocalGeo(panel, pl.lon, pl.lat);
+      const visualR = hearthIds.has(pid) ? 14.5 : 9.2;
+      staticDots.push({ id: pid, x: sp.x, y: sp.y, r: visualR });
+    }
+
+    // Place ALL village labels of this step ONCE in fixed deterministic order -> 0.0px displacement ever!
+    const placedBoxes = [...getLocalHudExclusionZones(basinId)];
+    const villageLayouts = [];
+
+    for (const lc of cfg.labels || []) {
+      const pl = placesById.get(lc.placeId);
+      if (!pl) continue;
+      const sp = projectLocalGeo(panel, pl.lon, pl.lat);
+
+      const titleText = lc.title || pl.shortName;
+      const titleSize = isMobileScreen ? 12.5 : 13;
+      const subSize = 11;
+      const padX = isMobileScreen ? 7 : 9;
+      const padY = isMobileScreen ? 3.5 : 4.5;
+      const titleLineH = isMobileScreen ? 15 : 16;
+      const wTitle = measureTextWidth(titleText, titleSize, true, false) + 3;
+      const prefDir = isMobileScreen ? lc.mobileDir || lc.dir : lc.dir;
+
+      let chosenSub = !isMobileScreen && lc.sub ? lc.sub : "";
+      let boxW = 0;
+      let boxH = 0;
+      let rect = null;
+
+      if (chosenSub) {
+        const wSub = measureTextWidth(chosenSub, subSize, false, false) + 3;
+        const twoLineW = Math.min(panel.w - 16, Math.max(wTitle, wSub) + padX * 2);
+        const twoLineH = Math.ceil(titleLineH + 14 + padY * 2);
+        rect = placeLocalNonOverlappingBox(
+          sp.x,
+          sp.y,
+          twoLineW,
+          twoLineH,
+          prefDir || "e",
+          14,
+          placedBoxes,
+          staticDots,
+          panel.w,
+          panel.h
+        );
+        if (rect) {
+          boxW = twoLineW;
+          boxH = twoLineH;
+        } else {
+          chosenSub = "";
+        }
+      }
+
+      if (!rect) {
+        const oneLineW = Math.min(panel.w - 16, wTitle + padX * 2);
+        const oneLineH = Math.ceil(titleLineH + padY * 2);
+        rect = placeLocalNonOverlappingBox(
+          sp.x,
+          sp.y,
+          oneLineW,
+          oneLineH,
+          prefDir || "e",
+          14,
+          placedBoxes,
+          staticDots,
+          panel.w,
+          panel.h
+        );
+        if (!rect) continue;
+        boxW = oneLineW;
+        boxH = oneLineH;
+      }
+
+      placedBoxes.push(rect);
+      villageLayouts.push({
+        lc,
+        pl,
+        sp,
+        rect,
+        boxW,
+        boxH,
+        titleText,
+        chosenSub,
+        titleSize,
+        subSize,
+        padX,
+        padY,
+        titleLineH,
+      });
+    }
+
+    // Precompute secondary river/reference labels ONCE in remaining genuinely open space
+    const baseLabels = [];
+    if (!panel.mapReady) {
+      for (const rl of spec.refLabels || []) {
+        const sp = projectLocalGeo(panel, rl.lon, rl.lat);
+        const tw = measureTextWidth(rl.text, 11.5, false, false);
+        const box = { x1: sp.x - tw / 2 - 4, y1: sp.y - 13, x2: sp.x + tw / 2 + 4, y2: sp.y + 4 };
+        if (box.x1 < 6 || box.x2 > panel.w - 6 || box.y1 < 6 || box.y2 > panel.h - 6) continue;
+        if (!isLocalRectClear(box, placedBoxes, staticDots, 11, 4)) continue;
+        placedBoxes.push(box);
+        baseLabels.push({ kind: "ref", text: rl.text, x: sp.x, y: sp.y, isBorder: Boolean(rl.isBorder) });
+      }
+    }
+    for (const wl of spec.waterLabels || []) {
+      if (panel.mapReady && !wl.alwaysShow) continue;
+      const sp = projectLocalGeo(panel, wl.lon, wl.lat);
+      const tw = measureTextWidth(wl.text, 12.5, false, true);
+      const box = { x1: sp.x - tw / 2 - 4, y1: sp.y - 14, x2: sp.x + tw / 2 + 4, y2: sp.y + 4 };
+      if (box.x1 < 6 || box.x2 > panel.w - 6 || box.y1 < 6 || box.y2 > panel.h - 6) continue;
+      if (!isLocalRectClear(box, placedBoxes, staticDots, 11, 4)) continue;
+      placedBoxes.push(box);
+      baseLabels.push({ kind: "water", text: wl.text, x: sp.x, y: sp.y });
+    }
+
+    const result = {
+      isMobileScreen,
+      staticDots,
+      hudZones: getLocalHudExclusionZones(basinId),
+      villageLayouts,
+      baseLabels,
+    };
+    localVillageLayoutCache.set(cacheKey, result);
+    return result;
+  }
+
+  function getLockedLocalActorDir(basinId, step, actor, boxW, boxH, layout, peerPlacements) {
+    const panel = splitPanels[basinId];
+    const cacheKey = `${step.index}:${basinId}:${actor.id}:${panel.w}x${panel.h}:${layout.isMobileScreen ? 1 : 0}`;
+    const cached = localActorDirCache.get(cacheKey);
+    if (cached) return cached;
+
+    const br = branchesById.get(actor.branchId);
+    const prefDir = (layout.isMobileScreen ? actor.mobileDir : actor.preferredDir) || actor.preferredDir || "n";
+    const dirs = DIR_FALLBACKS[prefDir] || DIR_FALLBACKS.n;
+    const offsets = [11, 15, 20];
+
+    const eStart = actor.emergeStart ?? actor.startT ?? 0.05;
+    const mEnd = actor.moveEnd ?? actor.endT ?? 0.6;
+    const staticObstacleBoxes = [...layout.hudZones];
+    for (const vl of layout.villageLayouts) {
+      if ((vl.lc.revealAfter || 0) < mEnd - 0.02) {
+        staticObstacleBoxes.push(vl.rect);
+      }
+    }
+
+    const sampleUs = [];
+    for (let i = 0; i <= 15; i++) {
+      sampleUs.push(lerp(eStart + 0.01, mEnd - 0.01, i / 15));
+    }
+
+    let bestChoice = { dir: prefDir, offset: 11 };
+    let bestScore = Infinity;
+
+    for (let oi = 0; oi < offsets.length; oi++) {
+      const offset = offsets[oi];
+      for (let di = 0; di < dirs.length; di++) {
+        const dir = dirs[di];
+        let penalty = oi * 14 + di * 6;
+        if (br && br.coords) {
+          for (const su of sampleUs) {
+            const prog = getLocalActorProgress(actor, su, false);
+            if (prog.branchT <= 0.01) continue;
+            const pt = sampleBranchAtT(br, prog.branchT);
+            const sp = projectLocalGeo(panel, pt.lon, pt.lat);
+            const r = rawRectInBounds(sp.x, sp.y, boxW, boxH, dir, offset, panel.w, panel.h, 0, 0);
+
+            if (rectCoversPoint(r, sp.x, sp.y, 6.5)) penalty += 80;
+            if (r.clampShift > 6) penalty += Math.min(40, (r.clampShift - 6) * 2.0);
+            for (const ob of staticObstacleBoxes) {
+              if (boxesOverlap(r, ob, 4)) penalty += 45;
+            }
+            for (const peer of peerPlacements || []) {
+              const pProg = getLocalActorProgress(peer.actor, su, false);
+              if (!pProg.active || pProg.branchT <= 0.01) continue;
+              const pBr = branchesById.get(peer.actor.branchId);
+              if (!pBr || !pBr.coords) continue;
+              const pPt = sampleBranchAtT(pBr, pProg.branchT);
+              const pSp = projectLocalGeo(panel, pPt.lon, pPt.lat);
+              const pRect = rawRectInBounds(pSp.x, pSp.y, peer.boxW, peer.boxH, peer.dir, peer.offset, panel.w, panel.h, 0, 0);
+              if (boxesOverlap(r, pRect, 5)) penalty += 60;
+            }
+          }
+        }
+        if (penalty < bestScore) {
+          bestScore = penalty;
+          bestChoice = { dir, offset };
+          if (penalty === 0) break;
+        }
+      }
+      if (bestScore === 0) break;
+    }
+
+    localActorDirCache.set(cacheKey, bestChoice);
+    return bestChoice;
+  }
+
+  function syncSplitPanelFocus(step, u) {
+    const ph = getActiveSplitPhase(step, u);
+    const focus = ph ? ph.focus : "both";
+    const vdoPanel = $("#carte-panel-vdo");
+    const haiPanel = $("#carte-panel-hainaut");
+    if (vdoPanel) {
+      vdoPanel.classList.toggle("is-focus-basin", focus === "vdo");
+      vdoPanel.classList.toggle("is-resting-basin", focus === "hainaut");
+    }
+    if (haiPanel) {
+      haiPanel.classList.toggle("is-focus-basin", focus === "hainaut");
+      haiPanel.classList.toggle("is-resting-basin", focus === "vdo");
+    }
+    const vdoBadge = $("#carte-badge-vdo");
+    const haiBadge = $("#carte-badge-hainaut");
+    if (vdoBadge && ph?.vdoBadge) {
+      vdoBadge.textContent = ph.vdoBadge;
+      vdoBadge.classList.toggle("is-active", focus === "vdo");
+    }
+    if (haiBadge && ph?.hainautBadge) {
+      haiBadge.textContent = ph.hainautBadge;
+      haiBadge.classList.toggle("is-active", focus === "hainaut");
+    }
   }
 
   function renderOneLocalPanel(basinId, step) {
@@ -4148,8 +4561,21 @@
 
     const reduced = prefersReducedMotion();
     const u = reduced ? 1 : clamp(stepProgress, 0, 1);
-    const isMobileScreen = typeof window !== "undefined" ? window.innerWidth < 640 : panel.w < 440;
-    const compact = isMobileScreen || panel.w < 440;
+    const layout = computeStaticLocalVillageLayout(basinId, step);
+    const compact = layout.isMobileScreen || panel.w < 440;
+
+    // Render immutable precomputed river/reference labels
+    for (const bl of layout.baseLabels) {
+      const txt = svgEl("text", {
+        class: bl.kind === "water" ? "carte-local-water-label" : "carte-local-ref-label",
+        x: bl.x.toFixed(1),
+        y: bl.y.toFixed(1),
+        "text-anchor": "middle",
+        ...(bl.kind === "ref" ? { "font-style": bl.isBorder ? "italic" : "normal" } : {}),
+      });
+      txt.textContent = bl.text;
+      baseGroup.appendChild(txt);
+    }
 
     const branchesLayer = svgEl("g", { class: "carte-local-branches" });
     const wavesLayer = svgEl("g", { class: "carte-local-waves" });
@@ -4170,27 +4596,26 @@
           d: localPolylinePathD(panel, br.coords),
           fill: "none",
           stroke: col.color,
-          "stroke-width": "2.6",
+          "stroke-width": "2.4",
           "stroke-linecap": "round",
           "stroke-linejoin": "round",
-          opacity: "0.56",
+          opacity: "0.48",
         })
       );
     }
 
-    // 2. Active animated branches for this step + luminous wake + moving tips
-    const activeDots = [];
+    // 2. Active 3-beat animated branches for this step + luminous wake + moving tips
     const arrivedTargetSet = new Set();
+    const activeActorsToLabel = [];
 
     for (const actor of cfg.actors || []) {
       const br = branchesById.get(actor.branchId);
       if (!br || !br.coords) continue;
-      const rawT = clamp((u - actor.startT) / Math.max(0.01, actor.endT - actor.startT), 0, 1);
-      const t = reduced ? 1 : easeInOutSine(rawT);
-      if (t <= 0.005) continue;
-      if (rawT >= 1 || reduced) arrivedTargetSet.add(actor.toPlace);
+      const prog = getLocalActorProgress(actor, u, reduced);
+      if (prog.branchT <= 0.005) continue;
+      if (prog.arrived) arrivedTargetSet.add(actor.toPlace);
 
-      const sliced = sliceBranchCoords(br, 0, t);
+      const sliced = sliceBranchCoords(br, 0, prog.branchT);
       if (sliced.length >= 2) {
         const d = localPolylinePathD(panel, sliced);
         const col = ROLE_COLORS[actor.role] || ROLE_COLORS.father;
@@ -4202,7 +4627,7 @@
             "stroke-width": "8.4",
             "stroke-linecap": "round",
             "stroke-linejoin": "round",
-            opacity: "0.30",
+            opacity: "0.28",
           })
         );
         branchesLayer.appendChild(
@@ -4218,28 +4643,37 @@
         );
       }
 
-      // Moving luminous dot while traveling
-      if (!reduced && rawT > 0.01 && rawT < 1) {
-        const pt = sampleBranchAtT(br, t);
+      // Moving dot during Beat 1 (emerge) & Beat 2 (travel)
+      if (!reduced && prog.active) {
+        const pt = sampleBranchAtT(br, prog.branchT);
         const sp = projectLocalGeo(panel, pt.lon, pt.lat);
         const col = ROLE_COLORS[actor.role] || ROLE_COLORS.father;
         dotsLayer.appendChild(
           svgEl("circle", {
             class: "carte-branch-tip",
+            "data-actor-id": actor.id,
             cx: sp.x.toFixed(1),
             cy: sp.y.toFixed(1),
-            r: "6.4",
+            r: (6.4 * easeOutCubic(prog.emergeT)).toFixed(1),
             fill: col.color,
             stroke: "#fffdf9",
             "stroke-width": "2.4",
+            opacity: prog.emergeT.toFixed(2),
           })
         );
-        activeDots.push({ x: sp.x, y: sp.y, r: 8.5 });
+        const pillFade =
+          prog.moveT > 0.84
+            ? 1 - clamp((prog.moveT - 0.84) / 0.16, 0, 1)
+            : prog.emergeT;
+        if (pillFade > 0.04) {
+          activeActorsToLabel.push({ actor, sp, opacity: pillFade });
+        }
       }
 
       // One-shot arrival ripple right after reaching destination
-      if (!reduced && rawT >= 1 && u <= actor.endT + 0.16) {
-        const waveT = clamp((u - actor.endT) / 0.16, 0, 1);
+      const mEnd = actor.moveEnd ?? actor.endT ?? 0.6;
+      if (!reduced && prog.arrived && u <= mEnd + 0.12) {
+        const waveT = clamp((u - mEnd) / 0.12, 0, 1);
         const destPl = placesById.get(actor.toPlace);
         if (destPl) {
           const sp = projectLocalGeo(panel, destPl.lon, destPl.lat);
@@ -4249,7 +4683,7 @@
               class: "carte-arrival-wave",
               cx: sp.x.toFixed(1),
               cy: sp.y.toFixed(1),
-              r: lerp(8, 28, easeOutCubic(waveT)).toFixed(1),
+              r: lerp(8, 26, easeOutCubic(waveT)).toFixed(1),
               stroke: col.color,
               "stroke-width": "2.4",
               opacity: Math.max(0, (1 - waveT) * 0.65).toFixed(2),
@@ -4259,14 +4693,19 @@
       }
     }
 
-    // 3. Bi-color hearth rings on established local hubs (e.g. Ellezelles in Step 3 & Step 4)
-    for (const pid of cfg.hearthPlaces || []) {
+    // 3. Bi-color (blue father + red mother) hearth rings (supports phased activation & G7 bloom)
+    for (const hEntry of cfg.hearthPlaces || []) {
+      const pid = typeof hEntry === "string" ? hEntry : hEntry.id;
+      const startAt = typeof hEntry === "string" ? 0 : hEntry.startAt ?? 0;
+      const pulseWindow = typeof hEntry === "string" ? null : hEntry.pulseWindow || null;
+      if (!reduced && u < startAt) continue;
+
       const pl = placesById.get(pid);
       if (!pl) continue;
       const sp = projectLocalGeo(panel, pl.lon, pl.lat);
-      const hp = reduced ? 1 : easeOutCubic(clamp(u / 0.25, 0, 1));
+      const hp = reduced || startAt === 0 ? 1 : easeOutCubic(clamp((u - startAt) / 0.12, 0, 1));
       const r = lerp(9, 13.5, hp);
-      const op = (0.82 * hp).toFixed(2);
+      const op = (0.84 * hp).toFixed(2);
       wavesLayer.appendChild(
         svgEl("path", {
           d: `M ${sp.x.toFixed(1)},${(sp.y - r).toFixed(1)} A ${r.toFixed(1)},${r.toFixed(1)} 0 0 0 ${sp.x.toFixed(1)},${(sp.y + r).toFixed(1)}`,
@@ -4287,6 +4726,31 @@
           opacity: op,
         })
       );
+
+      // Gentle bi-color halo pulse during active focus / G7 root bloom
+      if (!reduced && pulseWindow && u >= pulseWindow[0] && u <= pulseWindow[1]) {
+        const pt = clamp((u - pulseWindow[0]) / Math.max(0.01, pulseWindow[1] - pulseWindow[0]), 0, 1);
+        const haloR = lerp(13.5, 25, easeOutCubic(pt));
+        const haloOp = (Math.sin(pt * Math.PI) * 0.52).toFixed(2);
+        wavesLayer.appendChild(
+          svgEl("path", {
+            d: `M ${sp.x.toFixed(1)},${(sp.y - haloR).toFixed(1)} A ${haloR.toFixed(1)},${haloR.toFixed(1)} 0 0 0 ${sp.x.toFixed(1)},${(sp.y + haloR).toFixed(1)}`,
+            fill: "none",
+            stroke: ROLE_COLORS.father.color,
+            "stroke-width": "2.0",
+            opacity: haloOp,
+          })
+        );
+        wavesLayer.appendChild(
+          svgEl("path", {
+            d: `M ${sp.x.toFixed(1)},${(sp.y - haloR).toFixed(1)} A ${haloR.toFixed(1)},${haloR.toFixed(1)} 0 0 1 ${sp.x.toFixed(1)},${(sp.y + haloR).toFixed(1)}`,
+            fill: "none",
+            stroke: ROLE_COLORS.mother.color,
+            "stroke-width": "2.0",
+            opacity: haloOp,
+          })
+        );
+      }
     }
 
     // 4. Clickable village nodes (established hubs + newly arrived villages)
@@ -4295,7 +4759,6 @@
       ...(cfg.hubPlaces || []),
       ...Array.from(arrivedTargetSet),
     ];
-    const hearthSet = new Set(cfg.hearthPlaces || []);
     for (const pid of visibleVillageIds) {
       if (renderedPlaces.has(pid)) continue;
       renderedPlaces.add(pid);
@@ -4306,9 +4769,7 @@
       const lblCfg = (cfg.labels || []).find((l) => l.placeId === pid);
       const isNew = Boolean(lblCfg && lblCfg.isNew);
       const roleCol = ROLE_COLORS[(lblCfg && lblCfg.role) || pl.role] || ROLE_COLORS.father;
-      const dotR = isNew ? 6.8 : 5.8;
-      const visualR = hearthSet.has(pid) ? 14.5 : dotR + 2.4;
-      activeDots.push({ x: sp.x, y: sp.y, r: visualR });
+      const dotR = isNew ? 6.8 : 5.6;
 
       const g = svgEl("g", {
         class: "carte-city-node",
@@ -4362,81 +4823,13 @@
       dotsLayer.appendChild(g);
     }
 
-    // 5. Crisp non-overlapping village labels:
-    //    - Mobile (< 640px): compact single-line village name (>= 12.5px) for airy zero-collision reading
-    //    - Tablet/Desktop (>= 640px): village name + patronymes subtitle ONLY when collision-free, else crisp 1-line
-    const placedBoxes = [...getLocalHudExclusionZones(basinId)];
-    const orderedLabels = [...(cfg.labels || [])].sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
-
-    for (const lc of orderedLabels) {
+    // 5. Render IMMUTABLE precomputed village labels (0.0px shift across all frames!)
+    for (const vl of layout.villageLayouts) {
+      const { lc, pl, sp, rect, boxW, boxH, titleText, chosenSub, titleSize, subSize, padX, padY, titleLineH } = vl;
       const revealAt = lc.revealAfter || 0;
       if (!reduced && u < revealAt) continue;
-      const fade = reduced || revealAt === 0 ? 1 : easeOutCubic(clamp((u - revealAt) / 0.1, 0, 1));
+      const fade = reduced || revealAt === 0 ? 1 : easeOutCubic(clamp((u - revealAt) / 0.08, 0, 1));
       if (fade <= 0.02) continue;
-
-      const pl = placesById.get(lc.placeId);
-      if (!pl) continue;
-      const sp = projectLocalGeo(panel, pl.lon, pl.lat);
-
-      const titleText = lc.title || pl.shortName;
-      const titleSize = isMobileScreen ? 12.5 : 13;
-      const subSize = 11;
-      const padX = isMobileScreen ? 7 : 9;
-      const padY = isMobileScreen ? 3.5 : 4.5;
-      const titleLineH = isMobileScreen ? 15 : 16;
-      const wTitle = measureTextWidth(titleText, titleSize, true, false) + 3;
-      const prefDir = isMobileScreen ? lc.mobileDir || lc.dir : lc.dir;
-
-      let chosenSub = !isMobileScreen && lc.sub ? lc.sub : "";
-      let boxW = 0;
-      let boxH = 0;
-      let rect = null;
-
-      if (chosenSub) {
-        const wSub = measureTextWidth(chosenSub, subSize, false, false) + 3;
-        const twoLineW = Math.min(panel.w - 16, Math.max(wTitle, wSub) + padX * 2);
-        const twoLineH = Math.ceil(titleLineH + 14 + padY * 2);
-        rect = placeLocalNonOverlappingBox(
-          sp.x,
-          sp.y,
-          twoLineW,
-          twoLineH,
-          prefDir || "e",
-          14,
-          placedBoxes,
-          activeDots,
-          panel.w,
-          panel.h
-        );
-        if (rect) {
-          boxW = twoLineW;
-          boxH = twoLineH;
-        } else {
-          chosenSub = "";
-        }
-      }
-
-      if (!rect) {
-        const oneLineW = Math.min(panel.w - 16, wTitle + padX * 2);
-        const oneLineH = Math.ceil(titleLineH + padY * 2);
-        rect = placeLocalNonOverlappingBox(
-          sp.x,
-          sp.y,
-          oneLineW,
-          oneLineH,
-          prefDir || "e",
-          14,
-          placedBoxes,
-          activeDots,
-          panel.w,
-          panel.h
-        );
-        if (!rect) continue;
-        boxW = oneLineW;
-        boxH = oneLineH;
-      }
-
-      placedBoxes.push(rect);
 
       const roleCol = ROLE_COLORS[lc.role || pl.role] || ROLE_COLORS.both;
       appendLocalLeader(labelsLayer, sp.x, sp.y, rect, roleCol.color, fade * 0.78);
@@ -4445,6 +4838,7 @@
         class: "carte-city-label-group",
         "data-label-place": pl.id,
         "data-local-basin": basinId,
+        "data-anchor-dir": rect.dir || lc.dir || "e",
         "data-is-new": lc.isNew ? "true" : "false",
         opacity: fade.toFixed(2),
         style: "cursor:pointer;",
@@ -4490,65 +4884,51 @@
       labelsLayer.appendChild(g);
     }
 
-    // 6. Place secondary river/reference labels ONLY in genuinely open space (zero collision with village labels/dots)
-    renderLocalBaseLabels(baseGroup, basinId, panel, placedBoxes, activeDots);
+    // 6. Render locked moving person pills (1 fixed direction per actor across entire flight -> 0 flips!)
+    const peerPlacements = [];
+    for (const item of activeActorsToLabel) {
+      const { actor, sp, opacity } = item;
+      const text = compact ? actor.shortName || actor.name : actor.name;
+      const fontSize = compact ? 11.2 : 12.0;
+      const boxW = Math.min(compact ? 152 : 196, measureTextWidth(text, fontSize, true) + 23);
+      const boxH = 24;
+      const lock = getLockedLocalActorDir(basinId, step, actor, boxW, boxH, layout, peerPlacements);
+      peerPlacements.push({ actor, boxW, boxH, dir: lock.dir, offset: lock.offset });
 
-    // 7. Show floating moving person pill while an actor is mid-flight
-    if (!reduced) {
-      for (const actor of cfg.actors || []) {
-        const br = branchesById.get(actor.branchId);
-        if (!br || !br.coords) continue;
-        const rawT = clamp((u - actor.startT) / Math.max(0.01, actor.endT - actor.startT), 0, 1);
-        if (rawT <= 0.04 || rawT >= 0.94) continue;
-        const pt = sampleBranchAtT(br, easeInOutSine(rawT));
-        const sp = projectLocalGeo(panel, pt.lon, pt.lat);
-        const text = compact ? actor.shortName || actor.name : actor.name;
-        const fontSize = compact ? 11.5 : 12.2;
-        const boxW = Math.min(compact ? 156 : 196, measureTextWidth(text, fontSize, true) + 24);
-        const boxH = 24;
-        const rect = placeLocalNonOverlappingBox(
-          sp.x,
-          sp.y,
-          boxW,
-          boxH,
-          "n",
-          12,
-          placedBoxes,
-          activeDots,
-          panel.w,
-          panel.h
-        );
-        if (!rect) continue;
-        placedBoxes.push(rect);
-        const col = ROLE_COLORS[actor.role] || ROLE_COLORS.father;
-        const pg = svgEl("g", { class: "carte-person-label-group" });
-        pg.appendChild(
-          svgEl("rect", {
-            class: `carte-person-label-bg is-${actor.role}`,
-            x: rect.x1.toFixed(1),
-            y: rect.y1.toFixed(1),
-            width: boxW.toFixed(1),
-            height: boxH.toFixed(1),
-          })
-        );
-        pg.appendChild(
-          svgEl("circle", {
-            cx: (rect.x1 + 9.5).toFixed(1),
-            cy: (rect.y1 + boxH / 2).toFixed(1),
-            r: "3.4",
-            fill: col.color,
-          })
-        );
-        const tn = svgEl("text", {
-          class: `carte-person-label-text is-${actor.role}`,
-          x: (rect.x1 + 17).toFixed(1),
-          y: (rect.y1 + 16).toFixed(1),
-          "font-size": String(fontSize),
-        });
-        tn.textContent = text;
-        pg.appendChild(tn);
-        labelsLayer.appendChild(pg);
-      }
+      const rect = rawRectInBounds(sp.x, sp.y, boxW, boxH, lock.dir, lock.offset, panel.w, panel.h, 0, 0);
+      const col = ROLE_COLORS[actor.role] || ROLE_COLORS.father;
+      const pg = svgEl("g", {
+        class: "carte-person-label-group",
+        "data-actor-label": actor.id,
+        "data-anchor-dir": lock.dir,
+        opacity: opacity.toFixed(2),
+      });
+      pg.appendChild(
+        svgEl("rect", {
+          class: `carte-person-label-bg is-${actor.role}`,
+          x: rect.x1.toFixed(1),
+          y: rect.y1.toFixed(1),
+          width: boxW.toFixed(1),
+          height: boxH.toFixed(1),
+        })
+      );
+      pg.appendChild(
+        svgEl("circle", {
+          cx: (rect.x1 + 9.5).toFixed(1),
+          cy: (rect.y1 + boxH / 2).toFixed(1),
+          r: "3.4",
+          fill: col.color,
+        })
+      );
+      const tn = svgEl("text", {
+        class: `carte-person-label-text is-${actor.role}`,
+        x: (rect.x1 + 17).toFixed(1),
+        y: (rect.y1 + 16).toFixed(1),
+        "font-size": String(fontSize),
+      });
+      tn.textContent = text;
+      pg.appendChild(tn);
+      labelsLayer.appendChild(pg);
     }
 
     updateLocalScaleBar(basinId);
@@ -4557,6 +4937,8 @@
   function renderSplitPanels() {
     const step = STEPS[currentStepIdx];
     if (!isSplitStep(step)) return;
+    const u = prefersReducedMotion() ? 1 : clamp(stepProgress, 0, 1);
+    syncSplitPanelFocus(step, u);
     renderSplitOranieRibbon(step);
     renderOneLocalPanel("vdo", step);
     renderOneLocalPanel("hainaut", step);
@@ -4575,6 +4957,7 @@
     if (mainSvg) mainSvg.setAttribute("aria-hidden", splitActive ? "true" : "false");
 
     if (splitActive) {
+      renderSplitOranieRibbon(STEPS[currentStepIdx]);
       measureSplitPanels();
       initSplitMapLibreIfPossible();
     } else if (useMapLibre && map) {
@@ -4711,8 +5094,8 @@
     }
 
     if (!isFreeExplore) {
+      const targetPose = evaluateStepCamera(currentStepIdx, stepProgress);
       if (useMapLibre && map) {
-        const targetPose = evaluateStepCamera(currentStepIdx, stepProgress);
         if (crossStepTransition && !reduced) {
           const rawT = clamp((nowTs - crossStepTransition.startTs) / crossStepTransition.durMs, 0, 1);
           const e = easeInOutSine(rawT);
@@ -4731,6 +5114,9 @@
           svgCam.cx = lerp(svgCamAnim.from.cx, svgCamAnim.to.cx, e);
           svgCam.cy = lerp(svgCamAnim.from.cy, svgCamAnim.to.cy, e);
         }
+      } else {
+        mlPose = { ...targetPose };
+        svgCam = poseToSvgCam(targetPose);
       }
     }
 
@@ -5095,14 +5481,19 @@
 
     if (hasExplicitProgress) {
       stepProgress = clamp(opts.progress, 0, 1);
-    } else if (instant || reduced) {
+    } else if (reduced) {
       stepProgress = 1;
     } else if (autoplay || fromAutoAdvance) {
       stepProgress = 0;
-    } else if (splitTarget) {
-      // Smooth brisk reveal when clicking Step 3 or Step 4 so newly lit villages visibly draw out
+    } else if (idx === 0) {
+      // Step 1 always rests zoomed on Nicole's star alone so clicking "Lancer le voyage" flows directly without jumping
       stepProgress = 0;
-      splitRevealAnim = { startTs: performance.now(), durMs: 1450 };
+    } else if (instant) {
+      stepProgress = 1;
+    } else if (splitTarget) {
+      // Clear sequential zoom-by-zoom reveal when clicking Step 3 or Step 4
+      stepProgress = 0;
+      splitRevealAnim = { startTs: performance.now(), durMs: step.index === 4 ? 6400 : 5200 };
     } else {
       stepProgress = 1;
     }
@@ -5151,7 +5542,9 @@
         };
       }
     } else {
-      const targetCam = computeSvgCameraForBounds(step.bounds);
+      const targetPose = evaluateStepCamera(currentStepIdx, stepProgress);
+      mlPose = { ...targetPose };
+      const targetCam = poseToSvgCam(targetPose);
       if (instant || reduced || hasExplicitProgress) {
         svgCam = { ...targetCam };
         svgCamAnim = null;
@@ -5263,7 +5656,9 @@
       vp.classList.remove("is-maplibre");
       vp.classList.remove("is-static-poster");
     }
-    svgCam = computeSvgCameraForBounds(STEPS[currentStepIdx].bounds);
+    const targetPose = evaluateStepCamera(currentStepIdx, stepProgress);
+    mlPose = { ...targetPose };
+    svgCam = poseToSvgCam(targetPose);
     renderAllLayers();
   }
 
@@ -5540,7 +5935,9 @@
             applyMapLibreCameraPose(evaluateStepCamera(currentStepIdx, stepProgress));
           }
         } else if (!isFreeExplore && !svgCamAnim) {
-          svgCam = computeSvgCameraForBounds(STEPS[currentStepIdx].bounds);
+          const targetPose = evaluateStepCamera(currentStepIdx, stepProgress);
+          mlPose = { ...targetPose };
+          svgCam = poseToSvgCam(targetPose);
         }
         renderAllLayers();
       });
@@ -5620,7 +6017,8 @@
     const vp = $("#carte-viewport");
     if (vp) vp.classList.add("is-static-poster");
     if (!hasAutoStartedOnce && !isPlaying) {
-      stepProgress = 1;
+      stepProgress = 0;
+      updateOdometer();
       renderNarrativeFolio();
     }
   }
@@ -5633,7 +6031,7 @@
     if (useMapLibre && map) map.resize();
     if (!hasAutoStartedOnce && !isPlaying && !isFreeExplore) {
       hasAutoStartedOnce = true;
-      goToStep(1, { instant: true, progress: 1, autoplay: false });
+      goToStep(1, { instant: true, progress: 0, autoplay: false });
     } else {
       renderAllLayers();
       if (isPlaying || crossStepTransition || svgCamAnim) ensureLoop();
@@ -5666,9 +6064,10 @@
       const shouldAutoPlay = Boolean(opts.autoplay) && !prefersReducedMotion() && !userPausedManually;
       hasAutoStartedOnce = true;
 
+      const defaultProgress = targetStep === 1 && !initialFinale && !shouldAutoPlay ? 0 : 1;
       goToStep(targetStep, {
         instant: true,
-        progress: hasProgress ? opts.progress : 1,
+        progress: hasProgress ? opts.progress : defaultProgress,
         autoplay: shouldAutoPlay,
       });
       if (shouldAutoPlay || crossStepTransition || svgCamAnim) ensureLoop();
@@ -5707,6 +6106,7 @@
       currentAct: currentStepIdx + 1,
       stepCode: STEPS[currentStepIdx].code,
       phase: getCurrentPhase(),
+      splitPhase: isSplitStep() ? getActiveSplitPhase() : null,
       stepProgress,
       totalSteps: STEPS.length,
       isPlaying,

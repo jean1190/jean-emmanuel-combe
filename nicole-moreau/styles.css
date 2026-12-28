@@ -1373,6 +1373,35 @@ dialog::backdrop {
   line-height: 1.15;
   white-space: nowrap;
 }
+.carte-split-badge {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.44rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink-muted);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.carte-split-badge.is-active {
+  background: var(--brass-dark);
+  border-color: var(--brass-dark);
+  color: #fffdf9;
+}
+.carte-split-panel.is-focus-basin .carte-split-bar {
+  background: #fbf6eb;
+  border-left-color: var(--brass-dark);
+}
+.carte-split-panel.is-resting-basin .carte-split-canvas {
+  opacity: 0.86;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carte-split-panel .carte-split-canvas {
+    transition: opacity 260ms ease;
+  }
+}
 
 .carte-split-canvas {
   position: relative;
@@ -5894,10 +5923,15 @@ button.carte-roster-tag:hover {
     min-height: 24px;
   }
   .carte-split-bar-kicker {
-    font-size: 0.68rem;
+    font-size: 0.7rem;
   }
+  .carte-split-bar-dot,
   .carte-split-bar-title {
-    font-size: 0.84rem;
+    display: none;
+  }
+  .carte-split-badge {
+    font-size: 0.68rem;
+    padding: 0.08rem 0.36rem;
   }
   .carte-split-scale {
     left: 6px;
