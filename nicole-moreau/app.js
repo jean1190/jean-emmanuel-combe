@@ -1520,6 +1520,24 @@
     }
   }
 
+  function formatFriendlyKinship(str) {
+    return cleanDisplayText(str || "")
+      .replace(/arrière-arrière-GP\b/gi, "arrière-arrière-grand-père")
+      .replace(/arrière-arrière-GM\b/gi, "arrière-arrière-grand-mère")
+      .replace(/\bAncêtre\s*·\s*([567])ᵉ\s*gén\./gi, "$1ᵉ\u00a0génération");
+  }
+
+  function getCrumbLabel(p, pathLen) {
+    if (!p) return "";
+    if (p.id === "nicole-moreau") return pathLen <= 2 ? "Nicole Moreau" : "Nicole";
+    const base = p.short_name || p.full_name || "";
+    const parts = base.trim().split(/\s+/);
+    if (parts.length > 3) {
+      return `${parts[0]} ${parts[parts.length - 1]}`;
+    }
+    return base;
+  }
+
   function renderStepBreadcrumb() {
     const bar = $("#step-breadcrumb-bar");
     const list = $("#step-breadcrumb-list");
@@ -1547,8 +1565,7 @@
 
     path.forEach((p, idx) => {
       const li = el("li", { class: "step-crumb-item" });
-      const yr = extractBirthYear(p);
-      const label = yr ? `${p.full_name} (${yr})` : p.full_name;
+      const label = getCrumbLabel(p, path.length);
       const isLast = idx === path.length - 1;
 
       if (idx > 0) {
@@ -1607,16 +1624,16 @@
           el(
             "span",
             { class: "step-kin-label" },
-            `Gén.\u00a0${ROMAN_GEN[person.generation] || person.generation} · ${cleanDisplayText(person.relation_short || person.relation_to_nicole)}`
+            `Gén.\u00a0${ROMAN_GEN[person.generation] || person.generation} · ${formatFriendlyKinship(person.relation_short || person.relation_to_nicole)}`
           )
         );
       } else if (focalIsNicole) {
-        roleWrap.appendChild(el("span", { class: "step-kin-label" }, cleanDisplayText(person.relation_short || person.relation_to_nicole)));
+        roleWrap.appendChild(el("span", { class: "step-kin-label" }, formatFriendlyKinship(person.relation_short || person.relation_to_nicole)));
       } else {
         const isFatherRole = roleRelative === "father" || roleRelative === "gp-ff" || roleRelative === "gp-mf";
         const roleText = tier === "parent" ? (isFatherRole ? "Son père" : "Sa mère") : (isFatherRole ? "Père" : "Mère");
         roleWrap.appendChild(el("span", { class: "step-role-pill" }, roleText));
-        roleWrap.appendChild(el("span", { class: "step-kin-label" }, cleanDisplayText(person.relation_short || "")));
+        roleWrap.appendChild(el("span", { class: "step-kin-label" }, formatFriendlyKinship(person.relation_short || "")));
       }
       head.appendChild(roleWrap);
       mainBtn.appendChild(head);
@@ -2009,17 +2026,17 @@
   // ==================== VUE D'ENSEMBLE (59 ANCÊTRES — ZERO CROSSINGS) ====================
 
   function computeOverviewLayout() {
-    const CARD_W = 296;
-    const CARD_H = 56;
-    const HERO_W = 264;
-    const HERO_H = 152;
-    const COL_GAP = 68;
-    const COL_PITCH = CARD_W + COL_GAP; // 364px
-    const LEFT_PAD = 28;
-    const TOP_PAD = 62;
-    const ROW_GAP = 8;
-    const LEAF_PITCH = CARD_H + ROW_GAP; // 64px
-    const BRANCH_EXTRA_GAP = 16;
+    const CARD_W = 310;
+    const CARD_H = 44;
+    const HERO_W = 248;
+    const HERO_H = 134;
+    const COL_GAP = 72;
+    const COL_PITCH = CARD_W + COL_GAP; // 382px
+    const LEFT_PAD = 24;
+    const TOP_PAD = 56;
+    const ROW_GAP = 5;
+    const LEAF_PITCH = CARD_H + ROW_GAP; // 49px
+    const BRANCH_EXTRA_GAP = 10;
 
     const positions = {};
     let cursorY = TOP_PAD;
@@ -2466,7 +2483,7 @@
       opt.appendChild(el("span", { class: "tree-search-dot", style: `background:${b.color};`, "aria-hidden": "true" }));
       const copy = el("span", { class: "tree-search-copy" });
       copy.appendChild(el("strong", { class: "tree-search-name" }, p.full_name));
-      const metaParts = [cleanDisplayText(p.relation_short || p.relation_to_nicole), formatCompactLifespan(p)].filter(Boolean);
+      const metaParts = [formatFriendlyKinship(p.relation_short || p.relation_to_nicole), formatCompactLifespan(p)].filter(Boolean);
       copy.appendChild(el("span", { class: "tree-search-meta" }, metaParts.join(" · ")));
       opt.appendChild(copy);
       opt.appendChild(el("span", { class: "tree-search-action" }, p.sosa ? "Voir →" : "Dossier"));
@@ -2494,7 +2511,7 @@
     const collateralCount = (DATA.collateral_persons || []).length;
 
     const kpis = [
-      { value: "250\u00a0ans", label: "1946 → vers\u00a01695", sub: "Doyen né vers 1725 · 7 générations" },
+      { value: "250\u00a0ans", label: "1946 → vers\u00a01695", sub: "7 générations · doyen daté v. 1725" },
       { value: String(verifiedAncestors), label: "Ancêtres directs", sub: "Établis sur actes originaux" },
       { value: "3\u00a0lignées", label: "Berceaux familiaux", sub: "Val\u2011d’Oise & Aisne · Hainaut · Oran & Nièvre" },
       { value: String(collateralCount), label: "Oncles attestés", sub: (DATA.collateral_persons || []).map((c) => c.short_name).join(" · ") },
@@ -2533,7 +2550,7 @@
       const tr = el("tr");
 
       const kinTd = el("td", { "data-label": "Lien" });
-      kinTd.appendChild(el("div", {}, p.relation_short || p.relation_to_nicole));
+      kinTd.appendChild(el("div", {}, formatFriendlyKinship(p.relation_short || p.relation_to_nicole)));
       kinTd.appendChild(el("div", { class: "registre-sosa-sub" }, p.sosa ? `Sosa ${p.sosa}` : "Collatéral"));
       tr.appendChild(kinTd);
 
@@ -3186,6 +3203,12 @@
 
     $("#btn-zoom-in")?.addEventListener("click", () => zoomAroundCenter(1.25));
     $("#btn-zoom-out")?.addEventListener("click", () => zoomAroundCenter(1 / 1.25));
+    $("#btn-zoom-nicole")?.addEventListener("click", () => {
+      activeBranch = "all";
+      applyOverviewBranchFilter(false);
+      selectOverviewPerson("nicole-moreau");
+      focusOverviewOnNicole();
+    });
     $("#btn-zoom-fit")?.addEventListener("click", () => {
       activeBranch = "all";
       applyOverviewBranchFilter(false);

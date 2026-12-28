@@ -498,18 +498,18 @@
       odoYearIntro: "1946",
       odoPlace: "Villers-Cotterêts → Aisne · Nièvre",
       odoPlaceIntro: "Villers-Cotterêts",
-      pillDesktopSub: "1946 → 1913–1925",
-      pillMobileSub: "1946 → 1925",
+      pillDesktopSub: "1913 – 1925",
+      pillMobileSub: "1913 – 1925",
       accentRole: "nicole",
-      title: "1 · De toi à tes parents (1946 → 1913–1925)",
+      title: "1 · De toi à tes parents",
       folioTitle: "De Villers-Cotterêts à tes parents : Aisne et Nièvre",
       kinship:
         "Tu nais le 31 décembre 1946 à Villers-Cotterêts ; deux points s’en détachent : en rouge ta mère Louise Serfati (Varennes-lès-Nevers, 1925) et en bleu ton père Jean Moreau (Silly-la-Poterie, 1913).",
       text: "La carte part de toi, Nicole Moreau, à Villers-Cotterêts, le 31 décembre 1946.\n\nDe ton point doré naissent deux branches : en rouge ta mère Louise Serfati, qui rejoint sa ville natale de Varennes-lès-Nevers (1925), et en bleu ton père Jean André Louis Moreau, qui rejoint Silly-la-Poterie tout près dans le Valois (1913).",
       roster: [
         { role: "nicole", label: "Nicole Moreau", place: "Villers-Cotterêts · 1946", personId: "nicole-moreau", desktopOnly: true },
-        { role: "father", label: "Jean Moreau", place: "Silly-la-Poterie · 1913", personId: "jean-andre-louis-moreau" },
-        { role: "mother", label: "Louise Serfati", place: "Varennes-lès-Nevers · 1925", personId: "louise-serfati" },
+        { role: "father", label: "Jean Moreau", place: "Silly-la-Poterie · 1913", mobilePlace: "Silly", personId: "jean-andre-louis-moreau" },
+        { role: "mother", label: "Louise Serfati", place: "Varennes-lès-Nevers · 1925", mobilePlace: "Nevers", personId: "louise-serfati" },
       ],
       visiblePlaces: ["villers-cotterets", "silly-la-poterie", "varennes-les-nevers"],
       pastBranches: [],
@@ -582,16 +582,16 @@
       pillDesktopSub: "1862 – 1885",
       pillMobileSub: "1862 – 1885",
       accentRole: "mother",
-      title: "2 · Tes quatre grands-parents (1862–1885)",
+      title: "2 · Tes quatre grands-parents",
       folioTitle: "Tes quatre grands-parents : du Hainaut belge à Oran",
       kinship:
         "Depuis Silly-la-Poterie, Louis Désiré Moreau (bleu) rejoint Éragny-sur-Oise et Hortense Delabre (rouge) rejoint Ellezelles ; depuis Varennes-lès-Nevers, Élie Serfati (bleu) et Djohar Bentata (rouge) traversent la Méditerranée vers Oran.",
       text: "Le regard prend de la hauteur, de la Belgique jusqu’à la rive algérienne. Chaque parent se divise à son tour en deux branches.\n\nDepuis Silly-la-Poterie : en bleu vers Éragny-sur-Oise où naît ton grand-père paternel Louis Désiré Moreau (1862), et en rouge vers Ellezelles dans le Hainaut belge où naît ta grand-mère Hortense Delabre (1871).\n\nDepuis Varennes-lès-Nevers : deux courbes jumelles bleu et rouge traversent la Méditerranée jusqu’à Oran, où naissent tes grands-parents maternels Élie Serfati (1884) et Djohar Bentata (1885).",
       roster: [
-        { role: "father", label: "Louis Désiré Moreau", place: "Éragny", personId: "louis-desire-moreau" },
-        { role: "mother", label: "Hortense Delabre", place: "Ellezelles", personId: "hortense-delabre" },
+        { role: "father", label: "Louis Désiré Moreau", mobileLabel: "Louis Moreau", place: "Éragny", personId: "louis-desire-moreau" },
+        { role: "mother", label: "Hortense Delabre", mobileLabel: "Hortense", place: "Ellezelles", personId: "hortense-delabre" },
         { role: "father", label: "Élie Serfati", place: "Oran", personId: "elie-serfati" },
-        { role: "mother", label: "Djohar Bentata", place: "Oran", personId: "djohar-bentata" },
+        { role: "mother", label: "Djohar Bentata", mobileLabel: "D. Bentata", place: "Oran", personId: "djohar-bentata" },
       ],
       visiblePlaces: ["villers-cotterets", "silly-la-poterie", "varennes-les-nevers", "eragny", "ellezelles", "oran"],
       pastBranches: ["g2-father-silly", "g2-mother-varennes"],
@@ -704,15 +704,15 @@
       pillMobileSub: "1797 – 1862",
       accentRole: "father",
       splitMode: true,
-      title: "3 · À la loupe : Val-d’Oise & Hainaut (1797–1862)",
+      title: "3 · À la loupe : Val-d’Oise & Hainaut",
       folioTitle: "À la loupe : tes arrière-grands-parents et la 5ᵉ génération",
       kinship:
         "La carte zoome sur tes deux terroirs locaux : dans la boucle de l’Oise, la lignée s’étend d’Éragny vers Neuville-sur-Oise (Trou) et Jouy-le-Moutier (Petit) ; dans le Hainaut, Ellezelles (La Spilette) rassemble Delabre et Hardy ; en Algérie, Oran rejoint Tlemcen (Judas Bentata).",
       text: "Pour lire clairement ces générations très locales, la carte s’ouvre « à la loupe » sur deux bassins voisins de quelques kilomètres seulement.\n\nDans la boucle de l’Oise (Val-d’Oise), depuis Éragny-sur-Oise (Louis Moreau 1835, Antoine Hubert Moreau 1810, Marie Thérèse Pincebourde 1811), la branche s’étend à deux kilomètres vers le hameau de Neuville-sur-Oise (Marie Zoé Trou 1838, Jean François Trou 1797) puis traverse la rivière vers Jouy-le-Moutier (Marie Jeanne Petit 1799, à Glatigny).\n\nDans les collines du Hainaut belge, Vénérand Delabre (1821), Adèle Hardy (1834), Charles François Delabre, Jeanne Catherine Cornil et Marie Augustine Hardy (1806, au hameau de la Spilette) vivent tous à Ellezelles. Côté maternel, en Algérie (4ᵉ génération), Abraham Serfati, Messaouda Consani et Ricca Cohen sont à Oran, tandis que Judas Bentata naît à Tlemcen (vers 1857).",
       roster: [
-        { role: "father", label: "Éragny & Neuville", place: "Moreau · Trou", placeId: "neuville-sur-oise" },
-        { role: "mother", label: "Jouy-le-Moutier", place: "Marie Jeanne Petit", placeId: "jouy-le-moutier" },
-        { role: "both", label: "Ellezelles", place: "Delabre · Hardy", placeId: "ellezelles", desktopOnly: true },
+        { role: "father", label: "Éragny & Neuville", mobileLabel: "Oise", place: "Moreau · Trou", mobilePlace: "Moreau & Trou", placeId: "neuville-sur-oise" },
+        { role: "mother", label: "Jouy-le-Moutier", place: "Marie Jeanne Petit", placeId: "jouy-le-moutier", desktopOnly: true },
+        { role: "both", label: "Ellezelles", mobileLabel: "Ellezelles", place: "Delabre · Hardy", mobilePlace: "Delabre", placeId: "ellezelles" },
         { role: "mother", label: "Oran & Tlemcen", place: "Serfati · Bentata", placeId: "tlemcen", desktopOnly: true },
       ],
       visiblePlaces: ["eragny", "neuville-sur-oise", "jouy-le-moutier", "ellezelles", "oran", "tlemcen"],
@@ -836,14 +836,14 @@
       pillMobileSub: "vers 1695",
       accentRole: "nicole",
       splitMode: true,
-      title: "4 · Les racines profondes (v. 1695–1784)",
+      title: "4 · Les racines profondes",
       folioTitle: "Les racines profondes : 5 villages de l’Oise et les collines du Hainaut",
       kinship:
         "Trois nouveaux villages s’allument : au nord de l’Oise, Cergy (Pincebourde) et Pontoise (Delaisse, 1789) complètent les 16 ancêtres de 7ᵉ génération ; dans le Hainaut, Lahamaide révèle les plus anciens Delabre (v. 1705) face au doyen Cornil d’Ellezelles (v. 1695).",
       text: "Aux 6ᵉ et 7ᵉ générations, les deux terroirs s’élargissent vers leurs villages d’origine documentés sur actes paroissiaux.\n\nDans la boucle de l’Oise (16 ancêtres sur 16 en 7ᵉ génération, dès vers 1732), deux nouvelles branches franchissent la rivière au nord depuis Éragny : en bleu vers Cergy (Michel Mellon Pincebourde 1784, Charles François Mellon Pincebourde et Geneviève Simon) et en rouge vers Pontoise (Marie Thérèse Delaisse 1783, fille du maître tailleur Louis Delaisse signataire du Cahier de doléances de 1789). Éragny (Moreau, Valleran), Neuville (Trou, Davion) et Jouy-le-Moutier (Petit, Naftel) achèvent ce cercle de cinq villages.\n\nDans le Hainaut belge, une nouvelle branche bleue relie Ellezelles (doyen Jean-Baptiste Cornil vers 1695–1700, Lagneau et Carlier à la Haissette, Hardy et Taverne à la Spilette) au village voisin de Lahamaide, à 5 km au sud-est, berceau de Nicolas François Delabre (v. 1734) et de ses parents Pierre Delabre et Marie Françoise Donfour (v. 1705–1710).",
       roster: [
-        { role: "father", label: "Cergy & Pontoise", place: "Pincebourde · Delaisse (1789)", placeId: "cergy" },
-        { role: "father", label: "Lahamaide", place: "Delabre · Donfour (v. 1705)", placeId: "lahamaide" },
+        { role: "father", label: "Cergy & Pontoise", mobileLabel: "Oise", place: "Pincebourde · Delaisse (1789)", mobilePlace: "Cergy & Pontoise", placeId: "cergy" },
+        { role: "father", label: "Lahamaide", mobileLabel: "Hainaut", place: "Delabre · Donfour (v. 1705)", mobilePlace: "Lahamaide", placeId: "lahamaide" },
         { role: "mother", label: "Éragny · Neuville · Jouy", place: "16 ancêtres dès 1732", placeId: "eragny", desktopOnly: true },
         { role: "nicole", label: "Ellezelles", place: "Doyen Cornil (v. 1695)", placeId: "ellezelles", desktopOnly: true },
       ],
@@ -1707,8 +1707,8 @@
     if (anchorIdx === 2) {
       return {
         lon: isMobile ? 1.85 : 1.75,
-        lat: isMobile ? 43.95 : 43.80,
-        zoom: (isMobile ? 3.30 : 3.74) + zShort,
+        lat: isMobile ? 43.45 : 43.80,
+        zoom: (isMobile ? 3.22 : 3.74) + zShort,
         pitch: 10,
         bearing: 0,
       };
@@ -3597,8 +3597,8 @@
     const isVdo = basinId === "vdo";
     const pad = isMobileScreen
       ? isVdo
-        ? { l: 58, r: 78, t: 24, b: 50 }
-        : { l: 44, r: 44, t: 26, b: 30 }
+        ? { l: 50, r: 66, t: 22, b: 32 }
+        : { l: 40, r: 40, t: 18, b: 20 }
       : isVdo
         ? { l: 74, r: 92, t: 34, b: 60 }
         : { l: 64, r: 64, t: 36, b: 42 };
@@ -4109,17 +4109,21 @@
     if (mode === "step3") {
       const kicker = document.createElement("span");
       kicker.className = "carte-split-oranie-kicker";
-      kicker.textContent = "Côté maternel en Algérie (4ᵉ\u00a0gén.)\u00a0:";
+      kicker.innerHTML = `<span class="carte-label-desktop">Côté maternel en Algérie (4ᵉ\u00a0gén.)\u00a0:</span><span class="carte-label-mobile">Algérie (4ᵉ\u00a0gén.)\u00a0:</span>`;
       host.appendChild(kicker);
-      host.appendChild(makePlaceLink("oran", "Oran · Serfati, Consani & Cohen"));
-      host.appendChild(makePlaceLink("tlemcen", "→ Tlemcen · Judas Bentata (v.\u00a01857)"));
+      const linksWrap = document.createElement("span");
+      linksWrap.className = "carte-split-oranie-links";
+      linksWrap.appendChild(makePlaceLink("oran", "Oran · Serfati, Consani & Cohen"));
+      linksWrap.appendChild(makePlaceLink("tlemcen", "→ Tlemcen · Judas Bentata"));
+      host.appendChild(linksWrap);
     } else {
       const kicker = document.createElement("span");
       kicker.className = "carte-split-oranie-kicker";
-      kicker.textContent = "3\u00a0terroirs reliés à Villers\u2011Cotterêts\u00a0:";
+      kicker.innerHTML = `<span class="carte-label-desktop">3\u00a0terroirs reliés à Villers\u2011Cotterêts\u00a0:</span><span class="carte-label-mobile">3\u00a0terroirs\u00a0:</span>`;
       host.appendChild(kicker);
       const summary = document.createElement("span");
-      summary.textContent = "Val\u2011d’Oise (16 ancêtres, dès 1732) · Hainaut belge (dès v.\u00a01695) · ";
+      summary.className = "carte-split-oranie-summary";
+      summary.innerHTML = `<span class="carte-label-desktop">Val\u2011d’Oise (16 ancêtres, dès 1732) · Hainaut belge (dès v.\u00a01695)</span><span class="carte-label-mobile">Val\u2011d’Oise (1732) · Hainaut (v.\u00a01695)</span>`;
       host.appendChild(summary);
       host.appendChild(makePlaceLink("oran", "Algérie (Oran & Tlemcen)"));
     }
@@ -4835,11 +4839,33 @@
 
         const textWrap = document.createElement("span");
         textWrap.className = "carte-roster-text";
-        textWrap.appendChild(document.createTextNode(fmtTypo(item.label)));
+        if (item.mobileLabel) {
+          const dLbl = document.createElement("span");
+          dLbl.className = "carte-label-desktop";
+          dLbl.textContent = fmtTypo(item.label);
+          const mLbl = document.createElement("span");
+          mLbl.className = "carte-label-mobile";
+          mLbl.textContent = fmtTypo(item.mobileLabel);
+          textWrap.appendChild(dLbl);
+          textWrap.appendChild(mLbl);
+        } else {
+          textWrap.appendChild(document.createTextNode(fmtTypo(item.label)));
+        }
         if (item.place) {
           const pl = document.createElement("span");
           pl.className = "carte-roster-place";
-          pl.textContent = ` · ${fmtTypo(item.place)}`;
+          if (item.mobilePlace) {
+            const dPl = document.createElement("span");
+            dPl.className = "carte-label-desktop";
+            dPl.textContent = ` · ${fmtTypo(item.place)}`;
+            const mPl = document.createElement("span");
+            mPl.className = "carte-label-mobile";
+            mPl.textContent = ` · ${fmtTypo(item.mobilePlace)}`;
+            pl.appendChild(dPl);
+            pl.appendChild(mPl);
+          } else {
+            pl.textContent = ` · ${fmtTypo(item.place)}`;
+          }
           textWrap.appendChild(pl);
         }
         tag.appendChild(textWrap);

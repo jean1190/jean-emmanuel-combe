@@ -996,9 +996,15 @@ dialog::backdrop {
   padding: 1px 6px;
   border-radius: 2px;
 }
+.carte-maplibre-host .maplibregl-ctrl-attrib.maplibregl-compact {
+  background: rgba(252, 249, 242, 0.78);
+  opacity: 0.65;
+  transform: scale(0.84);
+  transform-origin: bottom right;
+}
 .carte-maplibre-host .maplibregl-ctrl-bottom-right {
-  right: 8px;
-  bottom: 6px;
+  right: 6px;
+  bottom: 4px;
 }
 
 .carte-horizon-veil {
@@ -1454,6 +1460,15 @@ dialog::backdrop {
   font-weight: 700;
   color: var(--ora);
   white-space: nowrap;
+}
+.carte-split-oranie-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.42rem;
+}
+.carte-split-oranie-summary {
+  color: var(--ink-soft);
 }
 .carte-split-oranie-link {
   display: inline-flex;
@@ -2074,6 +2089,7 @@ button.carte-roster-tag:hover {
 }
 
 .tree-toolbar-utilities {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -2219,10 +2235,10 @@ button.carte-roster-tag:hover {
 .tree-search-results {
   position: absolute;
   top: calc(100% + 5px);
-  left: 0;
+  left: auto;
   right: 0;
-  min-width: 280px;
-  max-height: 316px;
+  width: min(410px, calc(100vw - 32px));
+  max-height: 332px;
   overflow-y: auto;
   scroll-padding-block: 4px;
   z-index: 40;
@@ -2230,7 +2246,7 @@ button.carte-roster-tag:hover {
   border: 1px solid var(--brass);
   background: var(--surface-pure);
   box-shadow: var(--shadow-lift);
-  padding: 0.3rem;
+  padding: 0.32rem;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -2241,8 +2257,8 @@ button.carte-roster-tag:hover {
   align-items: center;
   gap: 0.55rem;
   width: 100%;
-  min-height: 50px;
-  padding: 0.45rem 0.6rem;
+  min-height: 48px;
+  padding: 0.45rem 0.65rem;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -2263,24 +2279,25 @@ button.carte-roster-tag:hover {
 .tree-search-copy {
   display: flex;
   flex-direction: column;
+  gap: 0.08rem;
   min-width: 0;
   flex: 1 1 auto;
 }
 .tree-search-name {
   font-family: var(--font-serif);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 600;
+  line-height: 1.22;
   color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 .tree-search-meta {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.26;
   color: var(--ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 .tree-search-action {
   font-size: 0.74rem;
@@ -2320,73 +2337,68 @@ button.carte-roster-tag:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  min-height: 40px;
-  padding: 0.36rem 0.95rem;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  min-height: 38px;
+  padding: 0.34rem 0.9rem;
   border-bottom: 1px solid var(--rule);
   background: linear-gradient(180deg, var(--paper) 0%, #f3ece0 100%);
 }
 
 .step-breadcrumb-nav {
-  flex: 1 1 auto;
+  flex: 1 1 280px;
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.step-breadcrumb-nav::-webkit-scrollbar {
-  display: none;
 }
 
 .step-breadcrumb-list {
   display: flex;
   align-items: center;
-  gap: 0.26rem;
+  flex-wrap: wrap;
+  gap: 0.16rem 0.24rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  white-space: nowrap;
 }
 .step-crumb-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.26rem;
+  gap: 0.24rem;
   flex-shrink: 0;
   white-space: nowrap;
 }
 .step-crumb-sep {
   color: var(--brass-dark);
   font-weight: 700;
-  font-size: 0.9rem;
-  opacity: 0.72;
+  font-size: 0.88rem;
+  opacity: 0.68;
 }
 .step-crumb-btn {
   display: inline-flex;
   align-items: center;
-  min-block-size: 30px;
-  padding: 0.18rem 0.58rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  background: var(--surface-pure);
+  min-block-size: 28px;
+  padding: 0.08rem 0.38rem;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
   color: var(--seal);
-  font-size: 0.8125rem;
+  font-size: 0.84rem;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(110, 36, 36, 0.35);
+  text-decoration-color: rgba(110, 36, 36, 0.38);
   text-underline-offset: 2px;
   white-space: nowrap;
   cursor: pointer;
 }
 @media (hover: hover) {
   .step-crumb-btn:hover {
-    border-color: var(--seal);
     background: var(--seal-tint);
     color: var(--seal);
     text-decoration-color: var(--seal);
   }
 }
 .step-crumb-current {
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  padding: 0.1rem 0.48rem;
+  border-radius: 5px;
   background: var(--surface-pure);
   border: 1px solid var(--brass);
   font-family: var(--font-serif);
@@ -3034,7 +3046,7 @@ button.carte-roster-tag:hover {
 
 .tree-stage {
   position: relative;
-  height: clamp(400px, calc(100svh - 332px), 506px);
+  height: clamp(355px, calc(100svh - 365px), 485px);
   overflow: hidden;
   cursor: grab;
   background: var(--surface);
@@ -3121,11 +3133,11 @@ button.carte-roster-tag:hover {
 }
 
 .tree-card-body {
-  padding: 0.3rem 0.56rem 0.34rem;
+  padding: 0.18rem 0.52rem 0.22rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.12rem;
+  gap: 0.05rem;
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -3138,14 +3150,14 @@ button.carte-roster-tag:hover {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0.45rem 0.6rem;
-  gap: 0.14rem;
+  padding: 0.35rem 0.52rem;
+  gap: 0.1rem;
 }
 
 .hero-portrait-ring {
-  width: 58px;
-  height: 58px;
-  padding: 2.5px;
+  width: 48px;
+  height: 48px;
+  padding: 2px;
   border-radius: 50%;
   border: 1.5px solid var(--brass);
   background: var(--surface-pure);
@@ -5129,39 +5141,53 @@ button.carte-roster-tag:hover {
   .registre-table tbody {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.55rem;
   }
   .registre-table tr {
-    padding: 0.82rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0.65rem 0.78rem;
     border: 1px solid var(--rule-strong);
     border-radius: var(--radius-sm);
     background: var(--surface);
   }
   .registre-table tbody th.registre-name-cell {
-    padding: 0 0 0.42rem;
-    margin-bottom: 0.42rem;
+    order: -2;
+    padding: 0 0 0.34rem;
+    margin-bottom: 0.28rem;
     border-bottom: 1px solid var(--rule);
     font-size: 1.02rem;
   }
   .registre-table td {
-    padding: 0.24rem 0;
+    padding: 0.16rem 0;
     border: 0;
     max-width: 100%;
-    font-size: 0.9rem;
+    font-size: 0.86rem;
+    line-height: 1.35;
   }
   .registre-table td::before {
-    content: attr(data-label);
-    display: block;
-    font-size: 0.78rem;
+    content: attr(data-label) " : ";
+    display: inline;
+    font-size: 0.76rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     color: var(--brass-dark);
-    margin-bottom: 0.08rem;
+  }
+  .registre-table td > div {
+    display: inline;
+  }
+  .registre-table td > div + div::before {
+    content: " · ";
+    color: var(--ink-muted);
   }
   .registre-cotes {
     max-width: none;
-    font-size: 0.84rem;
+    font-size: 0.8125rem;
+  }
+  .registre-cotes::before {
+    display: block;
+    margin-bottom: 0.06rem;
   }
   .registre-branch {
     white-space: normal;
@@ -5553,6 +5579,17 @@ button.carte-roster-tag:hover {
     flex: 1 1 180px;
     max-width: none;
   }
+  .overview-controls-bar {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    padding: 0.36rem 0.65rem;
+  }
+  .overview-hint {
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .tree-stage {
     height: 440px;
   }
@@ -5581,13 +5618,20 @@ button.carte-roster-tag:hover {
   }
 
   .chapter-arbre {
-    padding: 1.35rem 0 1.6rem;
+    padding: 0.85rem 0 1.4rem;
+  }
+  .chapter-arbre .arbre-header {
+    margin-bottom: 0.42rem;
+  }
+  .chapter-arbre .section-lead-compact {
+    font-size: 0.84rem;
+    line-height: 1.42;
   }
   .tree-toolbar {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.52rem;
-    padding: 0.6rem 0.68rem;
+    gap: 0.42rem;
+    padding: 0.48rem 0.6rem;
   }
   .tree-view-tabs {
     width: 100%;
@@ -5595,7 +5639,7 @@ button.carte-roster-tag:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .tree-view-tab {
-    min-block-size: 40px;
+    min-block-size: 38px;
     padding: 0 0.5rem;
     font-size: 0.875rem;
     text-align: center;
@@ -5606,12 +5650,17 @@ button.carte-roster-tag:hover {
     gap: 0.42rem;
   }
   .tree-search-wrap {
+    position: static;
     flex: 1 1 auto;
     max-width: none;
     min-width: 0;
   }
   .tree-search-results {
+    left: 0;
+    right: 0;
+    width: 100%;
     min-width: 0;
+    max-height: 300px;
   }
   .tree-registre-btn {
     min-block-size: 38px;
@@ -5621,40 +5670,47 @@ button.carte-roster-tag:hover {
   .step-breadcrumb-bar {
     flex-direction: column;
     align-items: stretch;
-    padding: 0.48rem 0.65rem;
-    gap: 0.45rem;
+    padding: 0.4rem 0.6rem;
+    gap: 0.34rem;
+  }
+  .step-breadcrumb-actions {
+    order: -1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.36rem;
+  }
+  .step-back-btn,
+  .step-reset-btn {
+    justify-content: center;
+    padding: 0 0.62rem;
+    font-size: 0.8125rem;
+    min-block-size: 36px;
   }
   .step-breadcrumb-nav {
+    flex: 0 0 auto;
     overflow-x: visible;
   }
   .step-breadcrumb-list {
     flex-wrap: wrap;
     white-space: normal;
-    gap: 0.32rem 0.26rem;
+    gap: 0.1rem 0.22rem;
   }
   .step-crumb-item {
-    white-space: normal;
+    white-space: nowrap;
     max-width: 100%;
   }
-  .step-crumb-btn,
+  .step-crumb-btn {
+    min-block-size: 26px;
+    padding: 0.04rem 0.26rem;
+    font-size: 0.8125rem;
+  }
   .step-crumb-current {
+    padding: 0.04rem 0.38rem;
     font-size: 0.8125rem;
-    white-space: normal;
-    text-align: left;
-  }
-  .step-breadcrumb-actions {
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-  .step-back-btn,
-  .step-reset-btn {
-    padding: 0 0.72rem;
-    font-size: 0.8125rem;
-    min-block-size: 38px;
   }
   .overview-controls-bar {
-    padding: 0.42rem 0.62rem;
+    padding: 0.36rem 0.56rem;
     justify-content: center;
   }
   .overview-hint {
@@ -5666,20 +5722,20 @@ button.carte-roster-tag:hover {
   .zoom-group {
     width: 100%;
     justify-content: space-between;
-    gap: 0.2rem;
-    padding: 0.22rem 0.38rem;
+    gap: 0.12rem;
+    padding: 0.16rem 0.28rem;
   }
   .zoom-group .icon-btn {
     width: 34px;
     height: 34px;
   }
   .zoom-group .text-btn {
-    font-size: 0.84rem;
+    font-size: 0.8125rem;
     min-height: 34px;
-    padding: 0 0.6rem;
+    padding: 0 0.48rem;
   }
   .tree-stage {
-    height: clamp(265px, 38dvh, 305px);
+    height: clamp(232px, 31dvh, 268px);
   }
   .overview-selection-bar {
     flex-direction: column;
@@ -5799,78 +5855,82 @@ button.carte-roster-tag:hover {
 
   /* Section 2 — La Carte: map + universal legend + step cartouche + 2x2 plain-French pills >= 13px */
   .chapter-carte {
-    padding: 0.55rem 0 0.9rem;
+    padding: 0.4rem 0 0.75rem;
   }
   .carte-header-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.3rem;
-    margin-bottom: 0.38rem;
+    gap: 0.24rem;
+    margin-bottom: 0.3rem;
   }
   .section-eyebrow {
     font-size: 0.8125rem;
-    margin-bottom: 0.1rem;
+    margin-bottom: 0.06rem;
   }
   .carte-heading-group h2 {
-    font-size: 1.28rem;
+    font-size: 1.24rem;
   }
   .carte-color-legend {
     width: 100%;
     justify-content: space-between;
-    gap: 0.45rem;
-    padding: 0.24rem 0.62rem;
+    gap: 0.4rem;
+    padding: 0.2rem 0.58rem;
     font-size: 0.8125rem;
   }
   .carte-topbar {
     flex-wrap: nowrap;
     align-items: center;
-    padding: 0.38rem 0.54rem;
-    gap: 0.36rem;
+    padding: 0.3rem 0.52rem;
+    gap: 0.34rem;
   }
   .carte-viewport {
-    height: clamp(285px, 37dvh, 340px);
+    height: clamp(325px, 41dvh, 368px);
   }
   .carte-viewport.is-split-mode {
     height: auto;
   }
   .carte-split-bar {
-    padding: 0.24rem 0.56rem;
-    min-height: 27px;
+    padding: 0.18rem 0.5rem;
+    min-height: 24px;
   }
   .carte-split-bar-kicker {
-    font-size: 0.69rem;
+    font-size: 0.68rem;
   }
   .carte-split-bar-title {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
   }
   .carte-split-scale {
-    left: 7px;
-    bottom: 7px;
-    padding: 0.14rem 0.34rem;
+    left: 6px;
+    bottom: 6px;
+    padding: 0.12rem 0.3rem;
   }
   .carte-split-oranie {
-    padding: 0.4rem 0.56rem;
+    padding: 0.28rem 0.5rem;
     font-size: 0.8125rem;
-    gap: 0.22rem 0.38rem;
+    line-height: 1.25;
+    gap: 0.16rem 0.34rem;
   }
   .carte-split-oranie-link {
     font-size: 0.8125rem;
-    padding: 0.14rem 0.42rem;
+    padding: 0.08rem 0.38rem;
+    line-height: 1.2;
   }
   .carte-split-attrib {
-    margin-left: 0;
+    margin-left: auto;
+    font-size: 0.64rem;
+    opacity: 0.8;
   }
   .carte-odometer {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.04rem;
+    gap: 0.02rem;
     min-width: 0;
   }
   .carte-odo-top {
-    font-size: 0.8125rem;
+    font-size: 0.78rem;
     letter-spacing: 0.01em;
-    white-space: normal;
-    line-height: 1.18;
+    white-space: nowrap;
+    line-height: 1.15;
   }
   .carte-odo-dist {
     display: none;
@@ -5880,15 +5940,15 @@ button.carte-roster-tag:hover {
     overflow-y: auto;
   }
   .carte-odo-year {
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     white-space: nowrap;
   }
   .carte-map-tools {
     gap: 0.24rem;
   }
   .carte-tool-btn {
-    height: 32px;
-    padding: 0 0.54rem;
+    height: 30px;
+    padding: 0 0.52rem;
     font-size: 0.8125rem;
   }
   .carte-tool-btn .carte-tool-ico {
@@ -5913,68 +5973,97 @@ button.carte-roster-tag:hover {
     display: none;
   }
   .carte-dock {
-    padding: 0.5rem 0.62rem 0.58rem;
-    gap: 0.42rem;
+    padding: 0.42rem 0.56rem 0.48rem;
+    gap: 0.34rem;
   }
   .carte-dock-head {
-    align-items: flex-start;
-    gap: 0.45rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.28rem 0.42rem;
+  }
+  .carte-dock-titles {
+    display: contents;
+  }
+  .carte-dock-title-line {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
   }
   .carte-dock-titles strong {
     font-size: 0.92rem;
-    line-height: 1.22;
+    line-height: 1.18;
     white-space: normal;
   }
+  .btn-details-step {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0.28rem 0.62rem;
+    font-size: 0.8125rem;
+  }
   .carte-step-roster {
-    gap: 0.24rem 0.32rem;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.26rem;
     font-size: 0.8125rem;
   }
   .carte-roster-tag {
-    padding: 0.18rem 0.46rem;
-    border-radius: 6px;
+    padding: 0.18rem 0.44rem;
+    border-radius: 5px;
     font-size: 0.8125rem;
-    white-space: normal;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     max-width: 100%;
+    min-width: 0;
     text-align: left;
+  }
+  .carte-roster-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .carte-roster-tag.is-desktop-only {
     display: none;
   }
-  .btn-details-step {
-    padding: 0.36rem 0.68rem;
-    font-size: 0.8125rem;
-  }
   .carte-controls {
     flex-direction: column;
-    gap: 0.46rem;
+    gap: 0.36rem;
   }
   .carte-playback-row {
     width: 100%;
   }
   .carte-play-btn {
     width: 100%;
-    padding: 0.52rem 0.85rem;
+    padding: 0.42rem 0.8rem;
     font-size: 0.88rem;
-    min-block-size: 42px;
+    min-block-size: 40px;
   }
   .carte-acts-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.36rem;
+    gap: 0.3rem;
   }
   .carte-act-pill {
     align-items: flex-start;
-    padding: 0.4rem 0.54rem;
+    justify-content: center;
+    padding: 0.32rem 0.46rem;
     text-align: left;
     min-height: 44px;
+    gap: 0.04rem;
   }
   .carte-act-pill-num {
     font-size: 0.8125rem;
-    line-height: 1.18;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
   }
   .carte-act-pill-year {
     display: block;
     font-size: 0.8125rem;
-    line-height: 1.15;
+    line-height: 1.12;
   }
 
   /* Section 3 — Histoires Horizontal Scroll-Snap Carousel on Mobile (Full-width stacked header) */
@@ -6169,17 +6258,45 @@ button.carte-roster-tag:hover {
     padding: 0.34rem 0.56rem;
     font-size: 0.84rem;
   }
+  .dialog-folio-meta-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.08rem;
+  }
+  .dialog-meta-dot {
+    display: none;
+  }
   .ledger-summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 0.72rem;
+  }
+  .ledger-stat {
+    padding: 0.5rem 0.62rem;
+  }
+  .ledger-stat-value {
+    font-size: 1.16rem;
+  }
+  .ledger-stat-label {
+    font-size: 0.8125rem;
+    margin-top: 0.08rem;
+  }
+  .ledger-stat-sub {
+    font-size: 0.74rem;
+    line-height: 1.25;
+  }
+  .registre-toolbar {
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
   }
 }
 
 @media (max-width: 639px) {
   .carte-split-panel[data-basin="vdo"] {
-    height: 278px;
+    height: 196px;
   }
   .carte-split-panel[data-basin="hainaut"] {
-    height: 192px;
+    height: 136px;
   }
   .carte-split-compass {
     display: none;
