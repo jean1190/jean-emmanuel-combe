@@ -758,10 +758,9 @@
               placeId: "eragny",
               title: "Éragny-sur-Oise",
               sub: "Louis & A. H. Moreau",
-              mobileSub: "L. & A. H. Moreau",
               role: "father",
               dir: "e",
-              mobileDir: "ne",
+              mobileDir: "e",
               isNew: false,
               revealAfter: 0,
             },
@@ -769,7 +768,6 @@
               placeId: "neuville-sur-oise",
               title: "Neuville-sur-Oise",
               sub: "Marie Zoé & J.-F. Trou",
-              mobileSub: "M.-Z. & J.-F. Trou",
               role: "mother",
               dir: "s",
               mobileDir: "s",
@@ -780,7 +778,6 @@
               placeId: "jouy-le-moutier",
               title: "Jouy-le-Moutier",
               sub: "M.-J. Petit (Glatigny)",
-              mobileSub: "M.-J. Petit",
               role: "mother",
               dir: "nw",
               mobileDir: "nw",
@@ -799,10 +796,9 @@
               placeId: "ellezelles",
               title: "Ellezelles",
               sub: "V. Delabre & A. Hardy · La Spilette",
-              mobileSub: "Delabre & Hardy · Spilette",
               role: "both",
               dir: "s",
-              mobileDir: "s",
+              mobileDir: "e",
               isNew: true,
               revealAfter: 0.08,
             },
@@ -905,10 +901,9 @@
               placeId: "pontoise",
               title: "Pontoise",
               sub: "Delaisse (1789) · Lastier",
-              mobileSub: "Delaisse (1789)",
               role: "mother",
               dir: "e",
-              mobileDir: "w",
+              mobileDir: "e",
               isNew: true,
               revealAfter: 0.64,
             },
@@ -916,7 +911,6 @@
               placeId: "cergy",
               title: "Cergy",
               sub: "Pincebourde · Simon",
-              mobileSub: "Pincebourde",
               role: "father",
               dir: "w",
               mobileDir: "w",
@@ -927,7 +921,6 @@
               placeId: "eragny",
               title: "Éragny-sur-Oise",
               sub: "Moreau · Valleran",
-              mobileSub: "Moreau · Valleran",
               role: "father",
               dir: "e",
               mobileDir: "e",
@@ -938,7 +931,6 @@
               placeId: "neuville-sur-oise",
               title: "Neuville-sur-Oise",
               sub: "Trou · Davion",
-              mobileSub: "Trou · Davion",
               role: "mother",
               dir: "s",
               mobileDir: "s",
@@ -949,10 +941,9 @@
               placeId: "jouy-le-moutier",
               title: "Jouy-le-Moutier",
               sub: "Petit · Naftel (1732)",
-              mobileSub: "Petit · Naftel",
               role: "both",
-              dir: "w",
-              mobileDir: "sw",
+              dir: "nw",
+              mobileDir: "nw",
               isNew: false,
               revealAfter: 0,
             },
@@ -980,10 +971,9 @@
               placeId: "ellezelles",
               title: "Ellezelles",
               sub: "Cornil (v. 1695) · Lagneau · Hardy",
-              mobileSub: "Cornil (v. 1695) · Lagneau",
               role: "both",
               dir: "n",
-              mobileDir: "n",
+              mobileDir: "w",
               isNew: false,
               revealAfter: 0,
             },
@@ -991,10 +981,9 @@
               placeId: "lahamaide",
               title: "Lahamaide",
               sub: "Delabre · Donfour (v. 1705)",
-              mobileSub: "Delabre (v. 1705)",
               role: "father",
-              dir: "se",
-              mobileDir: "s",
+              dir: "e",
+              mobileDir: "e",
               isNew: true,
               revealAfter: 0.62,
             },
@@ -1047,11 +1036,12 @@
     vdo: {
       id: "vdo",
       panelSel: "#carte-panel-vdo",
+      canvasSel: "#carte-canvas-vdo",
       mapHostSel: "#carte-maplibre-vdo",
       svgSel: "#carte-svg-vdo",
       scaleLabelSel: "#carte-scale-label-vdo",
       scaleTrackSel: "#carte-scale-track-vdo",
-      bounds: { minLon: 2.025, maxLon: 2.118, minLat: 49.000, maxLat: 49.058 },
+      bounds: { minLon: 2.032, maxLon: 2.114, minLat: 49.005, maxLat: 49.055 },
       oiseRiver: [
         [2.073, 48.995],
         [2.076, 49.004],
@@ -1089,11 +1079,12 @@
     hainaut: {
       id: "hainaut",
       panelSel: "#carte-panel-hainaut",
+      canvasSel: "#carte-canvas-hainaut",
       mapHostSel: "#carte-maplibre-hainaut",
       svgSel: "#carte-svg-hainaut",
       scaleLabelSel: "#carte-scale-label-hainaut",
       scaleTrackSel: "#carte-scale-track-hainaut",
-      bounds: { minLon: 3.635, maxLon: 3.775, minLat: 50.672, maxLat: 50.758 },
+      bounds: { minLon: 3.638, maxLon: 3.772, minLat: 50.674, maxLat: 50.756 },
       hills: [
         { lon: 3.702, lat: 50.744, rLon: 0.036, rLat: 0.015 },
         { lon: 3.655, lat: 50.722, rLon: 0.028, rLat: 0.013 },
@@ -3601,14 +3592,16 @@
     };
   }
 
-  function fitLocalPanelCamera(bounds, w, h) {
-    const compact = w < 440;
-    const pad = {
-      l: compact ? 42 : 76,
-      r: compact ? 42 : 76,
-      t: compact ? 52 : 66,
-      b: compact ? 42 : 52,
-    };
+  function fitLocalPanelCamera(bounds, w, h, basinId = "vdo") {
+    const isMobileScreen = typeof window !== "undefined" ? window.innerWidth < 640 : w < 440;
+    const isVdo = basinId === "vdo";
+    const pad = isMobileScreen
+      ? isVdo
+        ? { l: 58, r: 78, t: 24, b: 50 }
+        : { l: 44, r: 44, t: 26, b: 30 }
+      : isVdo
+        ? { l: 74, r: 92, t: 34, b: 60 }
+        : { l: 64, r: 64, t: 36, b: 42 };
     const x0 = (bounds.minLon * Math.PI) / 180;
     const x1 = (bounds.maxLon * Math.PI) / 180;
     const y0 = mercY(bounds.maxLat);
@@ -3616,7 +3609,7 @@
     const dx = Math.max(1e-6, Math.abs(x1 - x0));
     const dy = Math.max(1e-6, Math.abs(y0 - y1));
     const availW = Math.max(80, w - pad.l - pad.r);
-    const availH = Math.max(80, h - pad.t - pad.b);
+    const availH = Math.max(70, h - pad.t - pad.b);
     const pxPerRad = Math.min(availW / dx, availH / dy);
     const zoom = Math.log2((pxPerRad * 2 * Math.PI) / 512.0);
     const cxRad = (x0 + x1) / 2 - (pad.l - pad.r) / (2 * pxPerRad);
@@ -3642,7 +3635,7 @@
     for (const basinId of ["vdo", "hainaut"]) {
       const spec = LOCAL_BASINS[basinId];
       const panel = splitPanels[basinId];
-      const el = $(spec.panelSel);
+      const el = $(spec.canvasSel) || $(spec.panelSel);
       const svg = $(spec.svgSel);
       if (!el || !svg) continue;
       const r = el.getBoundingClientRect();
@@ -3650,7 +3643,7 @@
         panel.w = Math.round(r.width);
         panel.h = Math.round(r.height);
         svg.setAttribute("viewBox", `0 0 ${panel.w} ${panel.h}`);
-        panel.cam = fitLocalPanelCamera(spec.bounds, panel.w, panel.h);
+        panel.cam = fitLocalPanelCamera(spec.bounds, panel.w, panel.h, basinId);
         if (panel.map) {
           panel.map.resize();
           panel.map.jumpTo({
@@ -3684,7 +3677,7 @@
           pitch: 0,
           bearing: 0,
           interactive: false,
-          attributionControl: { compact: true },
+          attributionControl: false,
           preserveDrawingBuffer: true,
           fadeDuration: 150,
         });
@@ -3692,8 +3685,6 @@
         m.on("load", () => {
           panel.mapReady = true;
           container.classList.add("is-maplibre-ready");
-          const attrib = host.querySelector(".maplibregl-ctrl-attrib");
-          if (attrib) attrib.classList.remove("maplibregl-compact-show");
           measureSplitPanels();
           if (isSplitStep()) renderSplitPanels();
         });
@@ -3747,20 +3738,22 @@
   function getLocalHudExclusionZones(basinId) {
     const spec = LOCAL_BASINS[basinId];
     const panel = splitPanels[basinId];
-    const el = $(spec.panelSel);
+    const el = $(spec.canvasSel) || $(spec.panelSel);
     const zones = [];
     if (!el) return zones;
     const pRect = el.getBoundingClientRect();
     const addEl = (sel, fallback) => {
       const node = el.querySelector(sel);
       if (node && pRect.width > 0 && pRect.height > 0) {
+        const st = window.getComputedStyle(node);
+        if (st.display === "none" || st.visibility === "hidden") return;
         const r = node.getBoundingClientRect();
         if (r.width > 0 && r.height > 0) {
           zones.push({
-            x1: Math.max(0, r.left - pRect.left - 3),
-            y1: Math.max(0, r.top - pRect.top - 3),
-            x2: Math.min(panel.w, r.right - pRect.left + 3),
-            y2: Math.min(panel.h, r.bottom - pRect.top + 3),
+            x1: Math.max(0, r.left - pRect.left - 4),
+            y1: Math.max(0, r.top - pRect.top - 4),
+            x2: Math.min(panel.w, r.right - pRect.left + 4),
+            y2: Math.min(panel.h, r.bottom - pRect.top + 4),
             isHud: true,
           });
           return;
@@ -3768,13 +3761,12 @@
       }
       if (fallback) zones.push({ ...fallback, isHud: true });
     };
-    addEl(".carte-split-badge", { x1: 6, y1: 6, x2: 185, y2: 52 });
-    addEl(".carte-split-scale", { x1: 6, y1: panel.h - 42, x2: 112, y2: panel.h - 6 });
-    addEl(".carte-split-compass", { x1: panel.w - 170, y1: panel.h - 38, x2: panel.w - 6, y2: panel.h - 6 });
+    addEl(".carte-split-scale", { x1: 4, y1: panel.h - 40, x2: 108, y2: panel.h - 4 });
+    addEl(".maplibregl-ctrl-attrib", null);
     return zones;
   }
 
-  function rawRectInBounds(ax, ay, boxW, boxH, dir, offset, w, h) {
+  function rawRectInBounds(ax, ay, boxW, boxH, dir, offset, w, h, nudgeX = 0, nudgeY = 0) {
     let x1;
     let y1;
     if (dir === "n") {
@@ -3802,7 +3794,9 @@
       x1 = ax - offset - boxW;
       y1 = ay + offset - 2;
     }
-    const margin = 8;
+    x1 += nudgeX;
+    y1 += nudgeY;
+    const margin = 6;
     const cx1 = clamp(x1, margin, Math.max(margin, w - boxW - margin));
     const cy1 = clamp(y1, margin, Math.max(margin, h - boxH - margin));
     return {
@@ -3816,9 +3810,20 @@
     };
   }
 
+  function isLocalRectClear(rect, placedBoxes, activeDots, dotPad = 11.5, boxPad = 4) {
+    for (const b of placedBoxes) {
+      if (boxesOverlap(rect, b, b.isHud ? 4 : boxPad)) return false;
+    }
+    for (const d of activeDots || []) {
+      const rPad = Math.max(dotPad, (d.r || 7) + 4);
+      if (rectCoversPoint(rect, d.x, d.y, rPad)) return false;
+    }
+    return true;
+  }
+
   function placeLocalNonOverlappingBox(ax, ay, boxW, boxH, preferredDir, baseOffset, placedBoxes, activeDots, w, h) {
     const dirs = DIR_FALLBACKS[preferredDir] || DIR_FALLBACKS.e;
-    const offsets = [baseOffset, baseOffset + 12, baseOffset + 22];
+    const offsets = [baseOffset, baseOffset + 7, baseOffset + 15, baseOffset + 24];
     let bestCand = null;
     let bestScore = Infinity;
 
@@ -3826,42 +3831,79 @@
       const dist = offsets[oi];
       for (let di = 0; di < dirs.length; di++) {
         const dir = dirs[di];
-        const rect = rawRectInBounds(ax, ay, boxW, boxH, dir, dist, w, h);
-        const ev = evaluateLabelCandidate(rect, ax, ay, placedBoxes, activeDots);
-        if (ev.boxConflict || ev.ownDotConflict) continue;
-        const score = oi * 22 + di * 3 + ev.otherDotCount * 40 + Math.min(10, rect.clampShift * 0.25);
-        if (score < bestScore) {
-          bestScore = score;
-          bestCand = rect;
-          if (score === 0) break;
+        const nudges =
+          dir === "n" || dir === "s"
+            ? [[0, 0], [14, 0], [-14, 0], [28, 0], [-28, 0]]
+            : dir === "e" || dir === "w"
+              ? [[0, 0], [0, -10], [0, 10], [0, -20], [0, 20]]
+              : [[0, 0], [0, -8], [0, 8], [10, 0], [-10, 0]];
+        for (let ni = 0; ni < nudges.length; ni++) {
+          const [nx, ny] = nudges[ni];
+          const rect = rawRectInBounds(ax, ay, boxW, boxH, dir, dist, w, h, nx, ny);
+          if (!isLocalRectClear(rect, placedBoxes, activeDots, 11.5, 4)) continue;
+          const cx = clamp(ax, rect.x1, rect.x2);
+          const cy = clamp(ay, rect.y1, rect.y2);
+          const edgeDist = Math.hypot(cx - ax, cy - ay);
+          const score =
+            oi * 16 +
+            di * 12 +
+            ni * 4 +
+            edgeDist * 0.45 +
+            Math.min(18, rect.clampShift * 0.45);
+          if (score < bestScore) {
+            bestScore = score;
+            bestCand = rect;
+          }
         }
       }
-      if (bestCand && bestScore < 6) break;
+      if (bestCand && bestScore < 18) break;
     }
     if (bestCand) return bestCand;
 
-    // Guaranteed radial fallback inside panel bounds
-    const base = rawRectInBounds(ax, ay, boxW, boxH, preferredDir || "e", baseOffset, w, h);
-    for (let step = 10; step <= 140; step += 10) {
-      for (const [dx, dy] of [
-        [0, -step],
-        [0, step],
-        [-step, 0],
-        [step, 0],
-        [-step, -step],
-        [step, -step],
-        [-step, step],
-        [step, step],
-      ]) {
-        const x1 = clamp(base.x1 + dx, 8, Math.max(8, w - boxW - 8));
-        const y1 = clamp(base.y1 + dy, 8, Math.max(8, h - boxH - 8));
-        const cand = { x1, y1, x2: x1 + boxW, y2: y1 + boxH, dir: preferredDir, offset: baseOffset };
-        if (!overlapsAnyPlaced(cand, placedBoxes) && !rectCoversPoint(cand, ax, ay, 5.5)) {
-          return cand;
+    // Dense 2D grid scan across entire canvas to guarantee zero overlap whenever any space exists
+    const margin = 6;
+    const maxX = Math.floor(w - boxW - margin);
+    const maxY = Math.floor(h - boxH - margin);
+    let gridBest = null;
+    let gridBestDist = Infinity;
+    for (let y1 = margin; y1 <= maxY; y1 += 6) {
+      for (let x1 = margin; x1 <= maxX; x1 += 6) {
+        const cand = { x1, y1, x2: x1 + boxW, y2: y1 + boxH, dir: preferredDir || "e", offset: baseOffset };
+        if (!isLocalRectClear(cand, placedBoxes, activeDots, 11.5, 4)) continue;
+        const cx = clamp(ax, cand.x1, cand.x2);
+        const cy = clamp(ay, cand.y1, cand.y2);
+        const d = Math.hypot(cx - ax, cy - ay);
+        if (d < gridBestDist) {
+          gridBestDist = d;
+          gridBest = cand;
         }
       }
     }
-    return base;
+    return gridBest;
+  }
+
+  function appendLocalLeader(host, ax, ay, rect, color, opacity = 0.72) {
+    const cx = clamp(ax, rect.x1, rect.x2);
+    const cy = clamp(ay, rect.y1, rect.y2);
+    const dx = cx - ax;
+    const dy = cy - ay;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 10) return;
+    const startR = 8.5;
+    if (dist <= startR + 2) return;
+    const sx = ax + (dx / dist) * startR;
+    const sy = ay + (dy / dist) * startR;
+    host.appendChild(
+      svgEl("line", {
+        class: "carte-leader-line",
+        x1: sx.toFixed(1),
+        y1: sy.toFixed(1),
+        x2: cx.toFixed(1),
+        y2: cy.toFixed(1),
+        stroke: color || "#6b563c",
+        opacity: opacity.toFixed(2),
+      })
+    );
   }
 
   function localPolylinePathD(panel, coords) {
@@ -3917,7 +3959,6 @@
   function renderLocalSvgBase(svg, basinId, panel) {
     const spec = LOCAL_BASINS[basinId];
     const baseGroup = svgEl("g", { class: "carte-local-base-layer" });
-    const baseTextBoxes = [];
 
     // Only paint opaque local vector backdrop while MapLibre is not ready (or in ?map=svg offline fallback)
     if (!panel.mapReady) {
@@ -3991,10 +4032,23 @@
         baseGroup.appendChild(svgEl("path", { class: "carte-local-river-halo", d, "stroke-width": "10" }));
         baseGroup.appendChild(svgEl("path", { class: "carte-local-river", d, "stroke-width": "3.6" }));
       }
+    }
 
+    svg.appendChild(baseGroup);
+    return baseGroup;
+  }
+
+  function renderLocalBaseLabels(baseGroup, basinId, panel, placedBoxes, activeDots) {
+    const spec = LOCAL_BASINS[basinId];
+    if (!baseGroup || !spec) return;
+
+    if (!panel.mapReady) {
       for (const rl of spec.refLabels || []) {
         const sp = projectLocalGeo(panel, rl.lon, rl.lat);
-        if (sp.x < 34 || sp.x > panel.w - 34 || sp.y < 18 || sp.y > panel.h - 18) continue;
+        const tw = measureTextWidth(rl.text, 11.5, false, false);
+        const box = { x1: sp.x - tw / 2 - 4, y1: sp.y - 13, x2: sp.x + tw / 2 + 4, y2: sp.y + 4 };
+        if (box.x1 < 6 || box.x2 > panel.w - 6 || box.y1 < 6 || box.y2 > panel.h - 6) continue;
+        if (!isLocalRectClear(box, placedBoxes, activeDots, 11, 4)) continue;
         const txt = svgEl("text", {
           class: "carte-local-ref-label",
           x: sp.x.toFixed(1),
@@ -4004,22 +4058,17 @@
         });
         txt.textContent = rl.text;
         baseGroup.appendChild(txt);
-        const tw = measureTextWidth(rl.text, 11.5, false, false);
-        baseTextBoxes.push({
-          x1: sp.x - tw / 2 - 4,
-          y1: sp.y - 13,
-          x2: sp.x + tw / 2 + 4,
-          y2: sp.y + 4,
-          isHud: true,
-        });
+        placedBoxes.push(box);
       }
     }
 
-    // Always draw crisp italic river label ("L’Oise") in Val-d'Oise; show "La Seine" only in SVG fallback
     for (const wl of spec.waterLabels || []) {
       if (panel.mapReady && !wl.alwaysShow) continue;
       const sp = projectLocalGeo(panel, wl.lon, wl.lat);
-      if (sp.x < 24 || sp.x > panel.w - 24 || sp.y < 18 || sp.y > panel.h - 18) continue;
+      const tw = measureTextWidth(wl.text, 12.5, false, true);
+      const box = { x1: sp.x - tw / 2 - 4, y1: sp.y - 14, x2: sp.x + tw / 2 + 4, y2: sp.y + 4 };
+      if (box.x1 < 6 || box.x2 > panel.w - 6 || box.y1 < 6 || box.y2 > panel.h - 6) continue;
+      if (!isLocalRectClear(box, placedBoxes, activeDots, 11, 4)) continue;
       const txt = svgEl("text", {
         class: "carte-local-water-label",
         x: sp.x.toFixed(1),
@@ -4028,18 +4077,8 @@
       });
       txt.textContent = wl.text;
       baseGroup.appendChild(txt);
-      const tw = measureTextWidth(wl.text, 12.5, false, true);
-      baseTextBoxes.push({
-        x1: sp.x - tw / 2 - 4,
-        y1: sp.y - 14,
-        x2: sp.x + tw / 2 + 4,
-        y2: sp.y + 4,
-        isHud: true,
-      });
+      placedBoxes.push(box);
     }
-
-    svg.appendChild(baseGroup);
-    return baseTextBoxes;
   }
 
   function renderSplitOranieRibbon(step) {
@@ -4084,6 +4123,11 @@
       host.appendChild(summary);
       host.appendChild(makePlaceLink("oran", "Algérie (Oran & Tlemcen)"));
     }
+
+    const attrib = document.createElement("span");
+    attrib.className = "carte-split-attrib";
+    attrib.textContent = "Fonds : © OpenFreeMap · © OSM · © Esri";
+    host.appendChild(attrib);
   }
 
   function renderOneLocalPanel(basinId, step) {
@@ -4096,11 +4140,12 @@
     if (!panel.cam) return;
 
     svg.innerHTML = "";
-    const baseTextBoxes = renderLocalSvgBase(svg, basinId, panel);
+    const baseGroup = renderLocalSvgBase(svg, basinId, panel);
 
     const reduced = prefersReducedMotion();
     const u = reduced ? 1 : clamp(stepProgress, 0, 1);
-    const compact = panel.w < 440;
+    const isMobileScreen = typeof window !== "undefined" ? window.innerWidth < 640 : panel.w < 440;
+    const compact = isMobileScreen || panel.w < 440;
 
     const branchesLayer = svgEl("g", { class: "carte-local-branches" });
     const wavesLayer = svgEl("g", { class: "carte-local-waves" });
@@ -4185,7 +4230,7 @@
             "stroke-width": "2.4",
           })
         );
-        activeDots.push({ x: sp.x, y: sp.y });
+        activeDots.push({ x: sp.x, y: sp.y, r: 8.5 });
       }
 
       // One-shot arrival ripple right after reaching destination
@@ -4216,14 +4261,14 @@
       if (!pl) continue;
       const sp = projectLocalGeo(panel, pl.lon, pl.lat);
       const hp = reduced ? 1 : easeOutCubic(clamp(u / 0.25, 0, 1));
-      const r = lerp(9, 14.5, hp);
+      const r = lerp(9, 13.5, hp);
       const op = (0.82 * hp).toFixed(2);
       wavesLayer.appendChild(
         svgEl("path", {
           d: `M ${sp.x.toFixed(1)},${(sp.y - r).toFixed(1)} A ${r.toFixed(1)},${r.toFixed(1)} 0 0 0 ${sp.x.toFixed(1)},${(sp.y + r).toFixed(1)}`,
           fill: "none",
           stroke: ROLE_COLORS.father.color,
-          "stroke-width": "2.3",
+          "stroke-width": "2.2",
           "stroke-linecap": "round",
           opacity: op,
         })
@@ -4233,7 +4278,7 @@
           d: `M ${sp.x.toFixed(1)},${(sp.y - r).toFixed(1)} A ${r.toFixed(1)},${r.toFixed(1)} 0 0 1 ${sp.x.toFixed(1)},${(sp.y + r).toFixed(1)}`,
           fill: "none",
           stroke: ROLE_COLORS.mother.color,
-          "stroke-width": "2.3",
+          "stroke-width": "2.2",
           "stroke-linecap": "round",
           opacity: op,
         })
@@ -4246,17 +4291,20 @@
       ...(cfg.hubPlaces || []),
       ...Array.from(arrivedTargetSet),
     ];
+    const hearthSet = new Set(cfg.hearthPlaces || []);
     for (const pid of visibleVillageIds) {
       if (renderedPlaces.has(pid)) continue;
       renderedPlaces.add(pid);
       const pl = placesById.get(pid);
       if (!pl) continue;
       const sp = projectLocalGeo(panel, pl.lon, pl.lat);
-      activeDots.push({ x: sp.x, y: sp.y });
 
       const lblCfg = (cfg.labels || []).find((l) => l.placeId === pid);
       const isNew = Boolean(lblCfg && lblCfg.isNew);
       const roleCol = ROLE_COLORS[(lblCfg && lblCfg.role) || pl.role] || ROLE_COLORS.father;
+      const dotR = isNew ? 6.8 : 5.8;
+      const visualR = hearthSet.has(pid) ? 14.5 : dotR + 2.4;
+      activeDots.push({ x: sp.x, y: sp.y, r: visualR });
 
       const g = svgEl("g", {
         class: "carte-city-node",
@@ -4279,7 +4327,7 @@
           svgEl("circle", {
             cx: sp.x.toFixed(1),
             cy: sp.y.toFixed(1),
-            r: "11.5",
+            r: "11",
             fill: roleCol.glow,
             opacity: "0.24",
           })
@@ -4290,7 +4338,7 @@
           class: "carte-city-dot",
           cx: sp.x.toFixed(1),
           cy: sp.y.toFixed(1),
-          r: isNew ? "6.8" : "5.8",
+          r: String(dotR),
           fill: selectedCityId === pl.id ? "#181411" : roleCol.color,
           stroke: "#fffdf9",
           "stroke-width": "2.4",
@@ -4310,8 +4358,10 @@
       dotsLayer.appendChild(g);
     }
 
-    // 5. Crisp >= 13px non-overlapping village labels (ordered: newly lit first so they claim optimal spots)
-    const placedBoxes = [...getLocalHudExclusionZones(basinId), ...baseTextBoxes];
+    // 5. Crisp non-overlapping village labels:
+    //    - Mobile (< 640px): compact single-line village name (>= 12.5px) for airy zero-collision reading
+    //    - Tablet/Desktop (>= 640px): village name + patronymes subtitle ONLY when collision-free, else crisp 1-line
+    const placedBoxes = [...getLocalHudExclusionZones(basinId)];
     const orderedLabels = [...(cfg.labels || [])].sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
 
     for (const lc of orderedLabels) {
@@ -4325,35 +4375,67 @@
       const sp = projectLocalGeo(panel, pl.lon, pl.lat);
 
       const titleText = lc.title || pl.shortName;
-      const subText = compact && lc.mobileSub ? lc.mobileSub : lc.sub;
-      const titleSize = compact ? 13 : 13.5;
-      const subSize = compact ? 11 : 11.4;
+      const titleSize = isMobileScreen ? 12.5 : 13;
+      const subSize = 11;
+      const padX = isMobileScreen ? 7 : 9;
+      const padY = isMobileScreen ? 3.5 : 4.5;
+      const titleLineH = isMobileScreen ? 15 : 16;
+      const wTitle = measureTextWidth(titleText, titleSize, true, false) + 3;
+      const prefDir = isMobileScreen ? lc.mobileDir || lc.dir : lc.dir;
 
-      const wTitle = measureTextWidth(titleText, titleSize, true, false);
-      const wSub = subText ? measureTextWidth(subText, subSize, false, false) : 0;
-      const maxBoxW = compact ? Math.min(200, panel.w - 28) : Math.min(248, panel.w - 32);
-      const boxW = Math.min(maxBoxW, Math.max(wTitle, wSub) + 20);
-      const titleLineH = compact ? 16 : 17;
-      const subH = subText ? (compact ? 14 : 15) : 0;
-      const boxH = Math.ceil(titleLineH + subH + 10);
+      let chosenSub = !isMobileScreen && lc.sub ? lc.sub : "";
+      let boxW = 0;
+      let boxH = 0;
+      let rect = null;
 
-      const prefDir = compact ? lc.mobileDir || lc.dir : lc.dir;
-      const rect = placeLocalNonOverlappingBox(
-        sp.x,
-        sp.y,
-        boxW,
-        boxH,
-        prefDir || "e",
-        13,
-        placedBoxes,
-        activeDots,
-        panel.w,
-        panel.h
-      );
+      if (chosenSub) {
+        const wSub = measureTextWidth(chosenSub, subSize, false, false) + 3;
+        const twoLineW = Math.min(panel.w - 16, Math.max(wTitle, wSub) + padX * 2);
+        const twoLineH = Math.ceil(titleLineH + 14 + padY * 2);
+        rect = placeLocalNonOverlappingBox(
+          sp.x,
+          sp.y,
+          twoLineW,
+          twoLineH,
+          prefDir || "e",
+          14,
+          placedBoxes,
+          activeDots,
+          panel.w,
+          panel.h
+        );
+        if (rect) {
+          boxW = twoLineW;
+          boxH = twoLineH;
+        } else {
+          chosenSub = "";
+        }
+      }
+
+      if (!rect) {
+        const oneLineW = Math.min(panel.w - 16, wTitle + padX * 2);
+        const oneLineH = Math.ceil(titleLineH + padY * 2);
+        rect = placeLocalNonOverlappingBox(
+          sp.x,
+          sp.y,
+          oneLineW,
+          oneLineH,
+          prefDir || "e",
+          14,
+          placedBoxes,
+          activeDots,
+          panel.w,
+          panel.h
+        );
+        if (!rect) continue;
+        boxW = oneLineW;
+        boxH = oneLineH;
+      }
+
       placedBoxes.push(rect);
 
       const roleCol = ROLE_COLORS[lc.role || pl.role] || ROLE_COLORS.both;
-      appendLeaderIfFar(labelsLayer, sp.x, sp.y, rect, roleCol.color, fade * 0.78);
+      appendLocalLeader(labelsLayer, sp.x, sp.y, rect, roleCol.color, fade * 0.78);
 
       const g = svgEl("g", {
         class: "carte-city-label-group",
@@ -4375,25 +4457,25 @@
         })
       );
 
-      const tY = rect.y1 + 5 + titleLineH * 0.78;
+      const tY = rect.y1 + padY + titleLineH * 0.78;
       const tNode = svgEl("text", {
         class: "carte-city-label-text",
-        x: (rect.x1 + 9).toFixed(1),
+        x: (rect.x1 + padX).toFixed(1),
         y: tY.toFixed(1),
         "font-size": String(titleSize),
       });
       tNode.textContent = titleText;
       g.appendChild(tNode);
 
-      if (subText) {
-        const sY = rect.y1 + 5 + titleLineH + subH * 0.78;
+      if (chosenSub) {
+        const sY = rect.y1 + padY + titleLineH + 14 * 0.78;
         const sNode = svgEl("text", {
           class: `carte-city-label-sub is-${lc.role || pl.role || "both"}`,
-          x: (rect.x1 + 9).toFixed(1),
+          x: (rect.x1 + padX).toFixed(1),
           y: sY.toFixed(1),
           "font-size": String(subSize),
         });
-        sNode.textContent = subText;
+        sNode.textContent = chosenSub;
         g.appendChild(sNode);
       }
 
@@ -4404,7 +4486,10 @@
       labelsLayer.appendChild(g);
     }
 
-    // 6. Show floating moving person pill while an actor is mid-flight
+    // 6. Place secondary river/reference labels ONLY in genuinely open space (zero collision with village labels/dots)
+    renderLocalBaseLabels(baseGroup, basinId, panel, placedBoxes, activeDots);
+
+    // 7. Show floating moving person pill while an actor is mid-flight
     if (!reduced) {
       for (const actor of cfg.actors || []) {
         const br = branchesById.get(actor.branchId);
@@ -4423,12 +4508,13 @@
           boxW,
           boxH,
           "n",
-          11,
+          12,
           placedBoxes,
           activeDots,
           panel.w,
           panel.h
         );
+        if (!rect) continue;
         placedBoxes.push(rect);
         const col = ROLE_COLORS[actor.role] || ROLE_COLORS.father;
         const pg = svgEl("g", { class: "carte-person-label-group" });
