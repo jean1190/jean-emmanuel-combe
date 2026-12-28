@@ -1117,8 +1117,8 @@
         [[3.712, 50.708], [3.728, 50.696], [3.746, 50.680], [3.768, 50.664]],
       ],
       refLabels: [
-        { text: "Flobecq", lon: 3.739, lat: 50.738 },
-        { text: "Flandre / Wallonie", lon: 3.650, lat: 50.7525, isBorder: true },
+        { text: "Flobecq", lon: 3.756, lat: 50.736 },
+        { text: "Flandre / Wallonie", lon: 3.748, lat: 50.753, isBorder: true },
       ],
     },
   };
@@ -3917,6 +3917,7 @@
   function renderLocalSvgBase(svg, basinId, panel) {
     const spec = LOCAL_BASINS[basinId];
     const baseGroup = svgEl("g", { class: "carte-local-base-layer" });
+    const baseTextBoxes = [];
 
     // Only paint opaque local vector backdrop while MapLibre is not ready (or in ?map=svg offline fallback)
     if (!panel.mapReady) {
@@ -3993,7 +3994,7 @@
 
       for (const rl of spec.refLabels || []) {
         const sp = projectLocalGeo(panel, rl.lon, rl.lat);
-        if (sp.x < 16 || sp.x > panel.w - 16 || sp.y < 14 || sp.y > panel.h - 14) continue;
+        if (sp.x < 34 || sp.x > panel.w - 34 || sp.y < 18 || sp.y > panel.h - 18) continue;
         const txt = svgEl("text", {
           class: "carte-local-ref-label",
           x: sp.x.toFixed(1),
@@ -4003,6 +4004,14 @@
         });
         txt.textContent = rl.text;
         baseGroup.appendChild(txt);
+        const tw = measureTextWidth(rl.text, 11.5, false, false);
+        baseTextBoxes.push({
+          x1: sp.x - tw / 2 - 4,
+          y1: sp.y - 13,
+          x2: sp.x + tw / 2 + 4,
+          y2: sp.y + 4,
+          isHud: true,
+        });
       }
     }
 
@@ -4019,9 +4028,18 @@
       });
       txt.textContent = wl.text;
       baseGroup.appendChild(txt);
+      const tw = measureTextWidth(wl.text, 12.5, false, true);
+      baseTextBoxes.push({
+        x1: sp.x - tw / 2 - 4,
+        y1: sp.y - 14,
+        x2: sp.x + tw / 2 + 4,
+        y2: sp.y + 4,
+        isHud: true,
+      });
     }
 
     svg.appendChild(baseGroup);
+    return baseTextBoxes;
   }
 
   function renderSplitOranieRibbon(step) {
@@ -4078,7 +4096,7 @@
     if (!panel.cam) return;
 
     svg.innerHTML = "";
-    renderLocalSvgBase(svg, basinId, panel);
+    const baseTextBoxes = renderLocalSvgBase(svg, basinId, panel);
 
     const reduced = prefersReducedMotion();
     const u = reduced ? 1 : clamp(stepProgress, 0, 1);
@@ -4293,7 +4311,7 @@
     }
 
     // 5. Crisp >= 13px non-overlapping village labels (ordered: newly lit first so they claim optimal spots)
-    const placedBoxes = [...getLocalHudExclusionZones(basinId)];
+    const placedBoxes = [...getLocalHudExclusionZones(basinId), ...baseTextBoxes];
     const orderedLabels = [...(cfg.labels || [])].sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
 
     for (const lc of orderedLabels) {
