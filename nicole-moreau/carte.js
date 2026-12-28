@@ -1620,17 +1620,18 @@
 
   // ==================== UPDATE MAPLIBRE GEOJSON SOURCES ====================
 
+  let lastPastBranchSig = "";
+
   function updateMapLibreGeoSources() {
     if (!useMapLibre || !map || !mapStyleReady) return;
 
     const step = STEPS[currentStepIdx];
-    const moveT = getMoveT(step, stepProgress);
+    const pastIds = isFreeExplore ? BRANCHES.map((b) => b.id) : step.pastBranches || [];
+    const sig = `${isFreeExplore ? "free" : currentStepIdx}:${pastIds.join(",")}`;
+    if (sig === lastPastBranchSig) return;
+    lastPastBranchSig = sig;
 
     const pastFeatures = [];
-    const activeWake = [];
-    const activeFeatures = [];
-
-    const pastIds = isFreeExplore ? BRANCHES.map((b) => b.id) : step.pastBranches || [];
     for (const bid of pastIds) {
       const br = branchesById.get(bid);
       if (!br || !br.coords || br.coords.length < 2) continue;
@@ -1646,55 +1647,13 @@
       });
     }
 
-    if (!isFreeExplore) {
-      const activeSpecs = [];
-      for (const actor of step.actors || []) {
-        if (!actor.branchId) continue;
-        const t = getActorProgressT(step, actor, stepProgress);
-        if (t > 0.0001) activeSpecs.push({ bid: actor.branchId, t, isEmerging: moveT <= 0.001 });
-      }
-      if (moveT > 0.005) {
-        for (const bid of step.deepRootBranches || []) {
-          activeSpecs.push({ bid, t: moveT, isEmerging: false });
-        }
-      }
-
-      const travelWeight = clamp(moveT * 3, 0, 1);
-      for (const spec of activeSpecs) {
-        const br = branchesById.get(spec.bid);
-        if (!br || !br.coords || br.coords.length < 2) continue;
-        const col = ROLE_COLORS[br.role] || ROLE_COLORS.father;
-        const sliced = sliceBranchCoords(br, 0, spec.t);
-        if (sliced.length < 2) continue;
-
-        activeWake.push({
-          type: "Feature",
-          properties: {
-            color: col.glow,
-            width: br.localRoot ? 7.5 : lerp(6.2, 9.5, travelWeight),
-            opacity: lerp(0.16, 0.30, travelWeight),
-          },
-          geometry: { type: "LineString", coordinates: sliced },
-        });
-        activeFeatures.push({
-          type: "Feature",
-          properties: {
-            color: col.color,
-            width: br.localRoot ? 3.0 : lerp(2.8, 3.8, travelWeight),
-            opacity: lerp(0.86, 0.96, travelWeight),
-          },
-          geometry: { type: "LineString", coordinates: sliced },
-        });
-      }
-    }
-
     const setSrc = (id, features) => {
       const src = map.getSource(id);
       if (src) src.setData({ type: "FeatureCollection", features });
     };
     setSrc("nous-past-branches", pastFeatures);
-    setSrc("nous-active-wake", activeWake);
-    setSrc("nous-active-branches", activeFeatures);
+    setSrc("nous-active-wake", []);
+    setSrc("nous-active-branches", []);
   }
 
   // ==================== SVG SKELETON & OFFLINE FALLBACK ENGINE ====================
@@ -1780,6 +1739,7 @@
     svg.appendChild(fallbackRoot);
 
     // Unified crisp 1:1 screen-space overlay layers
+    svg.appendChild(svgEl("g", { id: "carte-active-branches-layer" }));
     svg.appendChild(svgEl("g", { id: "carte-waves-layer" }));
     svg.appendChild(svgEl("g", { id: "carte-cities-layer" }));
     svg.appendChild(svgEl("g", { id: "carte-tips-layer" }));
@@ -1883,36 +1843,66 @@
         })
       );
     }
+  }
 
-    if (!isFreeExplore) {
-      const activeSpecs = [];
-      for (const actor of step.actors || []) {
-        if (!actor.branchId) continue;
-        const t = getActorProgressT(step, actor, stepProgress);
-        if (t > 0.0001) activeSpecs.push({ bid: actor.branchId, t });
+  function renderActiveBranchesSvg() {
+    const activeHost = $("#carte-active-branches-layer");
+    if (!activeHost) return;
+    activeHost.innerHTML = "";
+    if (isFreeExplore) return;
+
+    const step = STEPS[currentStepIdx];
+    const moveT = getMoveT(step, stepProgress);
+    const activeSpecs = [];
+    for (const actor of step.actors || []) {
+      if (!actor.branchId) continue;
+      const t = getActorProgressT(step, actor, stepProgress);
+      if (t > 0.0001) activeSpecs.push({ bid: actor.branchId, t });
+    }
+    if (moveT > 0.005) {
+      for (const bid of step.deepRootBranches || []) {
+        activeSpecs.push({ bid, t: moveT });
       }
-      if (moveT > 0.005) {
-        for (const bid of step.deepRootBranches || []) {
-          activeSpecs.push({ bid, t: moveT });
-        }
-      }
-      const travelWeight = clamp(moveT * 3, 0, 1);
-      for (const spec of activeSpecs) {
-        const br = branchesById.get(spec.bid);
-        if (!br) continue;
-        const col = ROLE_COLORS[br.role] || ROLE_COLORS.father;
-        const d = coordsToPathD(sliceBranchCoords(br, 0, spec.t));
-        if (!d) continue;
-        arcsHost.appendChild(
-          svgEl("path", {
-            class: "carte-arc-ink",
-            d,
-            stroke: col.color,
-            "stroke-width": br.localRoot ? "2.8" : lerp(2.6, 3.6, travelWeight).toFixed(1),
-            opacity: lerp(0.86, 0.96, travelWeight).toFixed(2),
-          })
-        );
-      }
+    }
+    if (!activeSpecs.length) return;
+
+    const travelWeight = clamp(moveT * 3, 0, 1);
+    for (const spec of activeSpecs) {
+      const br = branchesById.get(spec.bid);
+      if (!br || !br.coords || br.coords.length < 2) continue;
+      const sliced = sliceBranchCoords(br, 0, spec.t);
+      if (sliced.length < 2) continue;
+
+      const pts = sliced.map(([lon, lat]) => {
+        const sp = projectGeoToScreen(lon, lat);
+        return `${sp.x.toFixed(1)},${sp.y.toFixed(1)}`;
+      });
+      const d = `M${pts.join(" L")}`;
+      const col = ROLE_COLORS[br.role] || ROLE_COLORS.father;
+
+      // Soft luminous wake underneath the crisp active trajectory
+      activeHost.appendChild(
+        svgEl("path", {
+          d,
+          fill: "none",
+          stroke: col.glow,
+          "stroke-width": (br.localRoot ? 6.8 : lerp(5.8, 8.6, travelWeight)).toFixed(1),
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          opacity: lerp(0.16, 0.28, travelWeight).toFixed(2),
+        })
+      );
+      activeHost.appendChild(
+        svgEl("path", {
+          d,
+          fill: "none",
+          stroke: col.color,
+          "stroke-width": (br.localRoot ? 2.8 : lerp(2.8, 3.8, travelWeight)).toFixed(1),
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          opacity: lerp(0.88, 0.96, travelWeight).toFixed(2),
+        })
+      );
     }
   }
 
@@ -2955,6 +2945,7 @@
       updateMapLibreGeoSources();
     }
     renderFallbackGeoAndBranches();
+    renderActiveBranchesSvg();
     renderWavesHearthsAndActors();
     updateScaleBar();
     updateOdometer();
