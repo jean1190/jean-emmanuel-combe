@@ -435,16 +435,17 @@
   const STEPS = [
     {
       index: 1,
-      code: "G1 → G2",
+      code: "1 · Tes parents",
+      shortLabel: "1. Tes parents",
       eraLabel: "1946 → 1913 & 1925",
       odoYear: "1913 & 1925",
       odoYearIntro: "1946",
       odoPlace: "Villers-Cotterêts → Aisne · Nièvre",
       odoPlaceIntro: "Villers-Cotterêts",
-      pillDesktopSub: "Parents",
-      pillMobileSub: "Parents",
+      pillDesktopSub: "1946 → 1913–1925",
+      pillMobileSub: "1946 → 1925",
       accentRole: "nicole",
-      title: "G1 → G2 · De toi à tes parents (1946 → 1913–1925)",
+      title: "1 · De toi à tes parents (1946 → 1913–1925)",
       folioTitle: "De Villers-Cotterêts à tes parents : Aisne et Nièvre",
       kinship:
         "Tu nais le 31 décembre 1946 à Villers-Cotterêts ; deux points s’en détachent : en rouge ta mère Louise Serfati (Varennes-lès-Nevers, 1925) et en bleu ton père Jean Moreau (Silly-la-Poterie, 1913).",
@@ -517,14 +518,15 @@
     },
     {
       index: 2,
-      code: "G2 → G3",
+      code: "2 · Tes grands-parents",
+      shortLabel: "2. Tes grands-parents",
       eraLabel: "1862 – 1885",
       odoYear: "1862 – 1885",
       odoPlace: "Belgique · Oise · Oran",
-      pillDesktopSub: "Grands-parents",
-      pillMobileSub: "G.-parents",
+      pillDesktopSub: "1862 – 1885",
+      pillMobileSub: "1862 – 1885",
       accentRole: "mother",
-      title: "G2 → G3 · Tes quatre grands-parents (1862–1885)",
+      title: "2 · Tes quatre grands-parents (1862–1885)",
       folioTitle: "Tes quatre grands-parents : du Hainaut belge à Oran",
       kinship:
         "Depuis Silly-la-Poterie, Louis Désiré Moreau (bleu) rejoint Éragny-sur-Oise et Hortense Delabre (rouge) rejoint Ellezelles ; depuis Varennes-lès-Nevers, Élie Serfati (bleu) et Djohar Bentata (rouge) traversent la Méditerranée vers Oran.",
@@ -637,14 +639,15 @@
     },
     {
       index: 3,
-      code: "G3 → G4",
+      code: "3 · Arrière-grands-parents",
+      shortLabel: "3. Arrière-grands-parents",
       eraLabel: "1821 – 1862",
       odoYear: "1821 – 1862",
       odoPlace: "Tlemcen · Oran · Hainaut · Oise",
-      pillDesktopSub: "Arrière-G.-P.",
-      pillMobileSub: "Arr.-G.-P.",
+      pillDesktopSub: "1821 – 1862",
+      pillMobileSub: "1821 – 1862",
       accentRole: "father",
-      title: "G3 → G4 · Tes huit arrière-grands-parents (1821–1862)",
+      title: "3 · Tes huit arrière-grands-parents (1821–1862)",
       folioTitle: "Tes huit arrière-grands-parents",
       kinship:
         "D’Oran, Judas Bentata (bleu) rejoint Tlemcen, tandis que les foyers d’Oran, d’Ellezelles et d’Éragny se dédoublent chacun en père (bleu) et mère (rouge).",
@@ -768,21 +771,23 @@
     },
     {
       index: 4,
-      code: "G4 → G5–G7",
+      code: "4 · Les racines (1695)",
+      shortLabel: "4. Les racines (1695)",
       eraLabel: "jusque vers 1695",
       odoYear: "jusque vers 1695",
-      odoPlace: "Boucle de l’Oise · Hainaut belge",
-      pillDesktopSub: "Racines ~1695",
-      pillMobileSub: "~1695",
+      odoPlace: "Boucle de l’Oise · Hainaut · Oran",
+      pillDesktopSub: "jusque vers 1695",
+      pillMobileSub: "vers 1695",
       accentRole: "nicole",
-      title: "G4 → G5–G7 · Les racines profondes (jusque vers 1695)",
-      folioTitle: "Les racines profondes : boucle de l’Oise et Hainaut belge",
+      title: "4 · Les racines familiales (jusque vers 1695)",
+      folioTitle: "Les racines profondes : boucle de l’Oise, Hainaut belge et Oranie",
       kinship:
-        "Les lignées rayonnent dans la boucle de l’Oise (Cergy, Pontoise, Jouy-le-Moutier, Éragny) et le Hainaut belge (Ellezelles, Lahamaide), reliant sept générations et trois pays.",
-      text: "Des cinquième à septième générations, l’arbre s’enracine profondément dans deux terroirs documentés sur actes originaux.\n\nDans la boucle de l’Oise (16 ancêtres sur 16 en 7ᵉ génération, dès vers 1732), les branches rayonnent depuis Éragny vers Cergy (Pincebourde, bleu), Pontoise (Delaisse, rouge) et Jouy-le-Moutier (Petit et Naftel).\n\nDans le Hainaut belge, les actes AGATHA remontent d’Ellezelles jusqu’à Lahamaide (Delabre dès vers 1705, bleu) et au doyen Jean-Baptiste Cornil (vers 1695–1700). La vue panoramique relie enfin Villers-Cotterêts aux trois pays : Belgique, France et Algérie.",
+        "Les lignées rayonnent dans la boucle de l’Oise (Cergy, Pontoise, Jouy-le-Moutier, Éragny), le Hainaut belge (Ellezelles, Lahamaide) et l’Oranie (Oran, Tlemcen), reliant sept générations et trois pays.",
+      text: "Des cinquième à septième générations, l’arbre s’enracine profondément dans ses terroirs documentés sur actes originaux.\n\nDans la boucle de l’Oise (16 ancêtres sur 16 en 7ᵉ génération, dès vers 1732), les branches rayonnent depuis Éragny vers Cergy (Pincebourde, bleu), Pontoise (Delaisse, rouge) et Jouy-le-Moutier (Petit et Naftel).\n\nDans le Hainaut belge, les actes AGATHA (Archives de Belgique) remontent d’Ellezelles jusqu’à Lahamaide (Delabre dès vers 1705, bleu) et au doyen Jean-Baptiste Cornil (vers 1695–1700). La vue panoramique relie enfin Villers-Cotterêts aux trois pays : Belgique, France et Algérie.",
       roster: [
-        { role: "father", label: "Boucle de l’Oise", place: "Cergy, Pontoise, Jouy, Éragny", placeId: "eragny" },
+        { role: "father", label: "Boucle de l’Oise", place: "Cergy, Éragny, Pontoise", placeId: "eragny" },
         { role: "mother", label: "Hainaut belge", place: "Ellezelles, Lahamaide", placeId: "ellezelles" },
+        { role: "mother", label: "Oran & Tlemcen", place: "Algérie", placeId: "oran", desktopOnly: true },
         { role: "nicole", label: "3 pays reliés à Villers-Cotterêts", place: "Belgique · France · Algérie", placeId: "villers-cotterets", desktopOnly: true },
       ],
       visiblePlaces: [
@@ -859,6 +864,15 @@
           role: "both",
           dir: "sw",
           mobileDir: "sw",
+        },
+        {
+          placeId: "oran",
+          title: "Oran & Tlemcen",
+          mobileTitle: "Oran",
+          sub: "Serfati · Bentata",
+          role: "both",
+          dir: "e",
+          mobileDir: "e",
         },
       ],
       hearthPlaces: ["oran", "ellezelles", "eragny"],
@@ -1969,8 +1983,8 @@
       x1 = ax - offset - boxW;
       y1 = ay + offset - 4;
     }
-    x1 = clamp(x1, 8, Math.max(8, viewW - boxW - 8));
-    y1 = clamp(y1, 8, Math.max(8, viewH - boxH - 8));
+    x1 = clamp(x1, 10, Math.max(10, viewW - boxW - 10));
+    y1 = clamp(y1, 10, Math.max(10, viewH - boxH - 10));
     return { x1, y1, x2: x1 + boxW, y2: y1 + boxH, dir };
   }
 
@@ -2544,15 +2558,19 @@
       } else {
         zoomedArrivals.push(step.arrivalCities[1]);
       }
+      if (step.arrivalCities[2]) {
+        zoomedArrivals.push(step.arrivalCities[2]);
+      }
       for (const ac of zoomedArrivals) {
         const pl = placesById.get(ac.placeId);
         if (!pl) continue;
         const sp = projectGeoToScreen(pl.lon, pl.lat);
+        if (sp.x < -14 || sp.x > viewW + 14 || sp.y < -14 || sp.y > viewH + 14) continue;
         renderCityCardLabel(
           labelsHost,
           {
             placeId: ac.placeId,
-            titleLines: ac.titleLines || [ac.title],
+            titleLines: compactMode && ac.mobileTitle ? [ac.mobileTitle] : (ac.titleLines || [ac.title]),
             sub: compactMode && ac.mobileSub ? ac.mobileSub : ac.sub,
             role: ac.role,
             preferredDir: compactMode ? ac.mobileDir || ac.dir : ac.dir,
@@ -2579,7 +2597,7 @@
         labelsHost,
         {
           placeId: ac.placeId,
-          titleLines: ac.titleLines || [ac.title],
+          titleLines: compactMode && ac.mobileTitle ? [ac.mobileTitle] : (ac.titleLines || [ac.title]),
           sub: compactMode && ac.mobileSub ? ac.mobileSub : ac.sub,
           role: ac.role,
           preferredDir: compactMode ? ac.mobileDir || ac.dir : ac.dir,
@@ -2759,7 +2777,7 @@
     if (cfg.sub) {
       maxLineW = Math.max(maxLineW, measureTextWidth(cfg.sub, subSize, false));
     }
-    const boxW = Math.min(compactMode ? 186 : 246, maxLineW + 18);
+    const boxW = Math.min(compactMode ? 196 : 254, maxLineW + 24);
     const titleLineH = compactMode ? 14.5 : 16;
     const subH = cfg.sub ? (compactMode ? 13 : 14.5) : 0;
     const boxH = Math.ceil(titleLines.length * titleLineH + subH + 10);
@@ -2886,10 +2904,11 @@
     const isCompact = viewW < 520;
     const phase = getCurrentPhase(step, stepProgress);
     const isSeq1Intro = step.index === 1 && (phase === "intro-nicole" || phase === "intro-parents");
+    const stepName = step.code.replace(/^\d+\s*·\s*/, "");
 
     actEl.textContent = isCompact
-      ? `${step.code} · ${step.index}/4`
-      : `${step.code} · Séquence ${step.index} / 4`;
+      ? `Étape ${step.index}/4 · ${stepName}`
+      : `Étape ${step.index} / 4 · ${stepName}`;
     distEl.textContent = isSeq1Intro && step.odoPlaceIntro ? step.odoPlaceIntro : step.odoPlace;
     yearEl.textContent = isSeq1Intro && step.odoYearIntro ? step.odoYearIntro : step.odoYear;
   }
@@ -3074,7 +3093,7 @@
     const accentEl = $("#carte-folio-accent");
     if (accentEl) accentEl.style.background = accent;
     const actEl = $("#carte-folio-act");
-    if (actEl) actEl.textContent = `SÉQUENCE ${step.index} / 4 · ${step.code}`;
+    if (actEl) actEl.textContent = `ÉTAPE ${step.index} / 4 · ${step.code.replace(/^\d+\s*·\s*/, "").toUpperCase()}`;
     const eraEl = $("#carte-folio-era");
     if (eraEl) eraEl.textContent = fmtTypo(step.eraLabel);
     const titleEl = $("#carte-folio-title");
@@ -3112,16 +3131,16 @@
         sw.setAttribute("aria-hidden", "true");
         tag.appendChild(sw);
 
-        const lbl = document.createElement("span");
-        lbl.textContent = fmtTypo(item.label);
-        tag.appendChild(lbl);
-
+        const textWrap = document.createElement("span");
+        textWrap.className = "carte-roster-text";
+        textWrap.appendChild(document.createTextNode(fmtTypo(item.label)));
         if (item.place) {
           const pl = document.createElement("span");
           pl.className = "carte-roster-place";
-          pl.textContent = `· ${fmtTypo(item.place)}`;
-          tag.appendChild(pl);
+          pl.textContent = ` · ${fmtTypo(item.place)}`;
+          textWrap.appendChild(pl);
         }
+        tag.appendChild(textWrap);
 
         tag.addEventListener("click", () => {
           if (item.personId && openPersonDialogFn) {
@@ -3151,10 +3170,17 @@
         btn.style.setProperty("--chip-border", roleCol.border);
         const kin = document.createElement("span");
         kin.className = "carte-person-chip-kin";
-        kin.textContent = p.relation_short || p.relation_to_nicole;
+        const rawKin = p.relation_short || p.relation_to_nicole || "";
+        kin.textContent = rawKin
+          .replace(/Ton arrière-arrière-GP/gi, "5ᵉ génération")
+          .replace(/Ta arrière-arrière-GM/gi, "5ᵉ génération")
+          .replace(/Ancêtre · 7e gén\./gi, "7ᵉ génération")
+          .replace(/Ancêtre · 6e gén\./gi, "6ᵉ génération")
+          .replace(/Ancêtre · 5e gén\./gi, "5ᵉ génération")
+          .replace(/\bv\.\s*(\d{4})/g, "vers\u00a0$1");
         const name = document.createElement("span");
         name.className = "carte-person-chip-name";
-        name.textContent = p.short_name;
+        name.textContent = `${p.short_name}\u00a0→`;
         btn.appendChild(kin);
         btn.appendChild(name);
         btn.addEventListener("click", () => {
@@ -3214,7 +3240,7 @@
 
       const n = document.createElement("span");
       n.className = "carte-act-pill-num";
-      n.textContent = step.code;
+      n.textContent = step.shortLabel || step.code;
 
       const y = document.createElement("span");
       y.className = "carte-act-pill-year";
@@ -3225,7 +3251,7 @@
       btn.addEventListener("click", () => {
         isVisible = true;
         initMapLibreIfPossible();
-        goToStep(step.index, { instant: false, autoplay: !prefersReducedMotion() });
+        goToStep(step.index, { instant: false, autoplay: false });
       });
       strip.appendChild(btn);
     }
@@ -3267,7 +3293,7 @@
     }
     const label = $("#carte-play-label");
     const icon = $("#carte-play-icon");
-    if (label) label.textContent = isPlaying ? "Pause" : "Lecture";
+    if (label) label.textContent = isPlaying ? "Pause" : "Lancer le voyage";
     if (icon) icon.textContent = isPlaying ? "⏸" : "▶";
 
     if (isPlaying) {
@@ -3276,8 +3302,9 @@
       closeCityCard();
       if (currentStepIdx === STEPS.length - 1 && stepProgress >= 0.99) {
         goToStep(1, { instant: false, autoplay: true });
+      } else if (stepProgress >= 0.96) {
+        goToStep(currentStepIdx + 1, { instant: false, autoplay: true });
       } else {
-        if (stepProgress >= 0.96) stepProgress = 0;
         ensureLoop();
       }
     }
@@ -3353,7 +3380,7 @@
       isPlaying = false;
       const label = $("#carte-play-label");
       const icon = $("#carte-play-icon");
-      if (label) label.textContent = "Lecture";
+      if (label) label.textContent = "Lancer le voyage";
       if (icon) icon.textContent = "▶";
     }
 
@@ -3709,7 +3736,7 @@
       isVisible = true;
       initMapLibreIfPossible();
       if (currentStepIdx > 0) {
-        goToStep(currentStepIdx, { instant: false, autoplay: !prefersReducedMotion() });
+        goToStep(currentStepIdx, { instant: false, autoplay: false });
       }
     });
 
@@ -3717,7 +3744,7 @@
       isVisible = true;
       initMapLibreIfPossible();
       if (currentStepIdx < STEPS.length - 1) {
-        goToStep(currentStepIdx + 2, { instant: false, autoplay: !prefersReducedMotion() });
+        goToStep(currentStepIdx + 2, { instant: false, autoplay: false });
       }
     });
 
@@ -3811,7 +3838,7 @@
     const vp = $("#carte-viewport");
     if (vp) vp.classList.add("is-static-poster");
     if (!hasAutoStartedOnce && !isPlaying) {
-      stepProgress = 0.08;
+      stepProgress = 1;
       renderNarrativeFolio();
     }
   }
@@ -3822,9 +3849,9 @@
     measureViewport();
     initMapLibreIfPossible();
     if (useMapLibre && map) map.resize();
-    if (!hasAutoStartedOnce && !userPausedManually && !isFreeExplore && !prefersReducedMotion()) {
+    if (!hasAutoStartedOnce && !isPlaying && !isFreeExplore) {
       hasAutoStartedOnce = true;
-      goToStep(1, { instant: false, autoplay: true });
+      goToStep(1, { instant: true, progress: 1, autoplay: false });
     } else {
       renderAllLayers();
       if (isPlaying || crossStepTransition || svgCamAnim) ensureLoop();
@@ -3854,13 +3881,12 @@
 
       const targetStep = initialFinale ? STEPS.length : initialStep || currentStepIdx + 1;
       const hasProgress = typeof opts.progress === "number" && Number.isFinite(opts.progress);
-      const explicitInspect = Boolean(opts.explicitAct || initialFinale || hasProgress || opts.instant);
-      const shouldAutoPlay = !explicitInspect && !prefersReducedMotion() && !userPausedManually;
-      if (shouldAutoPlay) hasAutoStartedOnce = true;
+      const shouldAutoPlay = Boolean(opts.autoplay) && !prefersReducedMotion() && !userPausedManually;
+      hasAutoStartedOnce = true;
 
       goToStep(targetStep, {
-        instant: explicitInspect || prefersReducedMotion(),
-        progress: hasProgress ? opts.progress : undefined,
+        instant: true,
+        progress: hasProgress ? opts.progress : 1,
         autoplay: shouldAutoPlay,
       });
       if (shouldAutoPlay || crossStepTransition || svgCamAnim) ensureLoop();

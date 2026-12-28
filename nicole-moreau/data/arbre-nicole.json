@@ -266,7 +266,12 @@
       "relation_to_nicole": "Ton père",
       "relation_short": "Ton père",
       "lineage_side": "Branche de ton père",
-      "years_before_nicole": "–33 ans avant toi"
+      "years_before_nicole": "–33 ans avant toi",
+      "editorial_callout": {
+        "eyebrow": "Clin d'œil d'archive",
+        "title": "Une mairie rurale en 1913",
+        "text": "Dans la France rurale de 1913, il était encore courant que le maire soit le châtelain du village (ici le baron Louis Le Pelletier) et que les témoins des actes de naissance soient des voisins ou employés municipaux comme le garde-champêtre."
+      }
     },
     {
       "id": "louise-serfati",
@@ -389,7 +394,12 @@
       "relation_to_nicole": "Ton grand-père paternel",
       "relation_short": "Ton grand-père paternel",
       "lineage_side": "Branche de ton père",
-      "years_before_nicole": "–84 ans avant toi"
+      "years_before_nicole": "–84 ans avant toi",
+      "editorial_callout": {
+        "eyebrow": "En clair",
+        "title": "Cultivateur, manouvrier, journalier : quelle différence ?",
+        "text": "Le cultivateur exploite sa propre terre ou une ferme louée. Le manouvrier (ou journalier) ne possède pas assez de terre pour vivre et loue ses bras à la journée — moissons l'été, bois ou battage l'hiver — payé chaque soir de travail effectué, sans filet en cas de maladie."
+      }
     },
     {
       "id": "hortense-delabre",
@@ -476,7 +486,12 @@
       "relation_to_nicole": "Ta grand-mère paternelle",
       "relation_short": "Ta grand-mère paternelle",
       "lineage_side": "Branche de ton père · Belgique",
-      "years_before_nicole": "–75 ans avant toi"
+      "years_before_nicole": "–75 ans avant toi",
+      "editorial_callout": {
+        "eyebrow": "Le fil de l'Histoire",
+        "title": "Domestique belge en région parisienne (1894)",
+        "text": "À la fin du XIXe siècle, la crise du lin dans le Hainaut pousse de nombreuses jeunes Wallonnes à venir « en place » comme domestiques autour de Paris. C'est ainsi qu'Hortense quitte Ellezelles pour Jouy-le-Moutier, où elle rencontre Louis Désiré Moreau — croisant tes branches belge et française !"
+      }
     },
     {
       "id": "elie-serfati",
@@ -539,7 +554,12 @@
       "relation_to_nicole": "Ton grand-père maternel",
       "relation_short": "Ton grand-père maternel",
       "lineage_side": "Branche de ta mère · Algérie",
-      "years_before_nicole": "–62 ans avant toi"
+      "years_before_nicole": "–62 ans avant toi",
+      "editorial_callout": {
+        "eyebrow": "Concrètement à l'époque",
+        "title": "Rectifieur à la Cité ouvrière (ateliers PLM)",
+        "text": "Rectifieur était un métier d'orfèvre de la mécanique : ajuster des pièces d'acier de locomotives au centième de millimètre. La Cité ouvrière de Varennes-lès-Nevers (avenues des Marronniers et des Pruniers) était une cité-jardin neuve bâtie après 1918 autour des ateliers ferroviaires PLM, avec maisonnette et jardin potager — pas une barre d'immeubles."
+      }
     },
     {
       "id": "djohar-bentata",
@@ -603,7 +623,12 @@
       "relation_to_nicole": "Ta grand-mère maternelle",
       "relation_short": "Ta grand-mère maternelle",
       "lineage_side": "Branche de ta mère · Algérie",
-      "years_before_nicole": "–61 ans avant toi"
+      "years_before_nicole": "–61 ans avant toi",
+      "editorial_callout": {
+        "eyebrow": "Repère d'histoire",
+        "title": "Mention « Isr. » et décret Crémieux (1870)",
+        "text": "La mention « Isr. » (israélite) figurait sur les registres d'Oran pour les familles juives d'Algérie, devenues citoyennes françaises à part entière dès le décret Crémieux (24 octobre 1870). C'est ce qui éclaire l'installation libre d'Élie et Djohar dans la Nièvre après 1920."
+      }
     },
     {
       "id": "louis-moreau-1835",
@@ -870,7 +895,12 @@
       "birth_detail": "Née le 25 mai 1834 à 23 h à Ellezelles (Hainaut, Belgique), dans la maison de son grand-père Nicolas Hardy au hameau de la Spilette (section A), enfant naturelle (père non nommé) de Marie Augustine Hardy (28 ans, fileuse).",
       "occupation_short": "Fileuse (1871)",
       "residence": "Ellezelles (province de Hainaut, Belgique) ; née au hameau de la Spilette (section A).",
-      "poster_note": "Mariée 03/01/1856 · Fille de M. A. Hardy"
+      "poster_note": "Mariée 03/01/1856 · Fille de M. A. Hardy",
+      "editorial_callout": {
+        "eyebrow": "En clair",
+        "title": "« Enfant naturelle » en 1834",
+        "text": "Dans les actes anciens, l'expression « enfant naturelle » signifie simplement née hors mariage. Comme souvent dans les villages du XIXe siècle, la solidarité familiale entoure aussitôt l'enfant : Adèle naît et grandit chaleureusement dans la maison de ses grands-parents à la Spilette."
+      }
     },
     {
       "id": "abraham-serfati",
@@ -922,7 +952,12 @@
       "relation_to_nicole": "Ton arrière-grand-père maternel (Oran)",
       "relation_short": "Ton arrière-grand-père",
       "lineage_side": "Branche de ta mère · Algérie",
-      "years_before_nicole": "–96 ans avant toi"
+      "years_before_nicole": "–96 ans avant toi",
+      "editorial_callout": {
+        "eyebrow": "Clin d'œil d'archive",
+        "title": "Brocanteur dans le Village Nègre d'Oran",
+        "text": "En 1884, le brocanteur vendait tissus, ustensiles et objets de seconde main dans un quartier marchand bouillonnant : le Village Nègre (aujourd'hui Médina Jdida), grand quartier populaire cosmopolite où cohabitaient artisans musulmans, juifs et européens."
+      }
     },
     {
       "id": "messaouda-consani",
@@ -1487,7 +1522,12 @@
       "relation_to_nicole": "Ton arrière-arrière-grand-mère paternelle (Belgique · Spilette)",
       "relation_short": "Ton arrière-arrière-GM",
       "lineage_side": "Branche de ton père · Belgique",
-      "years_before_nicole": "–140 ans avant toi"
+      "years_before_nicole": "–140 ans avant toi",
+      "editorial_callout": {
+        "eyebrow": "Repère d'histoire",
+        "title": "Quatre drapeaux sans quitter son village !",
+        "text": "Pourquoi l'acte de 1806 dit-il « département de Jemmapes, Empire français » pour un village belge ? Parce que la Belgique indépendante ne naît qu'en 1830 ! De 1795 à 1814, le Hainaut faisait partie de la France de Napoléon — aucune erreur sur l'acte !"
+      }
     },
     {
       "id": "louis-moreau-1781",
@@ -2101,7 +2141,12 @@
       "relation_to_nicole": "Ton doyen daté · 6e génération (né v. 1725, décédé à 90 ans !)",
       "relation_short": "Doyen v. 1725 · 6e gén.",
       "lineage_side": "Branche de ton père · Belgique",
-      "years_before_nicole": "–221 ans avant toi"
+      "years_before_nicole": "–221 ans avant toi",
+      "editorial_callout": {
+        "eyebrow": "Clin d'œil d'archive",
+        "title": "Ouvrier de bois et 90 ans en 1815 : un prodige !",
+        "text": "Artisan forestier du Hainaut (bûcheron, façonnier de bois), Jean-Baptiste atteint 90 ans alors que l'espérance de vie tournait autour de 35 ans. Né sous Louis XV dans les Pays-Bas autrichiens, il a traversé la Révolution, l'Empire et vécu à 50 km de Waterloo six mois avant sa mort !"
+      }
     },
     {
       "id": "jeanne-catherine-carlier",
@@ -2435,7 +2480,12 @@
       "relation_to_nicole": "Ton ancêtre · 7e génération (signataire 1789)",
       "relation_short": "Ancêtre · 7e gén. (1789)",
       "lineage_side": "Branche de ton père",
-      "years_before_nicole": "≈ –200 ans avant toi"
+      "years_before_nicole": "≈ –200 ans avant toi",
+      "editorial_callout": {
+        "eyebrow": "Clin d'œil d'archive",
+        "title": "Paroisse de 100 feux et bailliage de Pontoise",
+        "text": "Un « feu » correspondait à une cheminée, soit une famille d'environ 4 à 5 personnes. En février 1789, Éragny était donc un petit village vigneron d'à peine 450 habitants, rattaché au bailliage (circonscription de justice et d'élection) de Pontoise."
+      }
     },
     {
       "id": "marie-jeanne-leroux",
@@ -2639,7 +2689,12 @@
       "relation_short": "Ancêtre · 7e gén. (1789)",
       "lineage_side": "Branche de ton père",
       "years_before_nicole": "≈ –195 ans avant toi",
-      "residence": "Rue de la Savatterie, Pontoise (attesté le 23 février 1789)."
+      "residence": "Rue de la Savatterie, Pontoise (attesté le 23 février 1789).",
+      "editorial_callout": {
+        "eyebrow": "Concrètement à l'époque",
+        "title": "Maître tailleur d'habits, corporation et syndic (1789)",
+        "text": "Sous l'Ancien Régime, chaque métier de ville formait une corporation dirigée par un syndic. Le titre de « Maître » s'obtenait après l'apprentissage, le compagnonnage et la réalisation d'un « chef-d'œuvre » devant ses pairs — un système aboli deux ans plus tard, en 1791."
+      }
     },
     {
       "id": "marie-louise-lastier",
@@ -3511,7 +3566,12 @@
       ],
       "relation_short": "Ton oncle paternel",
       "lineage_side": "Branche de ton père",
-      "years_before_nicole": "–50 ans · Tombé en 1917 (–29 ans)"
+      "years_before_nicole": "–50 ans · Tombé en 1917 (–29 ans)",
+      "editorial_callout": {
+        "eyebrow": "Repère d'histoire",
+        "title": "Pourquoi un jugement déclaratif en 1920 pour mai 1917 ?",
+        "text": "Dans l'enfer du Chemin des Dames (mai 1917), de nombreux soldats tombés sous les bombardements n'avaient pas de corps retrouvé. La famille a dû attendre trois ans et quatre mois l'enquête de l'armée et le jugement du tribunal civil de Château-Thierry officialisant sa mort pour la France."
+      }
     },
     {
       "id": "leon-serfati",
@@ -3566,7 +3626,12 @@
       ],
       "relation_short": "Ton oncle maternel",
       "lineage_side": "Branche de ta mère",
-      "years_before_nicole": "–23 ans avant toi"
+      "years_before_nicole": "–23 ans avant toi",
+      "editorial_callout": {
+        "eyebrow": "Clin d'œil d'archive",
+        "title": "Le garde-champêtre témoin et le comte maire (1923)",
+        "text": "Pour déclarer une naissance en mairie, la loi exigeait deux témoins majeurs : si le père venait seul de la Cité ouvrière, on appelait volontiers les habitués de la mairie — ici le garde-champêtre ! Et dans les communes rurales d'alors, le maire était encore souvent le châtelain du village (comte ou baron)."
+      }
     }
   ],
   "stories": [
@@ -3596,7 +3661,23 @@
         "caption": "Cité Ouvrière de Varennes-lès-Nevers, avril 1925 — Élie Serfati (rectifieur) & Djohar Bentata.",
         "scan_src": "media/actes/acte-leon-serfati-1923.jpg",
         "scan_label": "Acte original de Léon Serfati (1923 · AD Nièvre)"
-      }
+      },
+      "callouts": [
+        {
+          "after_para": 0,
+          "kind": "context",
+          "eyebrow": "Repère d'histoire",
+          "title": "Citoyens français à Oran dès 1870",
+          "text": "Sur les actes de naissance d'Élie (1884) et de Djohar (1885), la mairie inscrit la mention « Isr. » (israélite). Quatorze ans plus tôt, le décret Crémieux (24 octobre 1870) avait accordé la citoyenneté française aux familles juives d'Algérie. C'est donc en citoyens français à part entière qu'ils s'installent librement dans la Nièvre après 1920, après avoir grandi dans le quartier cosmopolite du Village Nègre (aujourd'hui Médina Jdida)."
+        },
+        {
+          "after_para": 1,
+          "kind": "context",
+          "eyebrow": "Concrètement à l'époque",
+          "title": "Rectifieur à la Cité ouvrière",
+          "text": "En 1923, rectifieur est un métier d'orfèvre de la mécanique : avec une meule de haute précision, Élie ajustait au centième de millimètre des pièces d'acier pour locomotives. Et la Cité ouvrière aux avenues d'arbres (Marronniers, Pruniers) n'était pas une barre d'immeubles, mais une cité-jardin neuve bâtie après 1918 autour des ateliers ferroviaires PLM, avec maisonnette et jardin potager."
+        }
+      ]
     },
     {
       "id": "sergent-louis-moreau",
@@ -3622,7 +3703,16 @@
         "caption": "Chemin des Dames, 25 mai 1917 — Sergent Louis Moreau (294e RI), tombé à 20 ans.",
         "scan_src": "media/actes/acte-sergent-louis-moreau-1917.jpg",
         "scan_label": "Jugement « Mort pour la France » (AD Aisne)"
-      }
+      },
+      "callouts": [
+        {
+          "after_para": 1,
+          "kind": "context",
+          "eyebrow": "Repère d'histoire",
+          "title": "Pourquoi un jugement en 1920 pour une mort en 1917 ?",
+          "text": "Au printemps 1917, Filain se trouvait au cœur des combats terribles du Chemin des Dames. Quand un soldat tombait sous les bombardements sans que son corps puisse être retrouvé, la mairie ne pouvait pas dresser d'acte ordinaire. La famille attendait l'enquête de l'armée et le jugement déclaratif du tribunal civil — ici trois ans et quatre mois après la mort de ton oncle Louis."
+        }
+      ]
     },
     {
       "id": "hortense-delabre-belgique",
@@ -3631,7 +3721,7 @@
       "branch": "belgique-hainaut",
       "title": "Ellezelles & Lahamaide : fileurs de lin, la Haissette et le doyen né vers 1725",
       "poster_summary": "À Ellezelles (la Spilette, la Haissette) et Lahamaide, 9 actes AGATHA remontent des fileurs Hardy–Taverne et des Delabre–Cornil jusqu'au doyen nonagénaire Jean-Baptiste Cornil (v. 1725–1815, 90 ans).",
-      "body": "Dans le Pays des Collines, au cœur du Hainaut belge, neuf actes des Archives de l’État retracent ta lignée entre Ellezelles et Lahamaide sur plus d’un siècle et demi.\nAu hameau de la Spilette, à Ellezelles, trois générations se transmettent le filage du lin : Nicolas Hardy (né vers 1782) et son épouse Éléonore Taverne, leur fille Marie Augustine Hardy (née le 11 mai 1806), puis leur petite-fille Adèle Hardy, venue au monde le 25 mai 1834 dans la maison de son grand-père.\nAux XVIIIᵉ et XIXᵉ siècles, les fileurs et fileuses du Hainaut travaillaient à la maison, au rouet, souvent en hiver ou à la veillée : ils étiraient et tordaient la fibre de lin préparée pour en tirer un fil fin et solide, vendu ensuite aux tisserands des villages voisins qui en faisaient des toiles et du linge. Métier rural modeste, exercé surtout par des femmes — épouses et filles de journaliers ou de petits cultivateurs —, le filage était payé à la pièce et peu rémunéré, mais il restait indispensable pour faire tenir le budget familial en complément des champs. Au fil du XIXᵉ siècle, l’arrivée des filatures mécaniques vint peu à peu fragiliser ce savoir-faire domestique.\nLe 3 janvier 1856, Adèle épouse le journalier Vénérand Delabre (1821–1893). Il est veuf de Joséphine Buidin, morte le 10 juin 1853. Fils du journalier Charles François Delabre (vers 1781–1843) et de la fileuse Jeanne Catherine Cornil (disparue le 5 janvier 1848), il fonde avec Adèle un foyer d’où naît ta grand-mère Hortense Delabre, le 26 janvier 1871.\nEn remontant les registres, la lignée mène au hameau de la Haissette et au village voisin de Lahamaide. Côté Delabre, le cultivateur Nicolas François Delabre (vers 1734–1802) — né à Lahamaide et parfois orthographié « le Labre » — épouse la fileuse de lin Élisabeth Lagneau (vers 1741–1809).\nCôté Cornil apparaît le doyen daté de tout ton arbre : l’ouvrier de bois Jean-Baptiste Cornil (vers 1725–1815). Né à Ellezelles 221 ans avant ta naissance, il atteint l’âge de quatre-vingt-dix ans. Il avait épousé la fileuse Jeanne Catherine Carlier. Lorsqu’elle s’éteint à la Haissette le 6 mai 1815, sept mois avant son mari, c’est son gendre Charles François Delabre qui déclare son décès.",
+      "body": "Dans le Pays des Collines, au cœur du Hainaut belge, neuf actes des Archives de l’État retracent ta lignée entre Ellezelles et Lahamaide sur plus d’un siècle et demi.\nAu hameau de la Spilette, à Ellezelles, trois générations se transmettent le filage du lin : Nicolas Hardy (né vers 1782) et son épouse Éléonore Taverne, leur fille Marie Augustine Hardy (née le 11 mai 1806), puis leur petite-fille Adèle Hardy, venue au monde le 25 mai 1834 dans la maison de son grand-père.\nLe 3 janvier 1856, Adèle épouse le journalier Vénérand Delabre (1821–1893). Il est veuf de Joséphine Buidin, morte le 10 juin 1853. Fils du journalier Charles François Delabre (vers 1781–1843) et de la fileuse Jeanne Catherine Cornil (disparue le 5 janvier 1848), il fonde avec Adèle un foyer d’où naît ta grand-mère Hortense Delabre, le 26 janvier 1871.\nEn remontant les registres, la lignée mène au hameau de la Haissette et au village voisin de Lahamaide. Côté Delabre, le cultivateur Nicolas François Delabre (vers 1734–1802) — né à Lahamaide et parfois orthographié « le Labre » — épouse la fileuse de lin Élisabeth Lagneau (vers 1741–1809).\nCôté Cornil apparaît le doyen daté de tout ton arbre : l’ouvrier de bois Jean-Baptiste Cornil (vers 1725–1815). Né à Ellezelles 221 ans avant ta naissance, il atteint l’âge de quatre-vingt-dix ans. Il avait épousé la fileuse Jeanne Catherine Carlier. Lorsqu’elle s’éteint à la Haissette le 6 mai 1815, sept mois avant son mari, c’est son gendre Charles François Delabre qui déclare son décès.",
       "archive_ref": "AGATHA (Ellezelles) : 1383366/0_0111 (1802), 0_0344 (1806), 0_0589 (1809), 0_1004 & 0_1014 (1815), 1383367/0_0290 (1821), 1383368/0_0637 (1834), 1383370/0_0769–0770 (mariage 03/01/1856), 1383378/0_0109 (1871)",
       "person_ids": [
         "hortense-delabre",
@@ -3654,7 +3744,30 @@
         "kind": "scene",
         "alt": "Pays des Collines à Ellezelles dans le Hainaut belge, berceau des Delabre, Cornil et Hardy",
         "caption": "Ellezelles & Lahamaide (Hainaut) — Fileurs de lin et doyen nonagénaire Jean-Baptiste Cornil (v. 1725)."
-      }
+      },
+      "callouts": [
+        {
+          "after_para": 1,
+          "kind": "context",
+          "eyebrow": "Concrètement à l'époque",
+          "title": "Les fileurs de lin du Hainaut",
+          "text": "Aux XVIIIe et XIXe siècles, les fileurs et fileuses travaillaient à la maison, au rouet, en hiver ou à la veillée : ils étiraient la fibre de lin en un fil fin vendu aux tisserands des villages voisins. Payé à la pièce, ce savoir-faire surtout féminin complétait indispensablement le budget familial, avant d'être peu à peu fragilisé par les filatures mécaniques."
+        },
+        {
+          "after_para": 2,
+          "kind": "context",
+          "eyebrow": "Le fil de l'Histoire",
+          "title": "Pourquoi Hortense quitte-t-elle Ellezelles ?",
+          "text": "Vers 1890, la crise du lin pousse des milliers de jeunes Wallonnes à partir « en place » comme domestiques de ferme ou de maison autour de Paris, où les salaires sont meilleurs. C'est ce voyage courageux qui amène ta grand-mère Hortense à Jouy-le-Moutier, où elle rencontre Louis Désiré Moreau — unissant tes branches belge et française !"
+        },
+        {
+          "after_para": 4,
+          "kind": "context",
+          "eyebrow": "Clin d'œil d'archive",
+          "title": "90 ans en 1815 : un prodige — et quatre drapeaux sans bouger !",
+          "text": "Ouvrier de bois (artisan forestier des collines du Hainaut), Jean-Baptiste Cornil vit 90 ans quand l'espérance de vie tournait autour de 35 ans : né sous Louis XV, il entend presque l'écho de Waterloo à 50 km de chez lui, six mois avant sa mort ! Et comme la Belgique indépendante ne naît qu'en 1830, tes aïeux d'Ellezelles ont vécu sous quatre drapeaux sans quitter leur village : Pays-Bas autrichiens, Empire français (département de Jemmapes, 1795–1814), Pays-Bas, puis Belgique."
+        }
+      ]
     },
     {
       "id": "charles-pincebourde-1809",
@@ -3663,7 +3776,7 @@
       "branch": "val-doise-aisne",
       "title": "Charles François Mellon Pincebourde, disparu en 1809",
       "poster_summary": "Vigneron à Cergy puis domicilié à Pontoise, il disparaît le 13 novembre 1809. Son fils doit en faire la déclaration sous serment pour pouvoir se marier à Éragny en octobre 1810.",
-      "body": "Le 25 octobre 1810, à la mairie d’Éragny, le jeune vigneron Michel Mellon Pincebourde se prépare à épouser Marie Thérèse Delaisse. Pour ce mariage, ton ancêtre de la 6ᵉ génération se heurte toutefois à un obstacle juridique.\nSa mère, Geneviève Simon, est déjà décédée, et son père reste introuvable. Ce vigneron originaire de Cergy, Charles François Mellon Pincebourde, vivait en dernier lieu à Pontoise avant de disparaître sans laisser de nouvelles le 13 novembre 1809. Sans son consentement, l’union ne peut être célébrée : la famille doit donc faire consigner officiellement sa disparition sous serment dans l’acte de mariage.\nSous le Code civil de 1804, un homme devait obtenir le consentement de ses parents jusqu’à vingt-cinq ans, et même au-delà — Michel a alors vingt-six ans — il restait tenu de recueillir officiellement leur avis, ou de présenter leur acte de décès s’ils n’étaient plus en vie. Son père ayant disparu sans qu’aucun décès puisse être établi, le maire ne disposait ni de son avis ni d’un acte de décès : la loi ne l’autorisait donc à célébrer l’union qu’après cette déclaration sous serment.",
+      "body": "Le 25 octobre 1810, à la mairie d’Éragny, le jeune vigneron Michel Mellon Pincebourde se prépare à épouser Marie Thérèse Delaisse. Pour ce mariage, ton ancêtre de la 6ᵉ génération se heurte toutefois à un obstacle juridique.\nSa mère, Geneviève Simon, est déjà décédée, et son père reste introuvable. Ce vigneron originaire de Cergy, Charles François Mellon Pincebourde, vivait en dernier lieu à Pontoise avant de disparaître sans laisser de nouvelles le 13 novembre 1809. Sans son consentement, l’union ne peut être célébrée : la famille doit donc faire consigner officiellement sa disparition sous serment dans l’acte de mariage.",
       "archive_ref": "AD Val-d'Oise, 3 E 64 17, acte n° 58, vue 149/156",
       "person_ids": [
         "charles-francois-mellon-pincebourde",
@@ -3679,7 +3792,16 @@
         "caption": "Acte original du 25 octobre 1810 (Éragny, AD 95) — déclaration sous serment de la disparition de 1809.",
         "scan_src": "media/actes/acte-mariage-pincebourde-delaisse-1810.jpg",
         "scan_label": "Agrandir le fac-similé original (1810)"
-      }
+      },
+      "callouts": [
+        {
+          "after_para": 1,
+          "kind": "context",
+          "eyebrow": "Concrètement à l'époque",
+          "title": "Le consentement parental sous le Code civil (1804)",
+          "text": "Sous le Code civil de 1804, un homme devait obtenir le consentement de ses parents jusqu'à 25 ans, et même au-delà — Michel a alors 26 ans — il restait tenu de recueillir officiellement leur avis ou de présenter leur acte de décès. Son père ayant disparu sans décès établi, le maire ne pouvait célébrer l'union qu'après cette déclaration solennelle sous serment."
+        }
+      ]
     },
     {
       "id": "double-mariage-1805",
@@ -3704,7 +3826,18 @@
         "caption": "Registre d'Éragny, 8 pluviôse an XIII (28 janvier 1805) — le double mariage Moreau × Valleran.",
         "scan_src": "media/actes/acte-mariage-moreau-valleran-1805.jpg",
         "scan_label": "Agrandir le fac-similé original (1805)"
-      }
+      },
+      "callouts": [
+        {
+          "after_para": 0,
+          "kind": "riddle",
+          "eyebrow": "Clin d'œil · Calendrier républicain",
+          "title": "Et si tu étais née sous la Révolution ?",
+          "question": "Entre 1793 et 1805, la République remplace nos mois par des noms inspirés des saisons : vendémiaire (vendanges), pluviôse (pluie), thermidor (chaleur), fructidor (fruits). Et ton 31 décembre, sais-tu quel jour ce serait ?",
+          "summary_label": "Voir la réponse →",
+          "answer": "Tu serais née un 10 nivôse — le mois de la neige ! Et à la place des semaines de sept jours, on vivait au rythme de « décades » de dix jours."
+        }
+      ]
     },
     {
       "id": "temple-decadaire-cergy-1799",
@@ -3730,7 +3863,25 @@
         "caption": "Coteaux vignerons de l'Oise — Jean-Louis Petit & Marie-Jeanne Naftel au Temple décadaire de Cergy (1799).",
         "scan_src": "media/actes/acte-mariage-moreau-trou-1856.jpg",
         "scan_label": "Acte de mariage Moreau × Trou (1856 · AD Val-d'Oise)"
-      }
+      },
+      "callouts": [
+        {
+          "after_para": 0,
+          "kind": "context",
+          "eyebrow": "Concrètement à l'époque",
+          "title": "Une loi très brève (1798–1800)",
+          "text": "Pour remplacer le dimanche chrétien, le Directoire réquisitionne l'ancienne église de Cergy, transformée en « Temple décadaire » : tous les couples du canton devaient venir s'y marier ensemble le 10e jour (le décadi). Très impopulaire, cette règle n'a duré que deux ans avant d'être supprimée par Bonaparte dès 1800."
+        },
+        {
+          "after_para": 2,
+          "kind": "riddle",
+          "eyebrow": "Petite devinette",
+          "title": "Du vin à Cergy et Éragny ?",
+          "question": "À ton avis, quelle était la plus grande région viticole de France sous Louis XVI ? Bordeaux ? La Bourgogne ?",
+          "summary_label": "Voir la réponse →",
+          "answer": "L'Île-de-France ! Au XVIIIe siècle, les coteaux d'Éragny, Cergy et Jouy-le-Moutier étaient couverts de vignes qui alimentaient Paris par l'Oise et la Seine. Après 1830, le chemin de fer (qui fit venir les vins du Midi) puis le phylloxéra firent disparaître ces vignes : voilà pourquoi tes ancêtres passent de vignerons à cultivateurs dans les actes !"
+        }
+      ]
     },
     {
       "id": "double-mariage-1796",
@@ -3755,7 +3906,23 @@
         "caption": "Registres d'Éragny (XVIIIe siècle, AD 95) — les mêmes familles vigneronnes unies en miroir le 11 octobre 1796.",
         "scan_src": "media/actes/acte-inhumation-leroux-1788.jpg",
         "scan_label": "Agrandir le registre paroissial d'Éragny (1788)"
-      }
+      },
+      "callouts": [
+        {
+          "after_para": 2,
+          "kind": "context",
+          "eyebrow": "Concrètement à l'époque",
+          "title": "Pourquoi deux noces le même jour ?",
+          "text": "Dans les villages vignerons, marier frère et sœur de deux familles voisines le même jour était une coutume très maline : on mutualisait les frais de la fête et, surtout, on évitait de morceler les bonnes parcelles de vignes entre générations."
+        },
+        {
+          "after_para": 3,
+          "kind": "context",
+          "eyebrow": "Clin d'œil d'archive",
+          "title": "Savoir signer avant Jules Ferry",
+          "text": "Avant l'école publique obligatoire (1881), ne pas savoir signer était très courant. En 1796, Jean François Trou ne signe pas encore alors que sa jeune épouse Marie Marguerite (17 ans) signe déjà d'une main assurée ! Qu'il ait appris à tracer « J. F. TROU » entre ses 27 et ses 60 ans raconte une belle fierté personnelle."
+        }
+      ]
     },
     {
       "id": "marie-therese-delaisse",
@@ -3780,7 +3947,16 @@
         "caption": "Éragny, 17 octobre 1811 (AD 95) — naissance de Marie Thérèse Pincebourde, fille de l'orpheline de Pontoise.",
         "scan_src": "media/actes/acte-naissance-pincebourde-1811.jpg",
         "scan_label": "Agrandir le fac-similé original (1811)"
-      }
+      },
+      "callouts": [
+        {
+          "after_para": 1,
+          "kind": "context",
+          "eyebrow": "Concrètement à l'époque",
+          "title": "Recueillir une orpheline sans loi d'adoption",
+          "text": "Sous l'Ancien Régime, l'adoption légale d'un enfant mineur n'existait quasiment pas. Quand Joseph Fresneau et Marie Nicolle Jourdain recueillent Marie Thérèse de l'autre côté de l'Oise et l'élèvent comme leur propre fille, c'est un véritable pacte de cœur et de solidarité villageoise."
+        }
+      ]
     },
     {
       "id": "cahiers-doleances-1789",
@@ -3789,7 +3965,7 @@
       "branch": "val-doise-aisne",
       "title": "Février 1789 : deux aïeux signent les Cahiers de doléances",
       "poster_summary": "Le 23 février 1789 à Pontoise, le maître tailleur Louis Delaisse (rue de la Savatterie) signe le cahier de sa corporation ; le 25 février à Éragny, le vigneron Germain Valleran signe celui de sa paroisse pour le vote par tête aux États généraux.",
-      "body": "À la veille de la Révolution française, deux de tes ancêtres de la 7ᵉ génération prennent la plume à quarante-huit heures d’intervalle, de part et d’autre de l’Oise.\nLe lundi 23 février 1789, à Pontoise, le maître tailleur d’habits Louis Delaisse, domicilié rue de la Savatterie, se réunit avec quatorze confrères de la Communauté des Maîtres Tailleurs. Il signe de sa main « Louis Delaisse » au bas d’un cahier ambitieux : les artisans y réclament un impôt territorial unique, la suppression des aides et des gabelles, la liberté du commerce intérieur et une réforme de la justice. Les aides étaient des taxes indirectes qui pesaient sur le vin et les produits du quotidien ; quant à la gabelle, c’était l’impôt le plus détesté du royaume, prélevé sur le sel pourtant indispensable pour conserver les aliments.\nDeux jours plus tard, le mercredi des Cendres 25 février 1789, les habitants d’Éragny-sur-Oise se rassemblent devant la porte de l’église. Le vigneron Germain Valleran, veuf de Marie Jeanne Leroux depuis cinq mois, signe le cahier de sa paroisse aux côtés du curé Sigongne. Durement éprouvée par la grêle du 13 juillet 1788 et les gelées d’hiver, la paroisse demande que le Tiers-État vote « par tête et non par corps » aux États généraux. Avec le vote par corps (par ordre), la noblesse, le clergé et le Tiers-État ne disposaient chacun que d’une seule voix — si bien que les deux ordres privilégiés l’emportaient toujours à deux contre un. Réclamer le vote par tête (une voix par député), c’était demander que le Tiers-État, qui représentait l’immense majorité du pays, puisse enfin peser.",
+      "body": "À la veille de la Révolution française, deux de tes ancêtres de la 7e génération prennent la plume à quarante-huit heures d’intervalle, de part et d’autre de l’Oise.\nLe lundi 23 février 1789, à Pontoise, le maître tailleur d’habits Louis Delaisse, domicilié rue de la Savatterie, se réunit avec quatorze confrères de la Communauté des Maîtres Tailleurs, chez le syndic Philippe Guinet. Il signe de sa main « Louis Delaisse » au bas d’un cahier ambitieux : les artisans y réclament un impôt territorial unique, la suppression des aides et des gabelles, la liberté du commerce intérieur et une réforme de la justice.\nDeux jours plus tard, le mercredi des Cendres 25 février 1789, les habitants de la paroisse d’Éragny-sur-Oise (100 feux, bailliage de Pontoise) se rassemblent devant la porte de l’église. Le vigneron Germain Valleran, veuf de Marie Jeanne Leroux depuis cinq mois, signe le cahier aux côtés du curé Sigongne. Durement éprouvée par la grêle du 13 juillet 1788 et les gelées d’hiver, la paroisse demande que le Tiers-État vote « par tête et non par corps » aux États généraux.",
       "archive_ref": "Ernest Mallet (1909), Bailliage de Pontoise en 1789, p. 177–178 & p. 278–284",
       "person_ids": [
         "germain-valleran",
@@ -3806,7 +3982,24 @@
         "caption": "Cahier de doléances d'Éragny (25 février 1789, signature Germain Valleran) — Ernest Mallet, 1909, p. 284.",
         "scan_src": "scans/mallet-1909-p178-pontoise-cahier-tailleurs-louis-delaisse-1789.jpg",
         "scan_label": "Voir aussi : Cahier des Maîtres Tailleurs de Pontoise (Louis Delaisse, 23 fév. 1789)"
-      }
+      },
+      "short_era": "Fév. 1789",
+      "callouts": [
+        {
+          "after_para": 1,
+          "kind": "context",
+          "eyebrow": "Concrètement à l'époque",
+          "title": "Maître tailleur, corporation et syndic en 1789",
+          "text": "Avant la Révolution, on n'ouvrait pas boutique librement : chaque métier urbain formait une corporation dirigée par un syndic élu. Pour devenir « Maître » tailleur d'habits, Louis Delaisse avait passé l'apprentissage, le compagnonnage et présenté un « chef-d'œuvre » devant ses pairs. Ces corporations seront abolies deux ans plus tard, en 1791."
+        },
+        {
+          "after_para": 2,
+          "kind": "context",
+          "eyebrow": "Concrètement à l'époque",
+          "title": "Aides, gabelle, « vote par tête » et paroisse de 100 feux",
+          "text": "Les aides taxaient le vin et les produits du quotidien ; la gabelle, impôt le plus détesté du royaume, frappait le sel indispensable pour conserver les aliments. Quant au « vote par tête » (une voix par député), il évitait que la noblesse et le clergé l'emportent toujours à deux ordres contre un. Et une paroisse de « 100 feux » (100 cheminées) représentait un petit village vigneron d'environ 450 habitants où tout le monde se connaissait !"
+        }
+      ]
     }
   ],
   "film": {
@@ -3857,7 +4050,7 @@
         "delta": "–21 à –23 ans",
         "place": "Nièvre · Gén. II → III",
         "branch": "oran-tlemcen",
-        "time_sec": 11.8,
+        "time_sec": 12.6,
         "time_label": "0:12",
         "summary": "Élie Serfati, rectifieur, et Djohar Bentata accueillent Léon (1923, av. des Marronniers) puis ta mère Louise (1925, av. des Pruniers).",
         "scene_thumb": "previews/film-frames/02-varennes-1925.jpg"
