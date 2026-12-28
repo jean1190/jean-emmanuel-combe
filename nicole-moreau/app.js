@@ -7,10 +7,23 @@
 (function () {
   "use strict";
 
-  const WORLD_W = 2680;
-  const WORLD_H = 4720;
   const ROMAN_GEN = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII" };
   const ROMAN_STORY = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX" };
+  const LINEAGE_ENTRY_POINTS = {
+    all: "nicole-moreau",
+    "val-doise-aisne": "louis-desire-moreau",
+    "belgique-hainaut": "hortense-delabre",
+    "oran-tlemcen": "louise-serfati",
+  };
+  const OVERVIEW_GEN_META = [
+    { gen: 1, title: "Gén.\u00a0I · Nicole", era: "1946" },
+    { gen: 2, title: "Gén.\u00a0II · Parents", era: "1913\u20131925" },
+    { gen: 3, title: "Gén.\u00a0III · Grands\u2011parents", era: "1862\u20131885" },
+    { gen: 4, title: "Gén.\u00a0IV · Arrière\u2011GP", era: "1821\u20131862" },
+    { gen: 5, title: "Gén.\u00a0V · 5ᵉ gén.", era: "v.\u00a01781\u20131811" },
+    { gen: 6, title: "Gén.\u00a0VI · Doyen 1725", era: "v.\u00a01725\u20131784" },
+    { gen: 7, title: "Gén.\u00a0VII · Fin XVIIᵉ", era: "v.\u00a01695\u20131760" },
+  ];
 
   // Complete, natural editorial summaries (each with a conjugated verb, never repeating titles)
   const STORY_HOOKS = {
@@ -223,86 +236,6 @@
     },
   };
 
-  // G1..G3 framed tightly on y=72..656 (all 7 cards Sosa 1..7 + headers visible whole, zero top/bottom/right clipping!)
-  // G4 starts at x=1320 so it sits cleanly off-canvas on initial desktop/tablet load until panned or clicked.
-  const NODE_POS = {
-    "nicole-moreau": { x: 28, y: 244, w: 304, h: 242 },
-    "jean-andre-louis-moreau": { x: 420, y: 148, w: 312, h: 136 },
-    "louise-serfati": { x: 420, y: 446, w: 312, h: 136 },
-
-    "louis-desire-moreau": { x: 820, y: 74, w: 316, h: 136 },
-    "hortense-delabre": { x: 820, y: 222, w: 316, h: 136 },
-    "elie-serfati": { x: 820, y: 372, w: 316, h: 136 },
-    "djohar-bentata": { x: 820, y: 520, w: 316, h: 136 },
-
-    "louis-moreau-1835": { x: 1320, y: 74, w: 296, h: 146 },
-    "marie-zoe-trou": { x: 1320, y: 236, w: 296, h: 146 },
-    "venerand-delabre": { x: 1320, y: 406, w: 296, h: 146 },
-    "adele-hardy": { x: 1320, y: 568, w: 296, h: 146 },
-    "abraham-serfati": { x: 1320, y: 748, w: 296, h: 142 },
-    "messaouda-consani": { x: 1320, y: 904, w: 296, h: 142 },
-    "judas-bentata": { x: 1320, y: 1076, w: 296, h: 142 },
-    "ricca-cohen": { x: 1320, y: 1232, w: 296, h: 142 },
-
-    "antoine-hubert-moreau": { x: 1666, y: 74, w: 292, h: 150 },
-    "marie-therese-pincebourde": { x: 1666, y: 242, w: 292, h: 154 },
-    "jean-francois-trou-1797": { x: 1666, y: 422, w: 292, h: 146 },
-    "marie-jeanne-petit": { x: 1666, y: 584, w: 292, h: 146 },
-    "charles-francois-delabre": { x: 1666, y: 756, w: 292, h: 148 },
-    "jeanne-catherine-cornil": { x: 1666, y: 920, w: 292, h: 148 },
-    "marie-augustine-hardy": { x: 1666, y: 1094, w: 292, h: 152 },
-
-    "louis-moreau-1781": { x: 2006, y: 74, w: 292, h: 152 },
-    "honorine-valleran": { x: 2006, y: 244, w: 292, h: 152 },
-    "michel-mellon-pincebourde": { x: 2006, y: 680, w: 292, h: 160 },
-    "marie-therese-delaisse": { x: 2006, y: 950, w: 292, h: 160 },
-    "jean-francois-trou-1769": { x: 2006, y: 1460, w: 292, h: 152 },
-    "marie-marguerite-davion": { x: 2006, y: 1800, w: 292, h: 152 },
-    "jean-louis-petit": { x: 2006, y: 2140, w: 292, h: 152 },
-    "marie-jeanne-naftel": { x: 2006, y: 2480, w: 292, h: 152 },
-    "nicolas-francois-delabre": { x: 2006, y: 2840, w: 292, h: 152 },
-    "elisabeth-lagneau": { x: 2006, y: 3180, w: 292, h: 152 },
-    "jean-baptiste-cornil": { x: 2006, y: 3520, w: 292, h: 152 },
-    "jeanne-catherine-carlier": { x: 2006, y: 3860, w: 292, h: 152 },
-    "nicolas-hardy": { x: 2006, y: 4120, w: 292, h: 152 },
-    "eleonore-taverne": { x: 2006, y: 4300, w: 292, h: 152 },
-
-    "christophe-moreau": { x: 2344, y: 74, w: 312, h: 142 },
-    "marie-anne-crosnier": { x: 2344, y: 230, w: 312, h: 142 },
-    "germain-valleran": { x: 2344, y: 392, w: 312, h: 142 },
-    "marie-jeanne-leroux": { x: 2344, y: 548, w: 312, h: 142 },
-    "charles-francois-mellon-pincebourde": { x: 2344, y: 714, w: 312, h: 154 },
-    "genevieve-simon": { x: 2344, y: 884, w: 312, h: 142 },
-    "louis-delaisse": { x: 2344, y: 1046, w: 312, h: 142 },
-    "marie-louise-lastier": { x: 2344, y: 1202, w: 312, h: 142 },
-    "pierre-trou": { x: 2344, y: 1384, w: 312, h: 142 },
-    "genevieve-mathiere": { x: 2344, y: 1540, w: 312, h: 142 },
-    "philippe-davion": { x: 2344, y: 1724, w: 312, h: 142 },
-    "marie-marguerite-genevieve-maillot": { x: 2344, y: 1880, w: 312, h: 154 },
-    "jean-petit": { x: 2344, y: 2064, w: 312, h: 142 },
-    "marie-jeanne-allain": { x: 2344, y: 2220, w: 312, h: 142 },
-    "philippe-naftel": { x: 2344, y: 2404, w: 312, h: 142 },
-    "marie-marthe-robert": { x: 2344, y: 2560, w: 312, h: 142 },
-    "pierre-delabre": { x: 2344, y: 2764, w: 312, h: 142 },
-    "marie-francoise-donfour": { x: 2344, y: 2920, w: 312, h: 142 },
-    "philippe-lagneau": { x: 2344, y: 3104, w: 312, h: 142 },
-    "marie-anne-hanselin": { x: 2344, y: 3260, w: 312, h: 142 },
-    "jean-baptiste-cornil-pere": { x: 2344, y: 3444, w: 312, h: 142 },
-    "marie-joseph-mansart": { x: 2344, y: 3600, w: 312, h: 142 },
-    "alexis-carlier": { x: 2344, y: 3784, w: 312, h: 142 },
-    "marie-francoise-homnoi": { x: 2344, y: 3940, w: 312, h: 142 },
-  };
-
-  const GEN_COLUMNS = [
-    { gen: 1, x: 28, w: 304, bandX: 0, bandW: 376, title: "Gén. I · Nicole", era: "1946" },
-    { gen: 2, x: 420, w: 312, bandX: 376, bandW: 400, title: "Gén. II · Tes parents", era: "1913\u20131925" },
-    { gen: 3, x: 820, w: 316, bandX: 776, bandW: 444, title: "Gén. III · Grands\u2011parents", era: "1862\u20131885" },
-    { gen: 4, x: 1320, w: 296, bandX: 1220, bandW: 422, title: "Gén. IV · Arrière\u2011grands\u2011parents", era: "1821\u20131862" },
-    { gen: 5, x: 1666, w: 292, bandX: 1642, bandW: 340, title: "Gén. V · 5ᵉ génération", era: "vers 1781\u20131811" },
-    { gen: 6, x: 2006, w: 292, bandX: 1982, bandW: 340, title: "Gén. VI · Doyen vers 1725", era: "vers 1725\u20131784" },
-    { gen: 7, x: 2344, w: 312, bandX: 2322, bandW: 358, title: "Gén. VII · Fin XVIIᵉ et XVIIIᵉ", era: "vers 1695\u20131760" },
-  ];
-
   const POSTER_SHEETS = [
     { id: "page-01", page: 1, code: "Page de garde", title: "Page de titre et plan d’assemblage", src: "previews/pdf-pages/page-01.png?v=20261227c", desc: "Dédicace des 80 ans, plan miniature A1–C4, légende des quatre terres et guide en 3 étapes." },
     { id: "page-02", page: 2, code: "Planche A1", title: "Planche A1 — Titre et Jean Moreau", src: "previews/pdf-pages/page-02.png?v=20261227c", desc: "Cartouche patrimonial NM et ton père Jean André Louis Moreau." },
@@ -361,16 +294,21 @@
 
   let carteInitialized = false;
   let carteInitPromise = null;
+  let treeMode = "step"; // "step" (default) | "overview"
+  let stepFocusId = "nicole-moreau";
+  let overviewSelectedId = "nicole-moreau";
+  let overviewLayout = null;
+  let ancestorCountMap = new Map();
   let activeBranch = "all";
   let treeQuery = "";
-  let explorerGen = 1; // 1..7 or 0 for all
-  let explorerBranch = "all";
-  let explorerQuery = "";
+  let searchHighlightIndex = -1;
   let registreQuery = "";
   let registreCertFilter = "all";
   let activeStoryIndex = 0;
   let currentCarouselIndex = 0;
   let isTreeFullscreen = false;
+  let stepResizeObserver = null;
+  let lastStepLayoutMode = "";
 
   let scale = 1.0;
   let tx = 20;
@@ -570,6 +508,20 @@
         childrenByParent.get(pid).push(p);
       }
     }
+
+    ancestorCountMap = new Map();
+    const countAnc = (pid) => {
+      if (ancestorCountMap.has(pid)) return ancestorCountMap.get(pid);
+      const p = personsById.get(pid);
+      if (!p) return 0;
+      let n = 0;
+      for (const parId of [p.father_id, p.mother_id]) {
+        if (parId && personsById.has(parId)) n += 1 + countAnc(parId);
+      }
+      ancestorCountMap.set(pid, n);
+      return n;
+    };
+    for (const p of data.persons) countAnc(p.id);
   }
 
   // ==================== FILM + HORIZONTAL CHAPTER RAIL + CHAPTERS MODAL ====================
@@ -1239,24 +1191,646 @@
     $("#story-dialog-body").scrollTop = 0;
   }
 
-  // ==================== DESKTOP INTERACTIVE TREE CANVAS ====================
+  // ==================== CHAPTER IV : PEDIGREE HELPERS & STEP-BY-STEP TREE ====================
 
-  function syncCanvasCardVisibility() {
-    const stage = $("#tree-stage");
-    if (!stage || stage.clientWidth === 0) return;
-    const sw = stage.clientWidth;
-    const sh = stage.clientHeight || 550;
-    for (const card of $$(".tree-card")) {
-      const box = NODE_POS[card.dataset.personId];
-      if (!box) continue;
-      const sx1 = tx + box.x * scale;
-      const sy1 = ty + box.y * scale;
-      const sx2 = sx1 + box.w * scale;
-      const sy2 = sy1 + box.h * scale;
-      const isOutside = sx2 <= 4 || sx1 >= sw - 4 || sy2 <= 4 || sy1 >= sh - 4;
-      card.style.visibility = isOutside ? "hidden" : "visible";
-      card.tabIndex = isOutside ? -1 : 0;
+  function getDirectPerson(id) {
+    if (!id) return null;
+    const p = personsById.get(id);
+    return p && p.sosa ? p : null;
+  }
+
+  function getAncestorCount(personId) {
+    return ancestorCountMap.get(personId) || 0;
+  }
+
+  function getPathFromNicole(personId) {
+    const chain = [];
+    let cur = getDirectPerson(personId);
+    const seen = new Set();
+    while (cur && !seen.has(cur.id)) {
+      seen.add(cur.id);
+      chain.push(cur);
+      if (cur.id === "nicole-moreau") break;
+      const kids = (childrenByParent.get(cur.id) || []).filter((k) => Boolean(k.sosa));
+      cur = kids[0] || null;
     }
+    return chain.reverse();
+  }
+
+  function extractBirthYear(p) {
+    const src = p.birth_date || p.birth_short || p.dates_compact || "";
+    const approx = /(?:~|v\.|vers)\s*(\d{4})/i.exec(src);
+    if (approx) return `vers\u00a0${approx[1]}`;
+    const m = /\b(1[6-9]\d{2})\b/.exec(src);
+    return m ? m[1] : "";
+  }
+
+  function formatCardDates(p) {
+    if (p.id === "nicole-moreau") return "31\u00a0décembre\u00a01946";
+    const birthClean = p.birth_date ? cleanDisplayText(p.birth_date) : "";
+    const deathClean = p.death_date ? cleanDisplayText(p.death_date) : "";
+    if (birthClean) {
+      return deathClean ? `${birthClean} – ${deathClean}` : birthClean;
+    }
+    return cleanDisplayText(p.dates_compact);
+  }
+
+  function formatCompactLifespan(p) {
+    if (p.id === "nicole-moreau") return "31\u00a0décembre\u00a01946";
+    const src = cleanDisplayText(p.dates_compact || "");
+    if (src) return src;
+    return formatCardDates(p);
+  }
+
+  function getStepLayoutMode() {
+    const w = window.innerWidth;
+    if (w >= 1024) return "landscape";
+    if (w >= 681) return "portrait-tablet";
+    return "portrait-mobile";
+  }
+
+  function getArchiveLimitNote(parentPerson, role) {
+    if (!parentPerson) return "Limite des archives connues";
+    if (parentPerson.branch === "oran-tlemcen" && parentPerson.generation >= 4) {
+      return "Archives d’Oran et Tlemcen · avant 1850";
+    }
+    if (parentPerson.id === "adele-hardy" && role === "father") {
+      return "Père non mentionné à l’acte de 1834";
+    }
+    if (parentPerson.generation >= 7) {
+      return "Fin du XVIIᵉ\u00a0siècle · limite des registres";
+    }
+    if (parentPerson.branch === "belgique-hainaut" && parentPerson.generation >= 6) {
+      return "Registres paroissiaux du Hainaut · fin XVIIᵉ";
+    }
+    return "Limite des archives connues";
+  }
+
+  function syncBranchPills() {
+    const activeKey =
+      treeMode === "step"
+        ? stepFocusId === "nicole-moreau"
+          ? "all"
+          : (getDirectPerson(stepFocusId)?.branch || "all")
+        : activeBranch;
+    for (const pill of $$("#tree-shell .tree-branch-filters .filter-pill")) {
+      const isAct = pill.dataset.branch === activeKey;
+      pill.classList.toggle("is-active", isAct);
+      pill.setAttribute("aria-pressed", String(isAct));
+    }
+  }
+
+  function renderStepBreadcrumb() {
+    const list = $("#step-breadcrumb-list");
+    const resetBtn = $("#btn-step-reset-nicole");
+    if (!list) return;
+    list.innerHTML = "";
+
+    const path = getPathFromNicole(stepFocusId);
+    const isAtNicole = stepFocusId === "nicole-moreau";
+    if (resetBtn) resetBtn.hidden = isAtNicole;
+
+    path.forEach((p, idx) => {
+      const li = el("li", { class: "step-crumb-item" });
+      const yr = extractBirthYear(p);
+      const label = yr ? `${p.full_name} (${yr})` : p.full_name;
+      const isLast = idx === path.length - 1;
+
+      if (idx > 0) {
+        li.appendChild(el("span", { class: "step-crumb-sep", "aria-hidden": "true" }, "›"));
+      }
+      if (isLast) {
+        li.appendChild(el("span", { class: "step-crumb-current", "aria-current": "page" }, label));
+      } else {
+        const btn = el("button", { type: "button", class: "step-crumb-btn", "data-crumb-id": p.id }, label);
+        btn.addEventListener("click", () => setStepFocus(p.id));
+        li.appendChild(btn);
+      }
+      list.appendChild(li);
+    });
+
+    const nav = list.parentElement;
+    if (nav) {
+      requestAnimationFrame(() => {
+        nav.scrollLeft = nav.scrollWidth;
+      });
+    }
+  }
+
+  function buildStepCard(person, { tier, slotId, roleRelative, focalIsNicole }) {
+    const b = branchesById.get(person.branch) || { color: "#8c6936", border: "#c4b59a", tint: "#faf5e8" };
+    const isHero = person.id === "nicole-moreau";
+    const ancCount = getAncestorCount(person.id);
+    const hasParents = Boolean(getDirectPerson(person.father_id) || getDirectPerson(person.mother_id));
+
+    const card = el("article", {
+      class: `step-card is-tier-${tier}${isHero ? " is-hero" : ""}`,
+      "data-step-slot": slotId,
+      "data-person-id": person.id,
+      "data-branch": person.branch,
+      style: `--card-accent:${b.color};--card-border:${b.border};--card-tint:${b.tint};`,
+    });
+
+    card.appendChild(el("span", { class: "step-card-bar", "aria-hidden": "true" }));
+
+    const mainBtn = el("button", {
+      type: "button",
+      class: "step-card-main",
+      "aria-label": `Ouvrir le dossier d’archive de ${person.full_name}`,
+    });
+
+    if (isHero) {
+      const heroWrap = el("span", { class: "step-hero-wrap" });
+      const ring = el("span", { class: "step-portrait-ring" });
+      ring.appendChild(buildNicolePortraitPicture({ lazy: true, className: "step-portrait-img" }));
+      heroWrap.appendChild(ring);
+      const copy = el("span", { class: "step-hero-copy" });
+      copy.appendChild(el("span", { class: "step-hero-tag" }, "Sosa\u00a01 · Point de départ"));
+      copy.appendChild(el("span", { class: "step-card-name is-nicole-name" }, person.full_name));
+      copy.appendChild(el("span", { class: "step-card-dates" }, "31\u00a0décembre\u00a01946 · Villers\u2011Cotterêts"));
+      copy.appendChild(el("span", { class: "step-card-subnote" }, "59\u00a0ancêtres sur 7\u00a0générations"));
+      heroWrap.appendChild(copy);
+      mainBtn.appendChild(heroWrap);
+    } else {
+      const head = el("span", { class: "step-card-head" });
+      const roleWrap = el("span", { class: "step-role-wrap" });
+      if (tier === "focal") {
+        roleWrap.appendChild(
+          el(
+            "span",
+            { class: "step-kin-label" },
+            `Gén.\u00a0${ROMAN_GEN[person.generation] || person.generation} · ${cleanDisplayText(person.relation_short || person.relation_to_nicole)}`
+          )
+        );
+      } else if (focalIsNicole) {
+        roleWrap.appendChild(el("span", { class: "step-kin-label" }, cleanDisplayText(person.relation_short || person.relation_to_nicole)));
+      } else {
+        const isFatherRole = roleRelative === "father" || roleRelative === "gp-ff" || roleRelative === "gp-mf";
+        const roleText = tier === "parent" ? (isFatherRole ? "Son père" : "Sa mère") : (isFatherRole ? "Père" : "Mère");
+        roleWrap.appendChild(el("span", { class: "step-role-pill" }, roleText));
+        roleWrap.appendChild(el("span", { class: "step-kin-label" }, cleanDisplayText(person.relation_short || "")));
+      }
+      head.appendChild(roleWrap);
+      head.appendChild(el("span", { class: "sosa-badge" }, `Sosa\u00a0${person.sosa}`));
+      mainBtn.appendChild(head);
+
+      mainBtn.appendChild(el("span", { class: "step-card-name" }, person.full_name));
+
+      const placeClean = cleanDisplayText(person.place_compact || "");
+      if (tier === "grandparent") {
+        const datesShort = formatCompactLifespan(person);
+        const line = placeClean ? `${datesShort} · ${placeClean}` : datesShort;
+        mainBtn.appendChild(el("span", { class: "step-card-meta-line" }, line));
+      } else {
+        mainBtn.appendChild(el("span", { class: "step-card-dates" }, formatCardDates(person)));
+        if (placeClean) mainBtn.appendChild(el("span", { class: "step-card-place" }, placeClean));
+        const occ = person.occupation_short || person.occupation;
+        if (occ) {
+          const cleanOcc = cleanDisplayText(occ);
+          mainBtn.appendChild(el("span", { class: "step-card-occ" }, cleanOcc.length > 48 ? `${cleanOcc.slice(0, 47)}…` : cleanOcc));
+        }
+        // On portrait 1 -> 2, preview next parents cleanly on parent cards so Nicole sees where each branch leads
+        if (tier === "parent" && lastStepLayoutMode !== "landscape") {
+          const pf = getDirectPerson(person.father_id);
+          const pm = getDirectPerson(person.mother_id);
+          const names = [pf?.short_name || pf?.full_name, pm?.short_name || pm?.full_name].filter(Boolean);
+          if (names.length) {
+            mainBtn.appendChild(el("span", { class: "step-next-preview" }, `Parents\u202f: ${names.join(" & ")}`));
+          }
+        }
+      }
+    }
+
+    mainBtn.addEventListener("click", () => openPersonDialog(person.id));
+    card.appendChild(mainBtn);
+
+    const actions = el("div", { class: "step-card-actions" });
+    const dossierBtn = el(
+      "button",
+      {
+        type: "button",
+        class: "step-btn-dossier",
+        "aria-label": `Dossier d’archive de ${person.full_name}`,
+      },
+      tier === "grandparent" ? "Dossier" : "Dossier d’archive"
+    );
+    dossierBtn.addEventListener("click", () => openPersonDialog(person.id));
+    actions.appendChild(dossierBtn);
+
+    if (tier !== "focal") {
+      if (hasParents && ancCount > 0) {
+        const ascendBtn = el("button", {
+          type: "button",
+          class: "step-btn-ascend",
+          "data-ascend-id": person.id,
+          "aria-label": `Remonter la branche de ${person.full_name} (${ancCount} ancêtre${ancCount > 1 ? "s" : ""} au-delà)`,
+        });
+        const label =
+          tier === "parent" && lastStepLayoutMode === "landscape"
+            ? `Remonter cette branche (${ancCount})\u00a0→`
+            : `Remonter (${ancCount})\u00a0→`;
+        ascendBtn.textContent = label;
+        ascendBtn.addEventListener("click", () => setStepFocus(person.id));
+        actions.appendChild(ascendBtn);
+      } else {
+        actions.appendChild(el("span", { class: "step-leaf-tag" }, "Fin de branche"));
+      }
+    }
+
+    card.appendChild(actions);
+    return card;
+  }
+
+  function buildArchiveLimitCard({ slotId, tier, roleLabel, note, quiet = false }) {
+    const card = el("div", {
+      class: `step-card step-card-limit is-tier-${tier}${quiet ? " is-quiet-slot" : ""}`,
+      "data-step-slot": slotId,
+      "data-limit-slot": "true",
+    });
+    if (!quiet) {
+      if (roleLabel) card.appendChild(el("span", { class: "step-limit-role" }, roleLabel));
+      card.appendChild(el("span", { class: "step-limit-title" }, "Limite des archives connues"));
+      if (note) card.appendChild(el("span", { class: "step-limit-note" }, note));
+    }
+    return card;
+  }
+
+  function drawStepConnectors() {
+    const stage = $("#step-stage");
+    const svg = $("#step-connectors-svg");
+    const grid = $("#step-grid");
+    if (!stage || !svg || !grid || stage.clientWidth === 0) return;
+
+    const stRect = stage.getBoundingClientRect();
+    const w = Math.round(stRect.width);
+    const h = Math.round(stRect.height);
+    if (w <= 0 || h <= 0) return;
+
+    svg.setAttribute("width", String(w));
+    svg.setAttribute("height", String(h));
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    svg.innerHTML = "";
+
+    const ns = "http://www.w3.org/2000/svg";
+    const slotRect = (slotId) => {
+      const node = grid.querySelector(`[data-step-slot="${slotId}"]`);
+      if (!node || node.classList.contains("is-quiet-slot")) return null;
+      const r = node.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return null;
+      return {
+        left: r.left - stRect.left,
+        right: r.right - stRect.left,
+        top: r.top - stRect.top,
+        bottom: r.bottom - stRect.top,
+        cx: r.left - stRect.left + r.width / 2,
+        cy: r.top - stRect.top + r.height / 2,
+        branch: node.dataset.branch || "",
+        isLimit: node.dataset.limitSlot === "true",
+      };
+    };
+
+    const branchStroke = (br, isLimit) => {
+      if (isLimit) return "#bfb29c";
+      const b = branchesById.get(br);
+      return b ? b.color : "#8c6936";
+    };
+
+    const addLine = (d, color, { width = 2.2, dashed = false } = {}) => {
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", color);
+      path.setAttribute("stroke-width", String(width));
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      if (dashed) path.setAttribute("stroke-dasharray", "5 4");
+      svg.appendChild(path);
+    };
+
+    const addDot = (x, y, color, r = 3.6) => {
+      const c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", x.toFixed(1));
+      c.setAttribute("cy", y.toFixed(1));
+      c.setAttribute("r", String(r));
+      c.setAttribute("fill", color);
+      svg.appendChild(c);
+    };
+
+    const mode = grid.dataset.layout || "landscape";
+    const focal = slotRect("focal");
+    const father = slotRect("father");
+    const mother = slotRect("mother");
+    if (!focal) return;
+
+    if (mode === "landscape") {
+      const drawHorizontalBracket = (src, topTarget, botTarget) => {
+        const targets = [topTarget, botTarget].filter(Boolean);
+        if (!targets.length) return;
+        const targetLeft = Math.min(...targets.map((t) => t.left));
+        const midX = (src.right + targetLeft) / 2;
+        const stemColor = src.isLimit ? "#bfb29c" : branchStroke(src.branch, false);
+
+        // Short horizontal stem from source card to spine
+        addLine(`M ${src.right.toFixed(1)} ${src.cy.toFixed(1)} H ${midX.toFixed(1)}`, stemColor, { width: 2.2 });
+        addDot(midX, src.cy, stemColor, 3.6);
+
+        for (const t of targets) {
+          const col = branchStroke(t.branch, t.isLimit);
+          addLine(
+            `M ${midX.toFixed(1)} ${src.cy.toFixed(1)} V ${t.cy.toFixed(1)} H ${t.left.toFixed(1)}`,
+            col,
+            { width: t.isLimit ? 1.6 : 2.2, dashed: t.isLimit }
+          );
+          if (!t.isLimit) addDot(t.left, t.cy, col, 2.8);
+        }
+      };
+
+      drawHorizontalBracket(focal, father, mother);
+      if (father && !father.isLimit) {
+        drawHorizontalBracket(father, slotRect("gp-ff"), slotRect("gp-fm"));
+      }
+      if (mother && !mother.isLimit) {
+        drawHorizontalBracket(mother, slotRect("gp-mf"), slotRect("gp-mm"));
+      }
+    } else if (mode === "portrait-tablet") {
+      const targets = [father, mother].filter(Boolean);
+      if (!targets.length) return;
+      const topTargetY = Math.min(...targets.map((t) => t.top));
+      const midY = (focal.bottom + topTargetY) / 2;
+      const stemColor = branchStroke(focal.branch, false);
+      addLine(`M ${focal.cx.toFixed(1)} ${focal.bottom.toFixed(1)} V ${midY.toFixed(1)}`, stemColor, { width: 2.2 });
+      addDot(focal.cx, midY, stemColor, 3.8);
+      for (const t of targets) {
+        const col = branchStroke(t.branch, t.isLimit);
+        addLine(
+          `M ${focal.cx.toFixed(1)} ${midY.toFixed(1)} H ${t.cx.toFixed(1)} V ${t.top.toFixed(1)}`,
+          col,
+          { width: t.isLimit ? 1.6 : 2.2, dashed: t.isLimit }
+        );
+        if (!t.isLimit) addDot(t.cx, t.top, col, 3);
+      }
+    } else {
+      // Portrait mobile: crisp left-spine orthogonal tree bracket descending from Focal to Father & Mother
+      const targets = [father, mother].filter(Boolean);
+      if (!targets.length) return;
+      const spineX = Math.max(10, Math.min(targets[0].left - 14, focal.left + 14));
+      const stemColor = branchStroke(focal.branch, false);
+      const deepestY = Math.max(...targets.map((t) => t.cy));
+      addLine(`M ${spineX.toFixed(1)} ${focal.bottom.toFixed(1)} V ${deepestY.toFixed(1)}`, stemColor, { width: 2.2 });
+      addDot(spineX, focal.bottom, stemColor, 3.2);
+      for (const t of targets) {
+        const col = branchStroke(t.branch, t.isLimit);
+        addLine(
+          `M ${spineX.toFixed(1)} ${t.cy.toFixed(1)} H ${t.left.toFixed(1)}`,
+          col,
+          { width: t.isLimit ? 1.6 : 2.2, dashed: t.isLimit }
+        );
+        addDot(spineX, t.cy, col, 3.4);
+      }
+    }
+  }
+
+  function renderStepTree() {
+    const grid = $("#step-grid");
+    const stage = $("#step-stage");
+    if (!grid || !stage) return;
+
+    const focal = getDirectPerson(stepFocusId) || getDirectPerson("nicole-moreau");
+    if (!focal) return;
+    stepFocusId = focal.id;
+
+    const layoutMode = getStepLayoutMode();
+    lastStepLayoutMode = layoutMode;
+    grid.dataset.layout = layoutMode;
+    stage.dataset.layout = layoutMode;
+    grid.innerHTML = "";
+
+    const focalIsNicole = focal.id === "nicole-moreau";
+    const father = getDirectPerson(focal.father_id);
+    const mother = getDirectPerson(focal.mother_id);
+    const g = focal.generation;
+
+    renderStepBreadcrumb();
+    syncBranchPills();
+
+    if (layoutMode === "landscape") {
+      // Column headers row (Row 1)
+      const col1Title = focalIsNicole
+        ? "Gén.\u00a0I · Toi (1946)"
+        : `Gén.\u00a0${ROMAN_GEN[g]} · Branche affichée`;
+      const col2Title = focalIsNicole
+        ? "Gén.\u00a0II · Tes parents"
+        : g < 7
+          ? `Gén.\u00a0${ROMAN_GEN[g + 1]} · Ses parents`
+          : "Limite des archives";
+      const col3Title = focalIsNicole
+        ? "Gén.\u00a0III · Tes grands\u2011parents"
+        : g <= 5
+          ? `Gén.\u00a0${ROMAN_GEN[g + 2]} · Ses grands\u2011parents`
+          : "Limite des archives";
+
+      grid.appendChild(el("div", { class: "step-col-hdr is-col-1" }, col1Title));
+      grid.appendChild(el("div", { class: "step-col-hdr is-col-2" }, col2Title));
+      grid.appendChild(el("div", { class: "step-col-hdr is-col-3" }, col3Title));
+
+      // Col 1: Focal
+      grid.appendChild(buildStepCard(focal, { tier: "focal", slotId: "focal", roleRelative: "focal", focalIsNicole }));
+
+      // Col 2: Parents (Father top, Mother bottom)
+      if (father) {
+        grid.appendChild(buildStepCard(father, { tier: "parent", slotId: "father", roleRelative: "father", focalIsNicole }));
+      } else {
+        grid.appendChild(
+          buildArchiveLimitCard({
+            slotId: "father",
+            tier: "parent",
+            roleLabel: focalIsNicole ? "Ton père" : "Son père",
+            note: getArchiveLimitNote(focal, "father"),
+          })
+        );
+      }
+
+      if (mother) {
+        grid.appendChild(buildStepCard(mother, { tier: "parent", slotId: "mother", roleRelative: "mother", focalIsNicole }));
+      } else {
+        grid.appendChild(
+          buildArchiveLimitCard({
+            slotId: "mother",
+            tier: "parent",
+            roleLabel: focalIsNicole ? "Ta mère" : "Sa mère",
+            note: getArchiveLimitNote(focal, "mother"),
+          })
+        );
+      }
+
+      // Col 3: 4 Grandparents aligned strictly across from Father (rows 2-3) & Mother (rows 4-5)
+      const gpSpecs = [
+        { slotId: "gp-ff", parent: father, person: father ? getDirectPerson(father.father_id) : null, role: "father" },
+        { slotId: "gp-fm", parent: father, person: father ? getDirectPerson(father.mother_id) : null, role: "mother" },
+        { slotId: "gp-mf", parent: mother, person: mother ? getDirectPerson(mother.father_id) : null, role: "father" },
+        { slotId: "gp-mm", parent: mother, person: mother ? getDirectPerson(mother.mother_id) : null, role: "mother" },
+      ];
+
+      for (const spec of gpSpecs) {
+        if (spec.person) {
+          grid.appendChild(
+            buildStepCard(spec.person, {
+              tier: "grandparent",
+              slotId: spec.slotId,
+              roleRelative: spec.slotId,
+              focalIsNicole,
+            })
+          );
+        } else if (spec.parent) {
+          grid.appendChild(
+            buildArchiveLimitCard({
+              slotId: spec.slotId,
+              tier: "grandparent",
+              roleLabel: spec.role === "father" ? "Père" : "Mère",
+              note: getArchiveLimitNote(spec.parent, spec.role),
+            })
+          );
+        } else {
+          grid.appendChild(
+            buildArchiveLimitCard({
+              slotId: spec.slotId,
+              tier: "grandparent",
+              quiet: true,
+            })
+          );
+        }
+      }
+    } else {
+      // Portrait 1 -> 2 interactive genealogical view (Tablet Portrait 800x1280 & Mobile 390x844)
+      grid.appendChild(buildStepCard(focal, { tier: "focal", slotId: "focal", roleRelative: "focal", focalIsNicole }));
+
+      const parentsLabel = focalIsNicole
+        ? "Tes parents · Gén.\u00a0II"
+        : g < 7
+          ? `Parents de ${focal.short_name || focal.full_name} · Gén.\u00a0${ROMAN_GEN[g + 1]}`
+          : "Limite des archives connues";
+      grid.appendChild(el("div", { class: "step-portrait-band-label" }, parentsLabel));
+
+      const parentsRow = el("div", { class: "step-portrait-parents" });
+      if (father) {
+        parentsRow.appendChild(buildStepCard(father, { tier: "parent", slotId: "father", roleRelative: "father", focalIsNicole }));
+      } else {
+        parentsRow.appendChild(
+          buildArchiveLimitCard({
+            slotId: "father",
+            tier: "parent",
+            roleLabel: focalIsNicole ? "Ton père" : "Son père",
+            note: getArchiveLimitNote(focal, "father"),
+          })
+        );
+      }
+      if (mother) {
+        parentsRow.appendChild(buildStepCard(mother, { tier: "parent", slotId: "mother", roleRelative: "mother", focalIsNicole }));
+      } else {
+        parentsRow.appendChild(
+          buildArchiveLimitCard({
+            slotId: "mother",
+            tier: "parent",
+            roleLabel: focalIsNicole ? "Ta mère" : "Sa mère",
+            note: getArchiveLimitNote(focal, "mother"),
+          })
+        );
+      }
+      grid.appendChild(parentsRow);
+    }
+
+    const live = $("#step-live-status");
+    if (live) {
+      live.textContent = `Branche centrée sur ${focal.full_name}, génération ${g}.`;
+    }
+
+    requestAnimationFrame(() => drawStepConnectors());
+  }
+
+  function setStepFocus(personId, { switchToStep = false } = {}) {
+    const p = getDirectPerson(personId);
+    if (!p) return;
+    stepFocusId = p.id;
+    overviewSelectedId = p.id;
+    if (switchToStep && treeMode !== "step") {
+      setTreeMode("step");
+    } else {
+      renderStepTree();
+    }
+  }
+
+  // ==================== VUE D'ENSEMBLE (59 ANCÊTRES — ZERO CROSSINGS) ====================
+
+  function computeOverviewLayout() {
+    const CARD_W = 296;
+    const CARD_H = 56;
+    const HERO_W = 264;
+    const HERO_H = 152;
+    const COL_GAP = 68;
+    const COL_PITCH = CARD_W + COL_GAP; // 364px
+    const LEFT_PAD = 28;
+    const TOP_PAD = 62;
+    const ROW_GAP = 8;
+    const LEAF_PITCH = CARD_H + ROW_GAP; // 64px
+    const BRANCH_EXTRA_GAP = 16;
+
+    const positions = {};
+    let cursorY = TOP_PAD;
+    let prevTopBranch = null;
+
+    function place(personId, topBranchTag) {
+      const p = getDirectPerson(personId);
+      if (!p) return null;
+      const x = LEFT_PAD + (p.generation - 1) * COL_PITCH;
+      const father = getDirectPerson(p.father_id);
+      const mother = getDirectPerson(p.mother_id);
+      const parents = [father, mother].filter(Boolean);
+      const groupTag = p.generation === 3 ? p.branch : topBranchTag;
+
+      let cy;
+      if (parents.length === 0) {
+        if (prevTopBranch && groupTag && groupTag !== prevTopBranch) {
+          cursorY += BRANCH_EXTRA_GAP;
+        }
+        cy = cursorY + CARD_H / 2;
+        cursorY += LEAF_PITCH;
+        prevTopBranch = groupTag;
+      } else {
+        const parentCys = parents.map((par) => place(par.id, groupTag)).filter((v) => v !== null);
+        cy = parentCys.length === 2 ? (parentCys[0] + parentCys[1]) / 2 : parentCys[0];
+      }
+
+      const isHero = p.id === "nicole-moreau";
+      const w = isHero ? HERO_W : CARD_W;
+      const h = isHero ? HERO_H : CARD_H;
+      positions[p.id] = {
+        x,
+        y: Math.round(cy - h / 2),
+        w,
+        h,
+        cy: Math.round(cy),
+        gen: p.generation,
+      };
+      return cy;
+    }
+
+    place("nicole-moreau", null);
+
+    const colBounds = OVERVIEW_GEN_META.map((m) => {
+      const x = LEFT_PAD + (m.gen - 1) * COL_PITCH;
+      const w = m.gen === 1 ? HERO_W : CARD_W;
+      return {
+        ...m,
+        x,
+        w,
+        bandX: m.gen === 1 ? 0 : x - COL_GAP / 2,
+        bandW: m.gen === 1 ? LEFT_PAD + HERO_W + COL_GAP / 2 : COL_PITCH,
+      };
+    });
+
+    const worldW = LEFT_PAD + 7 * COL_PITCH - COL_GAP + LEFT_PAD;
+    const worldH = Math.ceil(cursorY + 32);
+    return { positions, colBounds, worldW, worldH, colGap: COL_GAP };
   }
 
   function applyTransform() {
@@ -1264,77 +1838,64 @@
     if (!world) return;
     world.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
     const readout = $("#zoom-readout");
-    if (readout) readout.textContent = `${Math.round(scale * 100)} %`;
-    syncCanvasCardVisibility();
+    if (readout) readout.textContent = `${Math.round(scale * 100)}\u00a0%`;
   }
 
-  function fitToStage() {
+  function fitToOverview() {
     const stage = $("#tree-stage");
-    if (!stage || stage.clientWidth === 0) return;
+    if (!stage || !overviewLayout || stage.clientWidth === 0) return;
     const sw = stage.clientWidth;
-    const sh = stage.clientHeight || 550;
-    const pad = 20;
-    scale = Math.max(0.24, Math.min(1.0, Math.min((sw - pad * 2) / WORLD_W, (sh - pad * 2) / WORLD_H)));
-    tx = Math.round((sw - WORLD_W * scale) / 2);
-    ty = Math.round((sh - WORLD_H * scale) / 2);
+    const sh = stage.clientHeight || 500;
+    const pad = 18;
+    scale = Math.max(0.12, Math.min(1.0, Math.min((sw - pad * 2) / overviewLayout.worldW, (sh - pad * 2) / overviewLayout.worldH)));
+    tx = Math.round((sw - overviewLayout.worldW * scale) / 2);
+    ty = Math.round((sh - overviewLayout.worldH * scale) / 2);
     applyTransform();
   }
 
-  function focusOnNode(personId, targetScale) {
-    const box = NODE_POS[personId];
-    const stage = $("#tree-stage");
-    if (!box || !stage || stage.clientWidth === 0) return;
-    scale = targetScale || 0.96;
-    tx = Math.round(stage.clientWidth / 2 - (box.x + box.w / 2) * scale);
-    ty = Math.round((stage.clientHeight || 550) / 2 - (box.y + box.h / 2) * scale);
-    applyTransform();
-  }
-
-  function focusOnNicole() {
-    const stage = $("#tree-stage");
-    if (!stage || stage.clientWidth === 0) return;
-    const sw = stage.clientWidth;
-    const sh = stage.clientHeight || 560;
-    const nic = NODE_POS["nicole-moreau"];
-    // Tablet portrait (740..899px): frame G1 + G2 tightly (zero empty wasteland & zero right-edge G3 slivers)
-    // Desktop / Tablet landscape (>= 900px): frame G1 + G2 + G3 (all 7 Sosa 1..7 cards + column headers, zero cut-off!)
-    const compactTablet = sw < 920;
-    const targetRight = compactTablet ? 734 : 1136;
-    const spanX = targetRight - nic.x;
-    const minY = compactTablet ? 16 : 16;
-    const maxY = compactTablet ? 592 : 668;
-    const spanY = maxY - minY;
-    const fitScaleX = (sw - 40) / spanX;
-    const fitScaleY = (sh - 24) / spanY;
-    scale = Math.max(0.66, Math.min(compactTablet ? 0.96 : 0.91, Math.min(fitScaleX, fitScaleY)));
-    tx = Math.round((sw - spanX * scale) / 2 - nic.x * scale);
-    ty = Math.round((sh - spanY * scale) / 2 - minY * scale);
-    applyTransform();
-    for (const btn of $$(".depth-stop")) {
-      btn.classList.toggle("is-active", Number(btn.dataset.gen) === 1);
-    }
-  }
-
-  function focusOnGeneration(genLevel) {
-    for (const btn of $$(".depth-stop")) {
-      btn.classList.toggle("is-active", Number(btn.dataset.gen) === genLevel);
-    }
-    if (genLevel === 1) {
-      focusOnNicole();
+  function fitOverviewToBranch(branchId) {
+    if (branchId === "all") {
+      fitToOverview();
       return;
     }
-    const col = GEN_COLUMNS.find((c) => c.gen === genLevel);
     const stage = $("#tree-stage");
-    if (!col || !stage || stage.clientWidth === 0) return;
+    if (!stage || !overviewLayout || stage.clientWidth === 0) return;
+    const boxes = DATA.persons
+      .filter((p) => p.branch === branchId && overviewLayout.positions[p.id])
+      .map((p) => overviewLayout.positions[p.id]);
+    if (!boxes.length) {
+      fitToOverview();
+      return;
+    }
+    const minX = Math.min(...boxes.map((b) => b.x)) - 24;
+    const maxX = Math.max(...boxes.map((b) => b.x + b.w)) + 24;
+    const minY = Math.min(...boxes.map((b) => b.y)) - 32;
+    const maxY = Math.max(...boxes.map((b) => b.y + b.h)) + 24;
     const sw = stage.clientWidth;
-    const sh = stage.clientHeight || 550;
-    scale = sw < 960 ? 0.82 : 0.92;
-    const members = DATA.persons.filter((p) => p.generation === genLevel && NODE_POS[p.id]);
-    const minY = members.length ? Math.min(...members.map((p) => NODE_POS[p.id].y)) : 80;
-    const maxY = members.length ? Math.max(...members.map((p) => NODE_POS[p.id].y + NODE_POS[p.id].h)) : WORLD_H / 2;
-    const targetY = members.length > 6 ? minY + 230 : (minY + maxY) / 2;
-    tx = Math.round(sw / 2 - (col.x + col.w / 2) * scale);
-    ty = Math.round(sh / 2 - targetY * scale);
+    const sh = stage.clientHeight || 500;
+    scale = Math.max(0.18, Math.min(1.02, Math.min((sw - 28) / (maxX - minX), (sh - 28) / (maxY - minY))));
+    tx = Math.round((sw - (maxX - minX) * scale) / 2 - minX * scale);
+    ty = Math.round((sh - (maxY - minY) * scale) / 2 - minY * scale);
+    applyTransform();
+  }
+
+  function focusOverviewOnNode(personId, targetScale = 0.88) {
+    const stage = $("#tree-stage");
+    const box = overviewLayout?.positions[personId];
+    if (!stage || !box || stage.clientWidth === 0) return;
+    scale = Math.max(0.25, Math.min(1.25, targetScale));
+    tx = Math.round(stage.clientWidth / 2 - (box.x + box.w / 2) * scale);
+    ty = Math.round((stage.clientHeight || 500) / 2 - (box.y + box.h / 2) * scale);
+    applyTransform();
+  }
+
+  function focusOverviewOnNicole() {
+    const stage = $("#tree-stage");
+    const box = overviewLayout?.positions["nicole-moreau"];
+    if (!stage || !box || stage.clientWidth === 0) return;
+    scale = stage.clientWidth < 700 ? 0.52 : 0.72;
+    tx = Math.round(28 - box.x * scale);
+    ty = Math.round((stage.clientHeight || 500) / 2 - box.cy * scale);
     applyTransform();
   }
 
@@ -1342,8 +1903,8 @@
     const stage = $("#tree-stage");
     if (!stage || stage.clientWidth === 0) return;
     const cx = stage.clientWidth / 2;
-    const cy = (stage.clientHeight || 550) / 2;
-    const next = Math.max(0.26, Math.min(1.45, scale * factor));
+    const cy = (stage.clientHeight || 500) / 2;
+    const next = Math.max(0.12, Math.min(1.45, scale * factor));
     const ratio = next / scale;
     tx = cx - (cx - tx) * ratio;
     ty = cy - (cy - ty) * ratio;
@@ -1351,15 +1912,37 @@
     applyTransform();
   }
 
-  function renderTreeCanvas() {
+  function selectOverviewPerson(personId) {
+    const p = getDirectPerson(personId);
+    if (!p) return;
+    overviewSelectedId = p.id;
+    for (const c of $$("#tree-nodes .tree-card")) {
+      c.classList.toggle("is-selected", c.dataset.personId === p.id);
+    }
+    const badge = $("#overview-sel-badge");
+    const name = $("#overview-sel-name");
+    const meta = $("#overview-sel-meta");
+    if (badge) badge.textContent = `Gén.\u00a0${ROMAN_GEN[p.generation]} · Sosa\u00a0${p.sosa}`;
+    if (name) name.textContent = p.full_name;
+    if (meta) {
+      const place = cleanDisplayText(p.place_compact || "");
+      const dates = formatCompactLifespan(p);
+      meta.textContent = place ? `${dates} · ${place}` : dates;
+    }
+  }
+
+  function renderOverviewCanvas() {
     const world = $("#tree-world");
     if (!world) return;
-    world.style.width = `${WORLD_W}px`;
-    world.style.height = `${WORLD_H}px`;
+    overviewLayout = computeOverviewLayout();
+    const { positions, colBounds, worldW, worldH } = overviewLayout;
+
+    world.style.width = `${worldW}px`;
+    world.style.height = `${worldH}px`;
 
     const bandsHost = $("#tree-depth-bands");
     bandsHost.innerHTML = "";
-    for (const col of GEN_COLUMNS) {
+    for (const col of colBounds) {
       bandsHost.appendChild(
         el("div", {
           class: "depth-col-band",
@@ -1371,7 +1954,7 @@
 
     const headersHost = $("#tree-gen-headers");
     headersHost.innerHTML = "";
-    for (const col of GEN_COLUMNS) {
+    for (const col of colBounds) {
       const hdr = el("div", {
         class: "gen-col-header",
         style: `left:${col.x}px;width:${col.w}px;`,
@@ -1381,105 +1964,74 @@
       headersHost.appendChild(hdr);
     }
 
+    // Build mathematically crossing-free orthogonal connectors
     const svg = $("#tree-links");
-    svg.setAttribute("width", String(WORLD_W));
-    svg.setAttribute("height", String(WORLD_H));
-    svg.setAttribute("viewBox", `0 0 ${WORLD_W} ${WORLD_H}`);
+    svg.setAttribute("width", String(worldW));
+    svg.setAttribute("height", String(worldH));
+    svg.setAttribute("viewBox", `0 0 ${worldW} ${worldH}`);
     svg.innerHTML = "";
 
     const ns = "http://www.w3.org/2000/svg";
     const addPath = (d, branchId, width = 2.4) => {
       const b = branchesById.get(branchId);
-      const p = document.createElementNS(ns, "path");
-      p.setAttribute("d", d);
-      p.setAttribute("fill", "none");
-      p.setAttribute("stroke", b ? b.color : "#5c5145");
-      p.setAttribute("stroke-width", String(width));
-      p.setAttribute("stroke-linecap", "round");
-      p.setAttribute("stroke-linejoin", "round");
-      p.setAttribute("opacity", "0.86");
-      p.setAttribute("data-branch", branchId);
-      svg.appendChild(p);
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", b ? b.color : "#8c6936");
+      path.setAttribute("stroke-width", String(width));
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      path.setAttribute("opacity", "0.88");
+      path.setAttribute("data-branch", branchId);
+      svg.appendChild(path);
     };
-
     const addDot = (x, y, branchId) => {
       const b = branchesById.get(branchId);
       const c = document.createElementNS(ns, "circle");
       c.setAttribute("cx", String(x));
       c.setAttribute("cy", String(y));
       c.setAttribute("r", "4");
-      c.setAttribute("fill", b ? b.color : "#5c5145");
-      c.setAttribute("opacity", "0.9");
+      c.setAttribute("fill", b ? b.color : "#8c6936");
+      c.setAttribute("opacity", "0.92");
       c.setAttribute("data-branch", branchId);
       svg.appendChild(c);
     };
 
-    const cy = (id) => NODE_POS[id].y + NODE_POS[id].h / 2;
-    const right = (id) => NODE_POS[id].x + NODE_POS[id].w;
-    const left = (id) => NODE_POS[id].x;
+    for (const p of DATA.persons) {
+      const box = positions[p.id];
+      if (!box) continue;
+      const parents = [getDirectPerson(p.father_id), getDirectPerson(p.mother_id)].filter(
+        (par) => par && positions[par.id]
+      );
+      if (!parents.length) continue;
 
-    const elbow = (childId, parentIds, spineX, branchId, yOff = 0) => {
-      const x0 = right(childId);
-      const y0 = cy(childId) + yOff;
-      const ys = parentIds.map(cy);
-      addPath(`M ${x0} ${y0} H ${spineX}`, branchId);
-      addPath(`M ${spineX} ${Math.min(y0, ...ys)} V ${Math.max(y0, ...ys)}`, branchId);
-      addDot(spineX, y0, branchId);
-      for (const pid of parentIds) addPath(`M ${spineX} ${cy(pid)} H ${left(pid)}`, branchId);
-    };
+      const x0 = box.x + box.w;
+      const y0 = box.cy;
+      const targetLeft = positions[parents[0].id].x;
+      const spineX = Math.round((x0 + targetLeft) / 2);
+      const stemBranch = p.branch === "confluence" ? "confluence" : p.branch;
 
-    const nic = NODE_POS["nicole-moreau"];
-    const nx = nic.x + nic.w;
-    addPath(`M ${nx} ${cy("nicole-moreau") - 22} H 376 V ${cy("jean-andre-louis-moreau")} H ${left("jean-andre-louis-moreau")}`, "val-doise-aisne", 2.4);
-    addPath(`M ${nx} ${cy("nicole-moreau") + 22} H 376 V ${cy("louise-serfati")} H ${left("louise-serfati")}`, "oran-tlemcen", 2.4);
+      addPath(`M ${x0} ${y0} H ${spineX}`, stemBranch, 2.8);
+      addDot(spineX, y0, stemBranch);
 
-    addPath(`M ${right("jean-andre-louis-moreau")} ${cy("jean-andre-louis-moreau")} H 776 V ${cy("louis-desire-moreau")} H ${left("louis-desire-moreau")}`, "val-doise-aisne", 2.2);
-    addPath(`M 776 ${cy("jean-andre-louis-moreau")} V ${cy("hortense-delabre")} H ${left("hortense-delabre")}`, "belgique-hainaut", 2.2);
-    addDot(776, cy("jean-andre-louis-moreau"), "val-doise-aisne");
-    elbow("louise-serfati", ["elie-serfati", "djohar-bentata"], 776, "oran-tlemcen");
-
-    elbow("louis-desire-moreau", ["louis-moreau-1835", "marie-zoe-trou"], 1228, "val-doise-aisne");
-    elbow("hortense-delabre", ["venerand-delabre", "adele-hardy"], 1244, "belgique-hainaut");
-    elbow("elie-serfati", ["abraham-serfati", "messaouda-consani"], 1260, "oran-tlemcen");
-    elbow("djohar-bentata", ["judas-bentata", "ricca-cohen"], 1276, "oran-tlemcen");
-
-    elbow("louis-moreau-1835", ["antoine-hubert-moreau", "marie-therese-pincebourde"], 1646, "val-doise-aisne");
-    elbow("marie-zoe-trou", ["jean-francois-trou-1797", "marie-jeanne-petit"], 1640, "val-doise-aisne", 20);
-    elbow("venerand-delabre", ["charles-francois-delabre", "jeanne-catherine-cornil"], 1634, "belgique-hainaut");
-    elbow("adele-hardy", ["marie-augustine-hardy"], 1628, "belgique-hainaut");
-
-    elbow("antoine-hubert-moreau", ["louis-moreau-1781", "honorine-valleran"], 1988, "val-doise-aisne");
-    elbow("marie-therese-pincebourde", ["michel-mellon-pincebourde", "marie-therese-delaisse"], 1982, "val-doise-aisne", 20);
-    elbow("jean-francois-trou-1797", ["jean-francois-trou-1769", "marie-marguerite-davion"], 1976, "val-doise-aisne");
-    elbow("marie-jeanne-petit", ["jean-louis-petit", "marie-jeanne-naftel"], 1970, "val-doise-aisne");
-    elbow("charles-francois-delabre", ["nicolas-francois-delabre", "elisabeth-lagneau"], 1964, "belgique-hainaut");
-    elbow("jeanne-catherine-cornil", ["jean-baptiste-cornil", "jeanne-catherine-carlier"], 1958, "belgique-hainaut");
-    elbow("marie-augustine-hardy", ["nicolas-hardy", "eleonore-taverne"], 1952, "belgique-hainaut");
-
-    elbow("louis-moreau-1781", ["christophe-moreau", "marie-anne-crosnier"], 2320, "val-doise-aisne");
-    elbow("honorine-valleran", ["germain-valleran", "marie-jeanne-leroux"], 2320, "val-doise-aisne");
-    elbow("michel-mellon-pincebourde", ["charles-francois-mellon-pincebourde", "genevieve-simon"], 2320, "val-doise-aisne");
-    elbow("marie-therese-delaisse", ["louis-delaisse", "marie-louise-lastier"], 2320, "val-doise-aisne");
-    elbow("jean-francois-trou-1769", ["pierre-trou", "genevieve-mathiere"], 2320, "val-doise-aisne");
-    elbow("marie-marguerite-davion", ["philippe-davion", "marie-marguerite-genevieve-maillot"], 2320, "val-doise-aisne");
-    elbow("jean-louis-petit", ["jean-petit", "marie-jeanne-allain"], 2320, "val-doise-aisne");
-    elbow("marie-jeanne-naftel", ["philippe-naftel", "marie-marthe-robert"], 2320, "val-doise-aisne");
-    elbow("nicolas-francois-delabre", ["pierre-delabre", "marie-francoise-donfour"], 2320, "belgique-hainaut");
-    elbow("elisabeth-lagneau", ["philippe-lagneau", "marie-anne-hanselin"], 2320, "belgique-hainaut");
-    elbow("jean-baptiste-cornil", ["jean-baptiste-cornil-pere", "marie-joseph-mansart"], 2320, "belgique-hainaut");
-    elbow("jeanne-catherine-carlier", ["alexis-carlier", "marie-francoise-homnoi"], 2320, "belgique-hainaut");
+      for (const par of parents) {
+        const pb = positions[par.id];
+        const edgeBranch = par.branch;
+        addPath(`M ${spineX} ${y0} V ${pb.cy} H ${pb.x}`, edgeBranch, 2.8);
+      }
+    }
 
     const nodesHost = $("#tree-nodes");
     nodesHost.innerHTML = "";
     for (const p of DATA.persons) {
-      const box = NODE_POS[p.id];
+      const box = positions[p.id];
       if (!box) continue;
-      const b = branchesById.get(p.branch);
+      const b = branchesById.get(p.branch) || { color: "#8c6936", border: "#c4b59a" };
       const isHero = p.id === "nicole-moreau";
 
       const btn = el("button", {
         type: "button",
-        class: `tree-card${isHero ? " is-hero" : ""}`,
+        class: `tree-card${isHero ? " is-hero" : ""}${p.id === overviewSelectedId ? " is-selected" : ""}`,
         "data-person-id": p.id,
         "data-branch": p.branch,
         style: `left:${box.x}px;top:${box.y}px;width:${box.w}px;height:${box.h}px;--card-accent:${b.color};--card-border:${b.border};`,
@@ -1489,212 +2041,184 @@
       const body = el("span", { class: "tree-card-body" });
 
       if (isHero) {
-        const ring = el("span", { class: "hero-portrait-ring" });
+        const ring = el("span", { class: "hero-portrait-ring is-overview-ring" });
         ring.appendChild(buildNicolePortraitPicture({ lazy: true, className: "hero-portrait-img" }));
         body.appendChild(ring);
-        body.appendChild(el("span", { class: "hero-sosa-line" }, "Sosa\u00a01 · Point de départ"));
+        body.appendChild(el("span", { class: "hero-sosa-line" }, "Sosa\u00a01 · Départ"));
         body.appendChild(el("span", { class: "tree-card-name is-nicole-name" }, p.full_name));
-        body.appendChild(el("span", { class: "tree-card-dates" }, "31\u00a0décembre\u00a01946 · Villers\u2011Cotterêts"));
-        body.appendChild(el("span", { class: "tree-card-occ" }, "Ouvrir le dossier →"));
+        body.appendChild(el("span", { class: "tree-card-dates" }, "31\u00a0décembre\u00a01946"));
       } else {
         const folio = el("span", { class: "tree-card-folio" });
-        folio.appendChild(el("span", { class: "kinship-label" }, p.relation_short || p.relation_to_nicole));
-        folio.appendChild(el("span", { class: "sosa-badge" }, `Sosa ${p.sosa}`));
+        folio.appendChild(el("span", { class: "tree-card-name" }, p.full_name));
+        folio.appendChild(el("span", { class: "sosa-badge" }, `S.${p.sosa}`));
         body.appendChild(folio);
-        body.appendChild(el("span", { class: "tree-card-name" }, p.full_name));
-        const birthClean = p.birth_date ? cleanDisplayText(p.birth_date) : "";
-        const deathClean = p.death_date ? cleanDisplayText(p.death_date) : "";
-        let unifiedDate = cleanDisplayText(p.dates_compact);
-        if (birthClean) {
-          unifiedDate = deathClean ? `${birthClean} – ${deathClean}` : birthClean;
-        }
-        body.appendChild(el("span", { class: "tree-card-dates" }, unifiedDate));
-        body.appendChild(el("span", { class: "tree-card-place" }, cleanDisplayText(p.place_compact)));
-        const occ = p.occupation_short || p.occupation;
-        if (occ) body.appendChild(el("span", { class: "tree-card-occ" }, occ.length > 34 ? occ.slice(0, 33) + "…" : occ));
+        const placeShort = cleanDisplayText(p.place_compact || "");
+        const sub = placeShort ? `${formatCompactLifespan(p)} · ${placeShort}` : formatCompactLifespan(p);
+        body.appendChild(el("span", { class: "tree-card-dates" }, sub));
       }
 
       btn.appendChild(body);
-      btn.addEventListener("click", () => openPersonDialog(p.id));
+      btn.addEventListener("click", () => {
+        if (stageDraggedRecently) return;
+        selectOverviewPerson(p.id);
+      });
+      btn.addEventListener("dblclick", () => openPersonDialog(p.id));
       nodesHost.appendChild(btn);
+    }
+
+    selectOverviewPerson(overviewSelectedId);
+  }
+
+  function applyOverviewBranchFilter(fitBranch = true) {
+    syncBranchPills();
+    for (const card of $$("#tree-nodes .tree-card")) {
+      const keep = activeBranch === "all" || card.dataset.branch === activeBranch || card.dataset.branch === "confluence";
+      card.classList.toggle("is-dimmed", !keep);
+    }
+    for (const node of $$("#tree-links path, #tree-links circle")) {
+      const br = node.getAttribute("data-branch");
+      const keep = activeBranch === "all" || br === activeBranch || br === "confluence";
+      node.setAttribute("opacity", keep ? "0.88" : "0.16");
+    }
+    if (fitBranch && treeMode === "overview") {
+      fitOverviewToBranch(activeBranch);
     }
   }
 
-  function applyTreeFilters(focusFirstMatch = false) {
-    const qNorm = normalize(treeQuery.trim());
-    let matchCount = 0;
-    let firstMatchId = null;
+  function setTreeMode(mode) {
+    const next = mode === "overview" ? "overview" : "step";
+    treeMode = next;
+    const stepPanel = $("#tree-panel-step");
+    const overPanel = $("#tree-panel-overview");
+    const stepTab = $("#tab-tree-step");
+    const overTab = $("#tab-tree-overview");
 
-    for (const pill of $$("#tree-desktop-shell .filter-pill")) {
-      pill.classList.toggle("is-active", pill.dataset.branch === activeBranch);
+    if (stepTab) {
+      stepTab.setAttribute("aria-selected", String(next === "step"));
+      stepTab.tabIndex = next === "step" ? 0 : -1;
     }
-
-    for (const card of $$(".tree-card")) {
-      const pid = card.dataset.personId;
-      const p = personsById.get(pid);
-      const branchOk = activeBranch === "all" || card.dataset.branch === activeBranch || card.dataset.branch === "confluence";
-      const searchOk = !qNorm || (p && matchesQuery(p, qNorm));
-      const keep = branchOk && searchOk;
-      card.classList.toggle("is-dimmed", !keep);
-      card.classList.toggle("is-match", Boolean(qNorm && keep));
-      if (qNorm && keep) {
-        matchCount += 1;
-        if (!firstMatchId) firstMatchId = pid;
-      }
+    if (overTab) {
+      overTab.setAttribute("aria-selected", String(next === "overview"));
+      overTab.tabIndex = next === "overview" ? 0 : -1;
     }
+    if (stepPanel) stepPanel.hidden = next !== "step";
+    if (overPanel) overPanel.hidden = next !== "overview";
 
-    for (const node of $$("#tree-links path, #tree-links circle")) {
-      const br = node.getAttribute("data-branch");
-      const keep = (activeBranch === "all" || br === activeBranch) && !qNorm;
-      node.setAttribute("opacity", keep ? "0.86" : "0.14");
-    }
+    syncBranchPills();
 
-    const status = $("#tree-search-status");
-    if (status) {
-      if (qNorm) {
-        status.textContent = matchCount === 0 ? "0 résultat" : `${matchCount} trouvé${matchCount > 1 ? "s" : ""}`;
-        status.hidden = false;
-      } else {
-        status.hidden = true;
-      }
-    }
-
-    if (focusFirstMatch && firstMatchId) {
-      focusOnNode(firstMatchId, 0.98);
+    if (next === "step") {
+      if (isTreeFullscreen) setTreeFullscreen(false);
+      renderStepTree();
+    } else {
+      activeBranch = "all";
+      syncBranchPills();
+      requestAnimationFrame(() => {
+        applyOverviewBranchFilter(false);
+        fitToOverview();
+      });
     }
   }
 
   function setTreeFullscreen(enable) {
     isTreeFullscreen = Boolean(enable);
-    const shell = $("#tree-desktop-shell");
+    const shell = $("#tree-shell");
     const exitBtn = $("#btn-tree-exit-fs");
     const fsLabel = $("#tree-fs-label");
     if (shell) shell.classList.toggle("is-fullscreen", isTreeFullscreen);
     if (exitBtn) exitBtn.hidden = !isTreeFullscreen;
     if (fsLabel) fsLabel.textContent = isTreeFullscreen ? "Quitter" : "Plein écran";
-    requestAnimationFrame(() => focusOnNicole());
+    requestAnimationFrame(() => {
+      if (treeMode === "overview") fitToOverview();
+      else drawStepConnectors();
+    });
   }
 
-  // ==================== FULL-SCREEN ANCESTOR EXPLORER MODAL (G1 -> G7 TABS) ====================
+  // ==================== ANCESTOR SEARCH DROPDOWN (COHERENT ACROSS MODES) ====================
 
-  function renderExplorerTabs() {
-    const host = $("#explorer-gen-tabs");
-    if (!host) return;
-    host.innerHTML = "";
-    const tabs = [
-      { gen: 0, label: "Tous (59 + toi)" },
-      ...DATA.meta.generations.map((g) => {
-        const cnt = DATA.persons.filter((p) => p.generation === g.level).length;
-        return { gen: g.level, label: `G${g.level} (${cnt})` };
-      }),
-    ];
-    for (const t of tabs) {
-      const btn = el(
-        "button",
-        {
-          type: "button",
-          role: "tab",
-          class: "gen-tab-btn",
-          "aria-selected": String(explorerGen === t.gen),
-          "data-exp-gen": String(t.gen),
-        },
-        t.label
-      );
-      btn.addEventListener("click", () => {
-        explorerGen = t.gen;
-        renderExplorerTabs();
-        renderExplorerList();
-      });
-      host.appendChild(btn);
-    }
+  function closeSearchDropdown() {
+    const box = $("#tree-search-results");
+    const inp = $("#tree-search");
+    if (box) box.hidden = true;
+    if (inp) inp.setAttribute("aria-expanded", "false");
+    searchHighlightIndex = -1;
   }
 
-  function renderExplorerList() {
-    const host = $("#explorer-list-host");
-    if (!host) return;
-    host.innerHTML = "";
-
-    for (const pill of $$("#explorer-branch-bar .filter-pill")) {
-      pill.classList.toggle("is-active", pill.dataset.expBranch === explorerBranch);
-    }
-
-    const qNorm = normalize(explorerQuery.trim());
-    // When searching, search across all generations so nothing is hidden!
-    const targetGens = qNorm || explorerGen === 0 ? DATA.meta.generations : DATA.meta.generations.filter((g) => g.level === explorerGen);
-
-    let rendered = 0;
-    for (const g of targetGens) {
-      const members = DATA.persons.filter((p) => {
-        if (p.generation !== g.level) return false;
-        const brOk = explorerBranch === "all" || p.branch === explorerBranch || p.branch === "confluence";
-        return brOk && matchesQuery(p, qNorm);
-      });
-      if (!members.length) continue;
-      rendered += members.length;
-
-      const banner = el("div", { class: "explorer-gen-banner" });
-      const titleWrap = el("div", { class: "explorer-gen-title-wrap" });
-      titleWrap.appendChild(el("span", { class: "explorer-gen-kicker" }, cleanDisplayText(g.label)));
-      titleWrap.appendChild(el("h2", {}, cleanDisplayText(g.role)));
-      banner.appendChild(titleWrap);
-      banner.appendChild(el("span", { class: "explorer-gen-era" }, cleanDisplayText(g.period).replace(/\s*[–—-]\s*/g, "\u2013")));
-      host.appendChild(banner);
-
-      const grid = el("div", { class: "explorer-cards-grid" });
-      for (const p of members) {
-        const b = branchesById.get(p.branch);
-        const card = el("button", {
-          type: "button",
-          class: "explorer-card",
-          "data-person-id": p.id,
-          style: `--card-accent:${b.color};`,
-        });
-
-        const head = el("span", { class: "explorer-card-head" });
-        head.appendChild(el("span", { class: "explorer-card-kin" }, cleanDisplayText(p.relation_short || p.relation_to_nicole)));
-        head.appendChild(el("span", { class: "sosa-badge" }, `Sosa ${p.sosa}`));
-
-        if (p.id === "nicole-moreau") {
-          const row = el("span", { class: "explorer-card-nicole-row" });
-          const picWrap = el("span", { class: "explorer-nicole-pic" });
-          picWrap.appendChild(buildNicolePortraitPicture({ lazy: true }));
-          const col = el("span", { style: "display:flex;flex-direction:column;gap:0.15rem;flex:1;min-width:0;" });
-          col.appendChild(head);
-          col.appendChild(el("span", { class: "explorer-card-name" }, p.full_name));
-          col.appendChild(el("span", { class: "explorer-card-dates" }, cleanDisplayText(p.dates_compact)));
-          row.appendChild(picWrap);
-          row.appendChild(col);
-          card.appendChild(row);
-        } else {
-          card.appendChild(head);
-          card.appendChild(el("span", { class: "explorer-card-name" }, p.full_name));
-          card.appendChild(el("span", { class: "explorer-card-dates" }, cleanDisplayText(p.dates_compact)));
-        }
-
-        card.appendChild(el("span", { class: "explorer-card-place" }, cleanDisplayText(p.place_compact)));
-        card.addEventListener("click", () => openPersonDialog(p.id));
-        grid.appendChild(card);
-      }
-      host.appendChild(grid);
-    }
-
-    if (rendered === 0) {
-      host.appendChild(el("div", { class: "empty-state" }, "Aucun ancêtre ne correspond à ce filtre."));
-    }
-    host.scrollTop = 0;
-  }
-
-  function openExplorerModal({ branch = "all", gen = 1 } = {}) {
-    explorerBranch = branch;
-    explorerGen = branch !== "all" ? 0 : gen;
-    explorerQuery = "";
-    const inp = $("#explorer-search");
+  function selectSearchResult(person) {
+    closeSearchDropdown();
+    const inp = $("#tree-search");
     if (inp) inp.value = "";
-    renderExplorerTabs();
-    renderExplorerList();
-    const dlg = $("#explorer-dialog");
-    if (dlg && !dlg.open) dlg.showModal();
+    treeQuery = "";
+    const status = $("#tree-search-status");
+    if (status) status.hidden = true;
+
+    if (person.sosa) {
+      setStepFocus(person.id, { switchToStep: true });
+    } else {
+      openPersonDialog(person.id);
+    }
   }
+
+  function renderSearchResults() {
+    const box = $("#tree-search-results");
+    const inp = $("#tree-search");
+    const status = $("#tree-search-status");
+    if (!box || !inp) return;
+
+    const qNorm = normalize(treeQuery.trim());
+    if (!qNorm) {
+      closeSearchDropdown();
+      if (status) status.hidden = true;
+      return;
+    }
+
+    const matches = allRegisterPeople.filter((p) => matchesQuery(p, qNorm));
+    if (status) {
+      status.textContent = matches.length === 0 ? "0" : `${matches.length}`;
+      status.hidden = false;
+    }
+
+    box.innerHTML = "";
+    searchHighlightIndex = -1;
+
+    if (!matches.length) {
+      box.appendChild(el("div", { class: "tree-search-empty" }, "Aucun ancêtre trouvé pour cette recherche."));
+      box.hidden = false;
+      inp.setAttribute("aria-expanded", "true");
+      return;
+    }
+
+    const shown = matches.slice(0, 10);
+    shown.forEach((p, idx) => {
+      const b = branchesById.get(p.branch) || { color: "#8c6936" };
+      const opt = el("button", {
+        type: "button",
+        role: "option",
+        class: "tree-search-item",
+        "data-idx": String(idx),
+        "aria-selected": "false",
+      });
+      opt.appendChild(el("span", { class: "tree-search-dot", style: `background:${b.color};`, "aria-hidden": "true" }));
+      const copy = el("span", { class: "tree-search-copy" });
+      copy.appendChild(el("strong", { class: "tree-search-name" }, p.full_name));
+      const metaParts = [cleanDisplayText(p.relation_short || p.relation_to_nicole), formatCompactLifespan(p)].filter(Boolean);
+      copy.appendChild(el("span", { class: "tree-search-meta" }, metaParts.join(" · ")));
+      opt.appendChild(copy);
+      opt.appendChild(el("span", { class: "tree-search-action" }, p.sosa ? "Voir →" : "Dossier"));
+      opt.addEventListener("click", () => selectSearchResult(p));
+      box.appendChild(opt);
+    });
+
+    if (matches.length > shown.length) {
+      box.appendChild(
+        el("div", { class: "tree-search-more" }, `+ ${matches.length - shown.length} autres résultats (affine ta recherche ou ouvre le Registre)`)
+      );
+    }
+
+    box.hidden = false;
+    inp.setAttribute("aria-expanded", "true");
+  }
+
+  let stageDraggedRecently = false;
 
   // ==================== REGISTRE & SOURCES MODAL ====================
 
@@ -2201,7 +2725,10 @@
     target.scrollIntoView({ behavior: opts.scrollInstant ? "instant" : "smooth", block: "start" });
 
     if (sectionId === "arbre") {
-      requestAnimationFrame(() => focusOnNicole());
+      requestAnimationFrame(() => {
+        if (treeMode === "step") drawStepConnectors();
+        else fitToOverview();
+      });
     }
     if (sectionId === "carte" && window.NOUS_CARTE) {
       ensureCarteInitialized().then(() => {
@@ -2311,26 +2838,39 @@
     const stage = $("#tree-stage");
     if (!stage) return;
     let dragging = false;
+    let moved = false;
     let startX = 0;
     let startY = 0;
     let origTx = 0;
     let origTy = 0;
 
     stage.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button")) return;
+      if (e.button !== 0 && e.pointerType === "mouse") return;
       dragging = true;
+      moved = false;
+      stageDraggedRecently = false;
       startX = e.clientX;
       startY = e.clientY;
       origTx = tx;
       origTy = ty;
-      stage.classList.add("is-dragging");
-      stage.setPointerCapture(e.pointerId);
     });
 
     stage.addEventListener("pointermove", (e) => {
       if (!dragging) return;
-      tx = origTx + (e.clientX - startX);
-      ty = origTy + (e.clientY - startY);
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!moved && Math.hypot(dx, dy) > 6) {
+        moved = true;
+        stage.classList.add("is-dragging");
+        try {
+          stage.setPointerCapture(e.pointerId);
+        } catch (_err) {
+          // ignore if pointer already released
+        }
+      }
+      if (!moved) return;
+      tx = origTx + dx;
+      ty = origTy + dy;
       applyTransform();
     });
 
@@ -2338,6 +2878,12 @@
       if (!dragging) return;
       dragging = false;
       stage.classList.remove("is-dragging");
+      if (moved) {
+        stageDraggedRecently = true;
+        setTimeout(() => {
+          stageDraggedRecently = false;
+        }, 120);
+      }
     };
     stage.addEventListener("pointerup", endDrag);
     stage.addEventListener("pointercancel", endDrag);
@@ -2352,10 +2898,17 @@
       { passive: false }
     );
 
-    $("#btn-zoom-in")?.addEventListener("click", () => zoomAroundCenter(1.2));
-    $("#btn-zoom-out")?.addEventListener("click", () => zoomAroundCenter(1 / 1.2));
-    $("#btn-zoom-fit")?.addEventListener("click", fitToStage);
-    $("#btn-zoom-nicole")?.addEventListener("click", focusOnNicole);
+    $("#btn-zoom-in")?.addEventListener("click", () => zoomAroundCenter(1.25));
+    $("#btn-zoom-out")?.addEventListener("click", () => zoomAroundCenter(1 / 1.25));
+    $("#btn-zoom-fit")?.addEventListener("click", () => {
+      activeBranch = "all";
+      applyOverviewBranchFilter(false);
+      fitToOverview();
+    });
+    $("#btn-zoom-nicole")?.addEventListener("click", () => {
+      selectOverviewPerson("nicole-moreau");
+      focusOverviewOnNicole();
+    });
   }
 
   function setupDialogFallbacks() {
@@ -2385,7 +2938,8 @@
 
     renderFilmView();
     renderStories();
-    renderTreeCanvas();
+    renderOverviewCanvas();
+    renderStepTree();
     renderRegistreKpis();
     renderRegistreTable();
     renderResearchLeads();
@@ -2413,7 +2967,8 @@
     }
     $("#btn-drawer-explorer")?.addEventListener("click", () => {
       navDrawer?.close();
-      openExplorerModal();
+      setTreeMode("step");
+      scrollToSection("arbre");
     });
     $("#btn-drawer-registre")?.addEventListener("click", () => {
       navDrawer?.close();
@@ -2457,26 +3012,82 @@
       if (activeStoryIndex < DATA.stories.length - 1) openStoryReader(activeStoryIndex + 1);
     });
 
-    // Desktop Tree controls
-    for (const stop of $$(".depth-stop")) {
-      stop.addEventListener("click", () => focusOnGeneration(Number(stop.dataset.gen)));
-    }
-    for (const pill of $$("#tree-desktop-shell .filter-pill")) {
+    // Chapter IV — Unified Tree Controls (Pas à pas | Vue d'ensemble | Search | Lineages)
+    const viewTabs = $$(".tree-view-tab[data-tree-mode]");
+    viewTabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => setTreeMode(tab.dataset.treeMode));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        const nextIdx = (idx + (e.key === "ArrowRight" ? 1 : viewTabs.length - 1)) % viewTabs.length;
+        viewTabs[nextIdx].focus();
+        setTreeMode(viewTabs[nextIdx].dataset.treeMode);
+      });
+    });
+
+    $("#btn-step-reset-nicole")?.addEventListener("click", () => {
+      activeBranch = "all";
+      setStepFocus("nicole-moreau");
+    });
+
+    for (const pill of $$("#tree-shell .tree-branch-filters .filter-pill")) {
       pill.addEventListener("click", () => {
-        activeBranch = pill.dataset.branch;
-        applyTreeFilters(false);
+        const br = pill.dataset.branch || "all";
+        activeBranch = br;
+        if (treeMode === "step") {
+          const targetId = LINEAGE_ENTRY_POINTS[br] || "nicole-moreau";
+          setStepFocus(targetId);
+        } else {
+          applyOverviewBranchFilter(true);
+        }
       });
     }
-    $("#tree-search")?.addEventListener("input", (e) => {
+
+    const searchInput = $("#tree-search");
+    const searchWrap = $("#tree-search-wrap");
+    searchInput?.addEventListener("input", (e) => {
       treeQuery = e.target.value;
-      applyTreeFilters(false);
+      renderSearchResults();
     });
-    $("#tree-search")?.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
+    searchInput?.addEventListener("focus", () => {
+      if (treeQuery.trim()) renderSearchResults();
+    });
+    searchInput?.addEventListener("keydown", (e) => {
+      const box = $("#tree-search-results");
+      if (!box || box.hidden) return;
+      const items = Array.from(box.querySelectorAll(".tree-search-item"));
+      if (e.key === "Escape") {
+        closeSearchDropdown();
+        return;
+      }
+      if (!items.length) return;
+      if (e.key === "ArrowDown") {
         e.preventDefault();
-        applyTreeFilters(true);
+        searchHighlightIndex = (searchHighlightIndex + 1) % items.length;
+        items.forEach((it, i) => it.setAttribute("aria-selected", String(i === searchHighlightIndex)));
+        items[searchHighlightIndex].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        searchHighlightIndex = searchHighlightIndex <= 0 ? items.length - 1 : searchHighlightIndex - 1;
+        items.forEach((it, i) => it.setAttribute("aria-selected", String(i === searchHighlightIndex)));
+        items[searchHighlightIndex].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const pick = items[searchHighlightIndex >= 0 ? searchHighlightIndex : 0];
+        pick?.click();
       }
     });
+    document.addEventListener("pointerdown", (e) => {
+      if (searchWrap && !searchWrap.contains(e.target)) closeSearchDropdown();
+    });
+
+    $("#btn-overview-explore")?.addEventListener("click", () => {
+      setStepFocus(overviewSelectedId || "nicole-moreau", { switchToStep: true });
+    });
+    $("#btn-overview-dossier")?.addEventListener("click", () => {
+      openPersonDialog(overviewSelectedId || "nicole-moreau");
+    });
+
     $("#btn-tree-fullscreen")?.addEventListener("click", () => setTreeFullscreen(!isTreeFullscreen));
     $("#btn-tree-exit-fs")?.addEventListener("click", () => setTreeFullscreen(false));
     document.addEventListener("keydown", (e) => {
@@ -2485,26 +3096,8 @@
       }
     });
 
-    // Mobile Showcase & Explorer modal
-    $("#btn-showcase-nicole")?.addEventListener("click", () => openPersonDialog("nicole-moreau"));
-    $("#btn-open-explorer")?.addEventListener("click", () => openExplorerModal({ branch: "all", gen: 1 }));
-    for (const lp of $$(".land-pill[data-open-branch]")) {
-      lp.addEventListener("click", () => openExplorerModal({ branch: lp.dataset.openBranch, gen: 1 }));
-    }
-    $("#explorer-search")?.addEventListener("input", (e) => {
-      explorerQuery = e.target.value;
-      renderExplorerList();
-    });
-    for (const pill of $$("#explorer-branch-bar .filter-pill")) {
-      pill.addEventListener("click", () => {
-        explorerBranch = pill.dataset.expBranch;
-        renderExplorerList();
-      });
-    }
-
     // Registre triggers & filters
     $("#btn-open-registre")?.addEventListener("click", openRegistreModal);
-    $("#btn-open-registre-mobile")?.addEventListener("click", openRegistreModal);
     $("#btn-footer-registre")?.addEventListener("click", openRegistreModal);
     $("#registre-search")?.addEventListener("input", (e) => {
       registreQuery = e.target.value;
@@ -2559,9 +3152,28 @@
     setupDialogFallbacks();
     setupScrollspyAndCarteLifecycle();
 
-    requestAnimationFrame(() => focusOnNicole());
+    if (typeof ResizeObserver !== "undefined") {
+      const stepStageEl = $("#step-stage");
+      if (stepStageEl) {
+        stepResizeObserver = new ResizeObserver(() => {
+          const nextLayout = getStepLayoutMode();
+          if (nextLayout !== lastStepLayoutMode) {
+            renderStepTree();
+          } else {
+            drawStepConnectors();
+          }
+        });
+        stepResizeObserver.observe(stepStageEl);
+      }
+    }
     window.addEventListener("resize", () => {
-      if (window.innerWidth >= 740) focusOnNicole();
+      if (treeMode === "step") {
+        const nextLayout = getStepLayoutMode();
+        if (nextLayout !== lastStepLayoutMode) renderStepTree();
+        else drawStepConnectors();
+      } else {
+        fitToOverview();
+      }
     });
 
     // Deep-link compatibility (?vue=..., ?ancetre=..., ?planche=..., ?acte=...)
@@ -2605,11 +3217,18 @@
     // Public inspection hook for verification scripts
     window.NOUS_APP = {
       openStoryReader,
-      openExplorerModal,
       openRegistreModal,
       openPersonDialog,
       openLightbox,
       scrollToSection,
+      setTreeMode,
+      setStepFocus,
+      getTreeState: () => ({
+        mode: treeMode,
+        focusId: stepFocusId,
+        overviewSelectedId,
+        overviewLayout,
+      }),
     };
   }
 

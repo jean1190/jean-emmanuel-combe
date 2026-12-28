@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F1E7' stroke='%238C6936' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='700' fill='%231A1612'%3ENM%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Édition patrimoniale pour les 80 ans de Nicole Moreau : film documentaire Full HD, atlas animé des origines, neuf histoires de famille, arbre généalogique interactif de 59 ancêtres sur 7 générations (de 1695 à 1946) et grand arbre A4 à imprimer.">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="styles.css?v=20261227b">
+  <link rel="stylesheet" href="styles.css?v=20261228a">
 </head>
 <body>
   <a class="skip-link" href="#film">Aller au contenu principal</a>
@@ -331,172 +331,170 @@
     </section>
 
     <!-- ================================================================ -->
-    <!-- SECTION 4 : L'ARBRE GÉNÉALOGIQUE (VITRINE INTERACTIVE)           -->
+    <!-- SECTION 4 : L'ARBRE GÉNÉALOGIQUE (PAS À PAS + VUE D'ENSEMBLE)    -->
     <!-- ================================================================ -->
     <section id="arbre" class="chapter-section chapter-surface-warm chapter-arbre" tabindex="-1" aria-labelledby="arbre-heading">
       <div class="chapter-inner" id="panel-arbre">
-        <header class="section-header-inline">
+        <header class="section-header-inline arbre-header">
           <div class="section-header-copy">
             <span class="section-eyebrow">Chapitre IV · 7&#160;générations · 59&#160;ancêtres</span>
             <h2 id="arbre-heading">L’Arbre généalogique</h2>
-            <p class="section-lead-compact">Sept générations reliées acte par acte, de Villers&#8209;Cotterêts en 1946 jusqu’au Hainaut et au Val&#8209;d’Oise de la fin du&#160;XVIIᵉ&#160;siècle.</p>
+            <p class="section-lead-compact">Remonte ta lignée pas à pas, génération après génération, ou déploie la vue d’ensemble des 59&#160;ancêtres établis sur actes&#160;originaux.</p>
           </div>
         </header>
 
-        <!-- DESKTOP INTERACTIVE TREE BOARD (>= 900px) — UNIFIED SINGLE-BAR MUSEUM VITRINE -->
-        <div class="tree-desktop-shell" id="tree-desktop-shell">
+        <div class="tree-shell" id="tree-shell">
           <div class="tree-frame" id="tree-frame">
-            <div class="tree-command-bar" role="region" aria-label="Recherche, lignées et zoom de l’arbre">
-              <div class="search-field">
-                <label class="sr-only" for="tree-search">Rechercher un ancêtre par nom, village ou métier</label>
-                <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8"/>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                </svg>
-                <input
-                  type="search"
-                  id="tree-search"
-                  class="search-input"
-                  placeholder="Rechercher un ancêtre…"
-                  autocomplete="off"
+            <!-- BARRE D'OUTILS UNIFIÉE : VUES · RECHERCHE · LIGNÉES -->
+            <div class="tree-toolbar" role="toolbar" aria-label="Modes d’affichage, recherche et lignées de l’arbre">
+              <div class="tree-mode-group">
+                <div class="tree-view-tabs" role="tablist" aria-label="Mode de lecture de l’arbre">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-tree-step"
+                    class="tree-view-tab"
+                    data-tree-mode="step"
+                    aria-selected="true"
+                  >
+                    <span>Pas à pas</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-tree-overview"
+                    class="tree-view-tab"
+                    data-tree-mode="overview"
+                    aria-selected="false"
+                  >
+                    <span>Vue d’ensemble</span>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  class="tree-registre-btn"
+                  id="btn-open-registre"
+                  title="62 fiches : toi, tes 59 ancêtres directs et 2 oncles"
                 >
-                <span class="search-status" id="tree-search-status" aria-live="polite" hidden></span>
-              </div>
-
-              <div class="branch-filters" role="group" aria-label="Filtrer par lignée familiale">
-                <button type="button" class="filter-pill is-active" data-branch="all">Toutes</button>
-                <button type="button" class="filter-pill" data-branch="val-doise-aisne">
-                  <span class="swatch swatch-vda" aria-hidden="true"></span>Val&#8209;d’Oise &amp; Aisne
-                </button>
-                <button type="button" class="filter-pill" data-branch="belgique-hainaut">
-                  <span class="swatch swatch-bel" aria-hidden="true"></span>Hainaut belge
-                </button>
-                <button type="button" class="filter-pill" data-branch="oran-tlemcen">
-                  <span class="swatch swatch-ora" aria-hidden="true"></span>Oran &amp; Nièvre
+                  <span class="lbl-full">Registre (62&#160;fiches)</span>
+                  <span class="lbl-short">Registre&#160;(62)</span>
                 </button>
               </div>
 
-              <div class="tree-cmd-right">
-                <button type="button" class="btn-quiet btn-registre-trigger" id="btn-open-registre" title="62 fiches : toi, tes 59 ancêtres directs et 2 oncles">
-                  <span>Registre (62&#160;fiches)</span>
+              <div class="tree-search-wrap" id="tree-search-wrap">
+                <div class="search-field tree-search-field">
+                  <label class="sr-only" for="tree-search">Rechercher un ancêtre par nom, village ou métier</label>
+                  <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                  <input
+                    type="search"
+                    id="tree-search"
+                    class="search-input"
+                    placeholder="Rechercher un ancêtre…"
+                    autocomplete="off"
+                    aria-expanded="false"
+                    aria-controls="tree-search-results"
+                  >
+                  <span class="search-status" id="tree-search-status" aria-live="polite" hidden></span>
+                </div>
+                <div class="tree-search-results" id="tree-search-results" role="listbox" aria-label="Ancêtres correspondants" hidden></div>
+              </div>
+
+              <div class="tree-branch-filters" role="group" aria-label="Accès rapide par origine familiale">
+                <button type="button" class="filter-pill is-active" data-branch="all" aria-pressed="true">Toutes</button>
+                <button type="button" class="filter-pill" data-branch="val-doise-aisne" aria-pressed="false">
+                  <span class="swatch swatch-vda" aria-hidden="true"></span><span class="lbl-full">Val&#8209;d’Oise &amp; Aisne</span><span class="lbl-short">Val&#8209;d’Oise</span>
                 </button>
-                <div class="zoom-group" id="zoom-controls" role="group" aria-label="Zoom et plein écran">
+                <button type="button" class="filter-pill" data-branch="belgique-hainaut" aria-pressed="false">
+                  <span class="swatch swatch-bel" aria-hidden="true"></span><span class="lbl-full">Hainaut belge</span><span class="lbl-short">Hainaut</span>
+                </button>
+                <button type="button" class="filter-pill" data-branch="oran-tlemcen" aria-pressed="false">
+                  <span class="swatch swatch-ora" aria-hidden="true"></span><span class="lbl-full">Oran &amp; Nièvre</span><span class="lbl-short">Oran</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- VUE PAR DÉFAUT : PAS À PAS (1 -> 2 -> 4 PAYSAGE / 1 -> 2 PORTRAIT) -->
+            <div
+              id="tree-panel-step"
+              class="tree-panel-step"
+              role="tabpanel"
+              aria-labelledby="tab-tree-step"
+            >
+              <div class="step-breadcrumb-bar" id="step-breadcrumb-bar">
+                <nav class="step-breadcrumb-nav" aria-label="Fil d’Ariane dans ta lignée">
+                  <ol class="step-breadcrumb-list" id="step-breadcrumb-list"></ol>
+                </nav>
+                <button type="button" class="step-reset-btn" id="btn-step-reset-nicole" hidden>
+                  <span aria-hidden="true">↩</span>
+                  <span>Revenir à Nicole</span>
+                </button>
+              </div>
+
+              <div class="step-stage" id="step-stage">
+                <svg class="step-connectors-svg" id="step-connectors-svg" aria-hidden="true"></svg>
+                <div class="step-grid" id="step-grid"></div>
+              </div>
+              <p class="sr-only" id="step-live-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <!-- VUE SECONDAIRE : VUE D'ENSEMBLE (59 ANCÊTRES, PLACEMENT HIÉRARCHIQUE STRICT) -->
+            <div
+              id="tree-panel-overview"
+              class="tree-panel-overview"
+              role="tabpanel"
+              aria-labelledby="tab-tree-overview"
+              hidden
+            >
+              <div class="overview-controls-bar" role="region" aria-label="Navigation dans la vue d’ensemble">
+                <p class="overview-hint">
+                  <span class="lbl-full">Vue d’ensemble des 59&#160;ancêtres · Glisse pour te déplacer, clique une fiche pour l’explorer</span>
+                  <span class="lbl-short">59&#160;ancêtres · Glisse et zoome</span>
+                </p>
+                <div class="zoom-group" id="zoom-controls" role="group" aria-label="Zoom et cadrage">
                   <button type="button" class="icon-btn" id="btn-zoom-out" aria-label="Dézoomer">−</button>
                   <span class="zoom-readout" id="zoom-readout" aria-live="polite">100&#160;%</span>
                   <button type="button" class="icon-btn" id="btn-zoom-in" aria-label="Zoomer">+</button>
-                  <button type="button" class="text-btn" id="btn-zoom-nicole">Recentrer</button>
+                  <button type="button" class="text-btn" id="btn-zoom-fit">Tout voir</button>
+                  <button type="button" class="text-btn" id="btn-zoom-nicole">Nicole</button>
                   <button type="button" class="text-btn btn-tree-fs" id="btn-tree-fullscreen" aria-label="Afficher l’arbre en plein écran">
                     <span id="tree-fs-label">Plein écran</span>
                   </button>
                   <button type="button" class="text-btn tree-exit-fs-btn" id="btn-tree-exit-fs" hidden>Quitter</button>
                 </div>
               </div>
-            </div>
 
-            <div class="tree-stage" id="tree-stage" tabindex="0" aria-label="Planche interactive de l’arbre généalogique de Nicole Moreau">
-              <div class="tree-world" id="tree-world">
-                <div class="tree-depth-bands" id="tree-depth-bands" aria-hidden="true"></div>
-                <svg class="tree-links" id="tree-links" aria-hidden="true"></svg>
-                <div class="tree-gen-headers" id="tree-gen-headers" aria-hidden="true"></div>
-                <div class="tree-nodes" id="tree-nodes"></div>
+              <div class="tree-stage" id="tree-stage" tabindex="0" aria-label="Vue d’ensemble interactive de ton arbre généalogique">
+                <div class="tree-world" id="tree-world">
+                  <div class="tree-depth-bands" id="tree-depth-bands" aria-hidden="true"></div>
+                  <svg class="tree-links" id="tree-links" aria-hidden="true"></svg>
+                  <div class="tree-gen-headers" id="tree-gen-headers" aria-hidden="true"></div>
+                  <div class="tree-nodes" id="tree-nodes"></div>
+                </div>
               </div>
-              <div class="tree-right-veil" aria-hidden="true"></div>
-            </div>
 
-            <div class="stage-depth-bar" id="depth-ribbon" role="group" aria-label="Sauter vers une génération">
-              <button type="button" class="depth-stop is-active" data-gen="1"><span>1946</span><small>Nicole</small></button>
-              <button type="button" class="depth-stop" data-gen="2"><span>1913 – 1925</span><small>Parents</small></button>
-              <button type="button" class="depth-stop" data-gen="3"><span>1862 – 1885</span><small>Grands&#8209;parents</small></button>
-              <button type="button" class="depth-stop" data-gen="4"><span>1821 – 1862</span><small>4ᵉ&#160;génération</small></button>
-              <button type="button" class="depth-stop" data-gen="5"><span>1781 – 1811</span><small>5ᵉ&#160;génération</small></button>
-              <button type="button" class="depth-stop" data-gen="6"><span>1725 – 1784</span><small>6ᵉ&#160;génération</small></button>
-              <button type="button" class="depth-stop is-deepest" data-gen="7"><span>vers&#160;1695</span><small>7ᵉ&#160;génération</small></button>
+              <div class="overview-selection-bar" id="overview-selection-bar" aria-live="polite">
+                <div class="overview-sel-info">
+                  <span class="overview-sel-badge" id="overview-sel-badge">Gén.&#160;I · Sosa&#160;1</span>
+                  <strong class="overview-sel-name" id="overview-sel-name">Nicole Moreau</strong>
+                  <span class="overview-sel-meta" id="overview-sel-meta">31&#160;décembre&#160;1946 · Villers&#8209;Cotterêts</span>
+                </div>
+                <div class="overview-sel-actions">
+                  <button type="button" class="btn-seal btn-sm-seal" id="btn-overview-explore">
+                    <span>Explorer cette branche</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="btn-quiet btn-sm-quiet" id="btn-overview-dossier">
+                    <span>Dossier d’archive</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
-        <!-- MOBILE & COMPACT SHOWCASE CARD (< 900px — ZERO 59-CARD STACKING!) -->
-        <article class="tree-mobile-showcase" id="tree-mobile-showcase">
-          <div class="showcase-head">
-            <button type="button" class="showcase-portrait" id="btn-showcase-nicole" aria-label="Ouvrir le dossier d’archive de Nicole Moreau">
-              <picture>
-                <source srcset="media/portrait-nicole-moreau.webp" type="image/webp">
-                <img src="media/portrait-nicole-moreau.jpg" alt="Portrait de Nicole Moreau" width="640" height="640" loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <div class="showcase-head-copy">
-              <span class="showcase-tag">Sosa&#160;1 · Point de départ</span>
-              <h3>Nicole Moreau</h3>
-              <p>7&#160;générations · 59&#160;ancêtres directs · de&#160;1695 à&#160;1946</p>
-            </div>
-          </div>
-
-          <!-- Fine-press serif architectural pedigree preview (G1 Nicole → G2 parents → G3 4 grandparents) -->
-          <div class="showcase-tree-preview">
-            <svg viewBox="0 0 360 138" fill="none" class="showcase-tree-svg" role="img" aria-label="Aperçu sur trois générations : Nicole Moreau (1946), ses parents Jean Moreau et Louise Serfati, et ses quatre grands-parents Louis Désiré Moreau, Hortense Delabre, Élie Serfati et Djohar Bentata.">
-              <path d="M74 69 H83 V35 H92 M83 69 V103 H92" stroke="#8C6936" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M186 35 H195 V19.5 H204" stroke="#1F4158" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M195 35 V50.5 H204" stroke="#254F3A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M186 103 H195 V87.5 H204 M195 103 V118.5 H204" stroke="#8A3F1D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="83" cy="69" r="2" fill="#8C6936"/>
-              <circle cx="195" cy="35" r="2" fill="#1F4158"/>
-              <circle cx="195" cy="103" r="2" fill="#8A3F1D"/>
-
-              <rect x="6" y="46" width="68" height="46" rx="4" fill="#FFFDF9" stroke="#8C6936" stroke-width="1.4"/>
-              <text x="40" y="66" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="13" font-weight="600" fill="#1A1612">Nicole</text>
-              <text x="40" y="82" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="10" fill="#634820">1946</text>
-
-              <rect x="92" y="19" width="94" height="32" rx="4" fill="#F4F7FA" stroke="#82A0B6" stroke-width="1.1"/>
-              <text x="139" y="38.5" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="11" font-weight="600" fill="#1F4158">Jean Moreau</text>
-
-              <rect x="92" y="87" width="94" height="32" rx="4" fill="#FBF5EE" stroke="#C59373" stroke-width="1.1"/>
-              <text x="139" y="106.5" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="11" font-weight="600" fill="#8A3F1D">Louise Serfati</text>
-
-              <rect x="204" y="7" width="150" height="25" rx="3.5" fill="#F4F7FA" stroke="#82A0B6" stroke-width="1"/>
-              <text x="279" y="23" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="10.5" font-weight="600" fill="#1F4158">Louis Désiré Moreau</text>
-
-              <rect x="204" y="38" width="150" height="25" rx="3.5" fill="#F1F7F3" stroke="#80A993" stroke-width="1"/>
-              <text x="279" y="54" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="10.5" font-weight="600" fill="#254F3A">Hortense Delabre</text>
-
-              <rect x="204" y="75" width="150" height="25" rx="3.5" fill="#FBF5EE" stroke="#C59373" stroke-width="1"/>
-              <text x="279" y="91" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="10.5" font-weight="600" fill="#8A3F1D">Élie Serfati</text>
-
-              <rect x="204" y="106" width="150" height="25" rx="3.5" fill="#FBF5EE" stroke="#C59373" stroke-width="1"/>
-              <text x="279" y="122" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="10.5" font-weight="600" fill="#8A3F1D">Djohar Bentata</text>
-            </svg>
-          </div>
-
-          <!-- Consistent ancestor-count pills (32 + 20 + 7 = 59) -->
-          <div class="showcase-lands" role="group" aria-label="Explorer par lignée familiale">
-            <button type="button" class="land-pill" data-open-branch="val-doise-aisne" style="--land-accent: var(--vda);">
-              <span class="land-pill-count">32</span>
-              <span class="land-pill-name">Val&#8209;d’Oise &amp; Aisne</span>
-            </button>
-            <button type="button" class="land-pill" data-open-branch="belgique-hainaut" style="--land-accent: var(--bel);">
-              <span class="land-pill-count">20</span>
-              <span class="land-pill-name">Hainaut belge</span>
-            </button>
-            <button type="button" class="land-pill" data-open-branch="oran-tlemcen" style="--land-accent: var(--ora);">
-              <span class="land-pill-count">7</span>
-              <span class="land-pill-name">Oran &amp; Nièvre</span>
-            </button>
-            <button type="button" class="land-pill" data-open-branch="all" style="--land-accent: var(--confluence);">
-              <span class="land-pill-count">59</span>
-              <span class="land-pill-name">Ancêtres directs</span>
-            </button>
-          </div>
-
-          <div class="showcase-actions">
-            <button type="button" class="btn-seal btn-explore-all" id="btn-open-explorer">
-              <span>Explorer les 59&#160;ancêtres</span>
-              <span aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="btn-quiet btn-mobile-registre" id="btn-open-registre-mobile">
-              <span>Registre complet (62&#160;fiches)</span>
-            </button>
-            <p class="showcase-registre-note">62&#160;fiches&#8239;: toi, tes 59&#160;ancêtres directs et 2&#160;oncles</p>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -711,48 +709,7 @@
     </div>
   </dialog>
 
-  <!-- 5. MOBILE & FULLSCREEN ANCESTOR EXPLORER (G1 -> G7 TABS) -->
-  <dialog id="explorer-dialog" class="explorer-dialog" closedby="any" aria-labelledby="explorer-title">
-    <div class="explorer-shell">
-      <div class="explorer-top">
-        <div class="explorer-head-row">
-          <div>
-            <span class="sheet-eyebrow">7&#160;générations · de&#160;1695 à&#160;1946</span>
-            <h1 id="explorer-title" class="sheet-title" tabindex="-1">Toi et tes 59&#160;ancêtres</h1>
-          </div>
-          <form method="dialog">
-            <button type="submit" class="dialog-close-btn" aria-label="Fermer l’explorateur" autofocus>× <span>Fermer</span></button>
-          </form>
-        </div>
-
-        <div class="explorer-search-row">
-          <div class="search-field">
-            <label class="sr-only" for="explorer-search">Rechercher un ancêtre par nom, village ou métier</label>
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-            <input type="search" id="explorer-search" class="search-input" placeholder="Nom, village, métier…" autocomplete="off">
-          </div>
-        </div>
-
-        <div class="explorer-gen-tabs-wrap">
-          <div class="explorer-gen-tabs" id="explorer-gen-tabs" role="tablist" aria-label="Choisir une génération"></div>
-        </div>
-
-        <div class="explorer-branch-bar" id="explorer-branch-bar" role="group" aria-label="Filtrer par terre">
-          <button type="button" class="filter-pill is-active" data-exp-branch="all">Toutes</button>
-          <button type="button" class="filter-pill" data-exp-branch="val-doise-aisne"><span class="swatch swatch-vda" aria-hidden="true"></span>Val&#8209;d’Oise</button>
-          <button type="button" class="filter-pill" data-exp-branch="belgique-hainaut"><span class="swatch swatch-bel" aria-hidden="true"></span>Hainaut</button>
-          <button type="button" class="filter-pill" data-exp-branch="oran-tlemcen"><span class="swatch swatch-ora" aria-hidden="true"></span>Oran</button>
-        </div>
-      </div>
-
-      <div class="explorer-body" id="explorer-list-host"></div>
-    </div>
-  </dialog>
-
-  <!-- 6. REGISTRE & SOURCES MODAL -->
+  <!-- 5. REGISTRE & SOURCES MODAL -->
   <dialog id="registre-dialog" class="sheet-dialog is-wide" closedby="any" aria-labelledby="registre-dialog-title">
     <div class="sheet-shell">
       <div class="sheet-header">
@@ -876,6 +833,6 @@
   <script src="data/carte-geo.js"></script>
   <script src="vendor/maplibre-gl.js"></script>
   <script src="carte.js?v=20261227"></script>
-  <script src="app.js?v=20261227h"></script>
+  <script src="app.js?v=20261228a"></script>
 </body>
 </html>
