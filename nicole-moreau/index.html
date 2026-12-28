@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F1E7' stroke='%238C6936' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='700' fill='%231A1612'%3ENM%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Édition patrimoniale pour les 80 ans de Nicole Moreau : film documentaire Full HD, atlas animé des origines, neuf histoires de famille, arbre généalogique interactif de 59 ancêtres sur 7 générations (de 1695 à 1946) et grand arbre A4 à imprimer.">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="styles.css?v=20261228f">
+  <link rel="stylesheet" href="styles.css?v=20261228g">
 </head>
 <body>
   <a class="skip-link" href="#film">Aller au contenu principal</a>
@@ -221,6 +221,45 @@
             <div id="carte-maplibre" class="carte-maplibre-host" aria-hidden="true"></div>
             <div class="carte-horizon-veil" aria-hidden="true"></div>
             <svg id="carte-svg" class="carte-svg" aria-hidden="false" role="img" aria-label="Atlas cartographique de Villers-Cotterêts vers la Belgique, le Val-d’Oise, la Nièvre et l’Algérie"></svg>
+
+            <div class="carte-split-stage" id="carte-split-stage" aria-hidden="true">
+              <div class="carte-split-grid">
+                <div class="carte-split-panel" id="carte-panel-vdo" data-basin="vdo">
+                  <div class="carte-split-maplibre" id="carte-maplibre-vdo" aria-hidden="true"></div>
+                  <svg id="carte-svg-vdo" class="carte-split-svg" role="img" aria-label="Vue à la loupe : Boucle de l’Oise (Val-d’Oise) — Éragny-sur-Oise, Neuville-sur-Oise, Jouy-le-Moutier, Cergy et Pontoise"></svg>
+                  <div class="carte-split-badge">
+                    <span class="carte-split-badge-kicker">À la loupe · Val&#8209;d’Oise (95)</span>
+                    <strong class="carte-split-badge-title">Boucle de l’Oise</strong>
+                  </div>
+                  <div class="carte-split-scale" id="carte-scale-vdo" aria-hidden="true">
+                    <span class="carte-scale-label" id="carte-scale-label-vdo">2&#160;km</span>
+                    <span class="carte-scale-track" id="carte-scale-track-vdo">
+                      <span class="carte-scale-seg is-dark"></span>
+                      <span class="carte-scale-seg"></span>
+                    </span>
+                  </div>
+                  <span class="carte-split-compass" aria-hidden="true">↘ Paris 28&#160;km</span>
+                </div>
+
+                <div class="carte-split-panel" id="carte-panel-hainaut" data-basin="hainaut">
+                  <div class="carte-split-maplibre" id="carte-maplibre-hainaut" aria-hidden="true"></div>
+                  <svg id="carte-svg-hainaut" class="carte-split-svg" role="img" aria-label="Vue à la loupe : Collines du Hainaut (Belgique) — Ellezelles et Lahamaide"></svg>
+                  <div class="carte-split-badge">
+                    <span class="carte-split-badge-kicker">À la loupe · Belgique</span>
+                    <strong class="carte-split-badge-title">Collines du Hainaut</strong>
+                  </div>
+                  <div class="carte-split-scale" id="carte-scale-hainaut" aria-hidden="true">
+                    <span class="carte-scale-label" id="carte-scale-label-hainaut">2&#160;km</span>
+                    <span class="carte-scale-track" id="carte-scale-track-hainaut">
+                      <span class="carte-scale-seg is-dark"></span>
+                      <span class="carte-scale-seg"></span>
+                    </span>
+                  </div>
+                  <span class="carte-split-compass" aria-hidden="true">↙ Frontière France · Arr. d’Ath</span>
+                </div>
+              </div>
+              <div class="carte-split-oranie" id="carte-split-oranie" aria-live="polite"></div>
+            </div>
 
             <div class="carte-zoom-stack" role="group" aria-label="Zoom de la carte">
               <button type="button" class="carte-zoom-btn" id="carte-zoom-in" aria-label="Zoomer sur la carte">+</button>
@@ -809,7 +848,7 @@
   <script src="data/arbre-nicole.js?v=20261228f"></script>
   <script src="data/carte-geo.js"></script>
   <script src="vendor/maplibre-gl.js"></script>
-  <script src="carte.js?v=20261228f"></script>
+  <script src="carte.js?v=20261228g"></script>
   <script src="app.js?v=20261228f"></script>
 </body>
 </html>
