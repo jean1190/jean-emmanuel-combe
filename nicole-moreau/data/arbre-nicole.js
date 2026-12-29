@@ -4002,7 +4002,7 @@ window.ARBRE_NICOLE_DATA = {
   "film": {
     "title": "Remonter le temps — De 1946 jusque vers 1695",
     "subtitle": "250 ans d'histoire · 7 générations · 59 ancêtres directs",
-    "src": "media/voyage-nicole-80ans.mp4?v=20261229b",
+    "src": "media/voyage-nicole-80ans.mp4?v=20261229d",
     "download_name": "voyage-nicole-80ans.mp4",
     "poster": "media/voyage-nicole-poster.jpg",
     "duration_sec": 103.5,
@@ -4022,7 +4022,7 @@ window.ARBRE_NICOLE_DATA = {
         "time_sec": 0.0,
         "time_label": "0:00",
         "summary": "Ouverture patrimoniale : remontons 250 ans et sept générations depuis ta naissance jusqu'à la fin du XVIIe siècle.",
-        "scene_thumb": "previews/film-frames/00a-merci-maman.jpg"
+        "scene_thumb": "previews/film-frames/00a-merci-maman.jpg?v=20261229d"
       },
       {
         "id": "villers-cotterets-1946",
@@ -4134,7 +4134,7 @@ window.ARBRE_NICOLE_DATA = {
         "time_sec": 96.1,
         "time_label": "1:36",
         "summary": "250 ans d'histoire · 7 générations · 59 ancêtres établis · Joyeux 80e anniversaire, Maman.",
-        "scene_thumb": "previews/film-frames/08-fin-anniversaire.jpg"
+        "scene_thumb": "previews/film-frames/08-fin-anniversaire.jpg?v=20261229d"
       }
     ]
   }
