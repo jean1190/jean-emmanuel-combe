@@ -4002,9 +4002,9 @@ window.ARBRE_NICOLE_DATA = {
   "film": {
     "title": "Remonter le temps — De 1946 jusque vers 1695",
     "subtitle": "250 ans d'histoire · 7 générations · 59 ancêtres directs",
-    "src": "media/voyage-nicole-80ans.mp4?v=20261229d",
+    "src": "media/voyage-nicole-80ans.mp4?v=20261229e",
     "download_name": "voyage-nicole-80ans.mp4",
-    "poster": "media/voyage-nicole-poster.jpg",
+    "poster": "media/voyage-nicole-poster.jpg?v=20261229e",
     "duration_sec": 103.5,
     "duration_label": "1 min 43",
     "resolution": "1920 × 1080 · 30 ips · H.264 / AAC",
@@ -4036,7 +4036,7 @@ window.ARBRE_NICOLE_DATA = {
         "time_sec": 14.2,
         "time_label": "0:14",
         "summary": "Tu nais le 31 décembre 1946 à 12 h 45, 32 rue du 18 Juillet, fille de Jean Moreau et Louise Serfati.",
-        "scene_thumb": "previews/film-frames/01-villers-cotterets-1946.jpg"
+        "scene_thumb": "previews/film-frames/01-villers-cotterets-1946.jpg?v=20261229e"
       },
       {
         "id": "varennes-1925",
