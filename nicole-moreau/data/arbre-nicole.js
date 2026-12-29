@@ -4002,18 +4002,18 @@ window.ARBRE_NICOLE_DATA = {
   "film": {
     "title": "Remonter le temps — De 1946 jusque vers 1695",
     "subtitle": "250 ans d'histoire · 7 générations · 59 ancêtres directs",
-    "src": "media/voyage-nicole-80ans.mp4",
+    "src": "media/voyage-nicole-80ans.mp4?v=20261229b",
     "download_name": "voyage-nicole-80ans.mp4",
     "poster": "media/voyage-nicole-poster.jpg",
-    "duration_sec": 73.8,
-    "duration_label": "1 min 14",
+    "duration_sec": 103.5,
+    "duration_label": "1 min 43",
     "resolution": "1920 × 1080 · 30 ips · H.264 / AAC",
-    "soundtrack": "Musique instrumentale originale (normalisée à −16 LUFS)",
+    "soundtrack": "Voix de Jean-Emmanuel et musique instrumentale originale (normalisée à −16 LUFS)",
     "chapters": [
       {
         "id": "ouverture",
         "num": "00",
-        "title": "Ouverture · Nicole Moreau",
+        "title": "Merci maman · Ouverture",
         "kinship": "Point de départ",
         "era": "1946 → vers 1695",
         "delta": "250 ans",
@@ -4022,7 +4022,7 @@ window.ARBRE_NICOLE_DATA = {
         "time_sec": 0.0,
         "time_label": "0:00",
         "summary": "Ouverture patrimoniale : remontons 250 ans et sept générations depuis ta naissance jusqu'à la fin du XVIIe siècle.",
-        "scene_thumb": "previews/film-frames/00-ouverture.jpg"
+        "scene_thumb": "previews/film-frames/00a-merci-maman.jpg"
       },
       {
         "id": "villers-cotterets-1946",
@@ -4033,8 +4033,8 @@ window.ARBRE_NICOLE_DATA = {
         "delta": "Point de départ",
         "place": "Aisne · Gén. I → II",
         "branch": "confluence",
-        "time_sec": 4.0,
-        "time_label": "0:04",
+        "time_sec": 14.2,
+        "time_label": "0:14",
         "summary": "Tu nais le 31 décembre 1946 à 12 h 45, 32 rue du 18 Juillet, fille de Jean Moreau et Louise Serfati.",
         "scene_thumb": "previews/film-frames/01-villers-cotterets-1946.jpg"
       },
@@ -4047,8 +4047,8 @@ window.ARBRE_NICOLE_DATA = {
         "delta": "–21 à –23 ans",
         "place": "Nièvre · Gén. II → III",
         "branch": "oran-tlemcen",
-        "time_sec": 12.6,
-        "time_label": "0:12",
+        "time_sec": 24.6,
+        "time_label": "0:25",
         "summary": "Élie Serfati, rectifieur, et Djohar Bentata accueillent Léon (1923, av. des Marronniers) puis ta mère Louise (1925, av. des Pruniers).",
         "scene_thumb": "previews/film-frames/02-varennes-1925.jpg"
       },
@@ -4061,8 +4061,8 @@ window.ARBRE_NICOLE_DATA = {
         "delta": "–29 ans",
         "place": "Chemin des Dames · Aisne",
         "branch": "val-doise-aisne",
-        "time_sec": 20.0,
-        "time_label": "0:20",
+        "time_sec": 35.4,
+        "time_label": "0:35",
         "summary": "Sergent Louis Moreau (294e RI), né en 1896 à Jouy-le-Moutier, tombé à 20 ans — « Mort pour la France ».",
         "scene_thumb": "previews/film-frames/03-filain-1917.jpg"
       },
@@ -4075,8 +4075,8 @@ window.ARBRE_NICOLE_DATA = {
         "delta": "–62 à –96 ans",
         "place": "Algérie · Gén. III → IV",
         "branch": "oran-tlemcen",
-        "time_sec": 27.4,
-        "time_label": "0:27",
+        "time_sec": 45.2,
+        "time_label": "0:45",
         "summary": "Abraham Serfati et Messaouda Consani (Oran), Judas Bentata (Tlemcen) et Ricca Cohen, parents d'Élie et Djohar.",
         "scene_thumb": "previews/film-frames/04-oran-1884.jpg"
       },
@@ -4089,8 +4089,8 @@ window.ARBRE_NICOLE_DATA = {
         "delta": "–157 à –214 ans",
         "place": "Éragny, Cergy & Pontoise · Gén. V → VII",
         "branch": "val-doise-aisne",
-        "time_sec": 35.0,
-        "time_label": "0:35",
+        "time_sec": 55.4,
+        "time_label": "0:55",
         "summary": "Deux doubles mariages en miroir (1796 et 1805), le Temple de Cergy (1799) et deux signataires des Cahiers de février 1789 : Germain Valleran et Louis Delaisse.",
         "scene_thumb": "previews/film-frames/05-valdoise-1789-1732.jpg"
       },
@@ -4103,8 +4103,8 @@ window.ARBRE_NICOLE_DATA = {
         "delta": "Jusqu'à ~250 ans",
         "place": "Hainaut, Belgique · 9 actes AGATHA",
         "branch": "belgique-hainaut",
-        "time_sec": 44.8,
-        "time_label": "0:45",
+        "time_sec": 67.4,
+        "time_label": "1:07",
         "summary": "Trois générations de fileurs de lin (Hardy–Taverne), la Haissette, et le doyen nonagénaire Jean-Baptiste Cornil (né v. 1725, parents vers 1695–1700).",
         "scene_thumb": "previews/film-frames/06-ellezelles-1725-1695.jpg"
       },
@@ -4117,22 +4117,22 @@ window.ARBRE_NICOLE_DATA = {
         "delta": "250 ans",
         "place": "7 générations · actes originaux",
         "branch": "confluence",
-        "time_sec": 54.8,
-        "time_label": "0:55",
+        "time_sec": 79.6,
+        "time_label": "1:20",
         "summary": "Déploiement complet de la mosaïque depuis ta naissance jusqu'à la fin du XVIIe siècle.",
         "scene_thumb": "previews/film-frames/07-dezoom-arbre-end.jpg"
       },
       {
         "id": "final",
         "num": "VIII",
-        "title": "Joyeux 80e anniversaire, Maman",
+        "title": "Joyeux anniversaire",
         "kinship": "Dédicace finale",
         "era": "31 décembre 2026",
         "delta": "80 ans",
         "place": "250 ans d'histoire · 7 générations",
         "branch": "confluence",
-        "time_sec": 66.8,
-        "time_label": "1:07",
+        "time_sec": 96.1,
+        "time_label": "1:36",
         "summary": "250 ans d'histoire · 7 générations · 59 ancêtres établis · Joyeux 80e anniversaire, Maman.",
         "scene_thumb": "previews/film-frames/08-fin-anniversaire.jpg"
       }

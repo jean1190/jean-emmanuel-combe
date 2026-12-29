@@ -742,7 +742,7 @@
     const heroPlayBtn = $("#btn-hero-play");
 
     const renderSpecs = (durSec) => {
-      let durLabel = "1\u00a0min\u00a013\u00a0s";
+      let durLabel = "1\u00a0min\u00a043\u00a0s";
       if (typeof durSec === "number" && Number.isFinite(durSec) && durSec > 0) {
         const mins = Math.floor(durSec / 60);
         const secs = Math.floor(durSec % 60);
@@ -830,7 +830,7 @@
     if (modalGrid) modalGrid.innerHTML = "";
 
     const SHORT_RAIL_LABELS = {
-      "00": "Ouverture",
+      "00": "Merci maman",
       I: "Villers\u2011Cotterêts",
       II: "Varennes",
       III: "Filain 1917",
