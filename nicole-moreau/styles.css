@@ -3574,7 +3574,7 @@ button.carte-roster-tag:hover {
 
 .finale-photo-frame {
   margin: 0 0 0.45rem;
-  width: min(440px, 42vw);
+  width: min(640px, 58vw);
   padding: 8px;
   border-radius: 6px;
   border: 6px solid #3c2f23;
@@ -3588,7 +3588,7 @@ button.carte-roster-tag:hover {
     padding: 1.25rem 1.5rem 1.45rem;
   }
   .finale-photo-frame {
-    width: min(315px, 34vw);
+    width: min(540px, 50vw);
     padding: 6px;
     border-width: 5px;
     margin-bottom: 0.3rem;
@@ -3609,6 +3609,10 @@ button.carte-roster-tag:hover {
   height: auto;
   display: block;
   border-radius: 2px;
+}
+.finale-photo-frame img {
+  aspect-ratio: 2000 / 1106;
+  object-fit: contain;
 }
 
 .coda-rule {
@@ -5756,6 +5760,9 @@ button.carte-roster-tag:hover {
   .chapter-finale {
     min-height: 70svh;
   }
+  .finale-photo-frame {
+    width: min(600px, 82vw);
+  }
 }
 
 /* ==========================================================================
@@ -6321,9 +6328,9 @@ button.carte-roster-tag:hover {
     padding: 3rem 1.1rem 3.2rem;
   }
   .finale-photo-frame {
-    width: min(330px, 88vw);
-    padding: 7px;
-    border-width: 5px;
+    width: min(358px, 92vw);
+    padding: 6px;
+    border-width: 4px;
   }
   .coda-title {
     font-size: 2.15rem;
