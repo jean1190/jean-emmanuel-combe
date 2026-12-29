@@ -788,13 +788,25 @@
       video.addEventListener("ended", syncPlayOverlay);
     }
 
+    const SHORT_RAIL_LABELS = {
+      "00": "Merci",
+      I: "Villers\u2011Cotterêts",
+      II: "Varennes",
+      III: "Filain 1917",
+      IV: "Oran",
+      V: "Val\u2011d’Oise",
+      VI: "Ellezelles",
+      VII: "L’Arbre",
+      VIII: "80ᵉ ans",
+    };
+
     const updateActiveChapter = (currentTime) => {
       let current = film.chapters[0];
       for (const ch of film.chapters) {
         if (currentTime + 0.15 >= ch.time_sec) current = ch;
       }
       if (!current) return;
-      const shortLabel = cleanDisplayText(current.title).split("·")[0].trim();
+      const shortLabel = SHORT_RAIL_LABELS[current.num] || cleanDisplayText(current.title).split("·")[0].trim();
       if (activeLabel) {
         activeLabel.textContent = `${current.time_label} · ${shortLabel}`;
       }
@@ -828,18 +840,6 @@
 
     if (rail) rail.innerHTML = "";
     if (modalGrid) modalGrid.innerHTML = "";
-
-    const SHORT_RAIL_LABELS = {
-      "00": "Merci maman",
-      I: "Villers\u2011Cotterêts",
-      II: "Varennes",
-      III: "Filain 1917",
-      IV: "Oran",
-      V: "Val\u2011d’Oise",
-      VI: "Ellezelles",
-      VII: "L’Arbre",
-      VIII: "80ᵉ ans",
-    };
 
     for (const ch of film.chapters) {
       const shortTitle = SHORT_RAIL_LABELS[ch.num] || cleanDisplayText(ch.title).split("·")[0].trim();
